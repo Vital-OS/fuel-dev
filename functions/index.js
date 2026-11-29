@@ -1,11 +1,20 @@
 const functions = require("firebase-functions/v1");
-const admin = require("firebase-admin");
-const { getFirestore } = require("firebase-admin/firestore");
+const adminSdk = require("firebase-admin");
+const { getAuth } = require("firebase-admin/auth");
+const { getFirestore, FieldValue } = require("firebase-admin/firestore");
 const { getMessaging } = require("firebase-admin/messaging");
 const { createSupplementActions } = require("./supplement-actions");
 const reminders = require("./supplement-reminders");
 
-admin.initializeApp();
+adminSdk.initializeApp();
+
+// firebase-admin v14 hat die Namespace-Zugriffe entfernt; die Fassade stellt
+// die bisherige admin.*-Form bereit (Factory-Vertrag, Tests injizieren Stubs).
+const admin = {
+  auth: getAuth,
+  messaging: getMessaging,
+  firestore: Object.assign((...args) => getFirestore(...args), { FieldValue }),
+};
 
 const TIME_ZONE = "Europe/Berlin";
 const REMINDER_WINDOW_MINUTES = 5;
@@ -183,7 +192,7 @@ function buildJournalEntryPayload() {
 async function sendMessageToToken(token, payload) {
   if (!token) return { sentCount: 0, failureCount: 0 };
   try {
-    await getMessaging().send({
+    await admin.messaging().send({
       token,
       ...buildMessage(payload),
     });
@@ -200,7 +209,7 @@ exports.scheduledPushReminders = functions
   .timeZone(TIME_ZONE)
   .onRun(async () => {
     const { minutes } = getLocalDateParts();
-    const db = getFirestore();
+    const db = admin.firestore();
     let sentCount = 0;
     let failureCount = 0;
 
@@ -262,7 +271,7 @@ function withCors(handler) {
   };
 }
 
-const supplementActions = createSupplementActions({ getLocalDateParts });
+const supplementActions = createSupplementActions({ admin, getLocalDateParts });
 
 // "Ja, genommen" aus der Notification heraus — schreibt direkt in
 // supplements/{uid}/logs/{date}, analog zu addIntake() im lokalen Channel
