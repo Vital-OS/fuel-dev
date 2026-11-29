@@ -1,5 +1,7 @@
 const functions = require("firebase-functions/v1");
 const admin = require("firebase-admin");
+const { getFirestore } = require("firebase-admin/firestore");
+const { getMessaging } = require("firebase-admin/messaging");
 const { createSupplementActions } = require("./supplement-actions");
 const reminders = require("./supplement-reminders");
 
@@ -181,7 +183,7 @@ function buildJournalEntryPayload() {
 async function sendMessageToToken(token, payload) {
   if (!token) return { sentCount: 0, failureCount: 0 };
   try {
-    await admin.messaging().send({
+    await getMessaging().send({
       token,
       ...buildMessage(payload),
     });
@@ -198,7 +200,7 @@ exports.scheduledPushReminders = functions
   .timeZone(TIME_ZONE)
   .onRun(async () => {
     const { minutes } = getLocalDateParts();
-    const db = admin.firestore();
+    const db = getFirestore();
     let sentCount = 0;
     let failureCount = 0;
 
@@ -260,7 +262,7 @@ function withCors(handler) {
   };
 }
 
-const supplementActions = createSupplementActions({ admin, getLocalDateParts });
+const supplementActions = createSupplementActions({ getLocalDateParts });
 
 // "Ja, genommen" aus der Notification heraus — schreibt direkt in
 // supplements/{uid}/logs/{date}, analog zu addIntake() im lokalen Channel

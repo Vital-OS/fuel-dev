@@ -1,5 +1,8 @@
 "use strict";
 
+const { getAuth } = require("firebase-admin/auth");
+const { getFirestore, FieldValue } = require("firebase-admin/firestore");
+
 function headerValue(req, name) {
   if (typeof req.get === "function") {
     const viaGetter = req.get(name);
@@ -20,7 +23,7 @@ function send(res, status, body) {
   res.status(status).send(body);
 }
 
-function createSupplementActions({ admin, getLocalDateParts }) {
+function createSupplementActions({ getLocalDateParts }) {
   async function requireCallerUid(req, res) {
     const token = bearerToken(req);
     if (!token) {
@@ -30,7 +33,7 @@ function createSupplementActions({ admin, getLocalDateParts }) {
 
     let decoded;
     try {
-      decoded = await admin.auth().verifyIdToken(token);
+      decoded = await getAuth().verifyIdToken(token);
     } catch (error) {
       console.error("ID token verification failed:", error?.code || error?.message || "unknown");
       send(res, 401, { ok: false, error: "unauthenticated", code: "unauthenticated" });
@@ -63,7 +66,7 @@ function createSupplementActions({ admin, getLocalDateParts }) {
     if (!item?.id) return send(res, 400, { ok: false, error: "item.id required" });
 
     const dateStr = typeof date === "string" && date ? date : getLocalDateParts().date;
-    const db = admin.firestore();
+    const db = getFirestore();
     const logRef = db.collection("supplements").doc(uid).collection("logs").doc(dateStr);
 
     try {
@@ -86,7 +89,7 @@ function createSupplementActions({ admin, getLocalDateParts }) {
           ...data,
           date: dateStr,
           intakes,
-          updated_at: admin.firestore.FieldValue.serverTimestamp(),
+          updated_at: FieldValue.serverTimestamp(),
         }, { merge: true });
       });
       send(res, 200, { ok: true });
@@ -107,7 +110,7 @@ function createSupplementActions({ admin, getLocalDateParts }) {
     }
 
     const until = Date.now() + 30 * 60 * 1000;
-    const ref = admin.firestore().collection("users").doc(uid).collection("meta").doc("supplement_snooze");
+    const ref = getFirestore().collection("users").doc(uid).collection("meta").doc("supplement_snooze");
     try {
       const update = {};
       for (const id of itemIds) update[id] = until;
