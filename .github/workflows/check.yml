@@ -1,24 +1,27 @@
-# Check für Fuel: Build auf jedem PR/dev-Push, ohne Deploy und ohne Firebase-Secrets.
+# Check für Fuel: Build auf jedem PR gegen master und jedem Push auf master,
+# ohne Deploy und ohne Firebase-Secrets. Kein dev-Trigger (trunk-basiert,
+# Entscheid 2026-11-30, vos#187).
 #
 # Shared-SOT liegt in nimmsel23/backend (fuel/src/shared); die Stubs unter
 # src/shared/* re-exporten nach ../../../../backend/fuel/... — deshalb Checkout als
 # Geschwister fuel-dev/ + backend/ (wie lokal ~/dev/fuel-dev neben ~/dev/backend).
+# ref: dev ist der Branch im Backend-Repo, nicht der Branch dieses Repos.
 #
-# Dependabot-PRs bekommen keine Actions-Secrets (CI.md S7) → SYNC_TOKEN fehlt und
-# der Checkout von nimmsel23/backend bricht. Für dependabot[bot] wird genau dieser
-# Checkout übersprungen. Unit-Tests und der Cloud-Build laufen weiter; die Stubs
-# unter src/shared zeigen auf ../backend/fuel/src/shared, deshalb legt der Lauf
-# den letzten in diesem Repo liegenden Shared-Stand daneben (7795f299). Der volle
-# Check gegen das private Backend bleibt der Push/Dispatch auf dev.
+# Dependabot-PRs bekommen keine Actions-Secrets (CI.md S7) → das Org-Bot-App-Token
+# fehlt und der Checkout von nimmsel23/backend bricht. Für dependabot[bot] wird
+# genau dieser Checkout übersprungen. Unit-Tests und der Cloud-Build laufen weiter;
+# die Stubs unter src/shared zeigen auf ../backend/fuel/src/shared, deshalb legt
+# der Lauf den letzten in diesem Repo liegenden Shared-Stand daneben (7795f299).
+# Der volle Check gegen das private Backend bleibt der Push/Dispatch auf master.
 
 name: Check (Fuel)
 
 on:
   workflow_dispatch:
   push:
-    branches: [dev]
+    branches: [master]
   pull_request:
-    branches: [master, dev]
+    branches: [master]
 
 concurrency:
   group: check-${{ github.ref }}
@@ -37,6 +40,16 @@ jobs:
         with:
           path: fuel-dev
 
+      - name: App-Token für nimmsel23/backend
+        if: github.actor != 'dependabot[bot]'
+        id: backend-token
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ vars.ORG_BOT_APP_ID }}
+          private-key: ${{ secrets.ORG_BOT_PRIVATE_KEY }}
+          owner: nimmsel23
+          repositories: backend
+
       - name: Checkout backend (shared SOT)
         if: github.actor != 'dependabot[bot]'
         uses: actions/checkout@v4
@@ -44,9 +57,9 @@ jobs:
           repository: nimmsel23/backend
           ref: dev
           path: backend
-          token: ${{ secrets.SYNC_TOKEN }}
+          token: ${{ steps.backend-token.outputs.token }}
 
-      # Dependabot hat kein SYNC_TOKEN. Ohne die Shared-Dateien scheitern Unit-Tests
+      # Dependabot hat kein App-Token. Ohne die Shared-Dateien scheitern Unit-Tests
       # und der Cloud-Build an den Re-Exports. 7795f299 ist der letzte Commit, in dem
       # src/shared noch Quelltext in diesem Repo war (Parent von 9b017ad).
       - name: Shared-SOT für Dependabot (ohne privates Backend)
@@ -56,7 +69,7 @@ jobs:
           set -euo pipefail
           rev=7795f299a35d3ce97273f14ea9c1844a2fd2a9e2
           if ! git fetch --depth=1 origin "$rev"; then
-            base="${GITHUB_BASE_REF:-dev}"
+            base="${GITHUB_BASE_REF:-master}"
             git fetch --depth=300 origin "$base"
           fi
           mkdir -p "$GITHUB_WORKSPACE/backend/fuel"

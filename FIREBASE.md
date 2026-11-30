@@ -64,7 +64,7 @@ Dieser Preview ist kein Live-Release.
 
 Der Produktionsablauf ist:
 
-1. `deploy-fuel.yml` checkt `nimmsel23/vitalos` aus
+1. `deploy-fuel.yml` checkt `Vital-OS/vitalos` aus
 2. Submodule werden initialisiert
 3. Fuel wird als Workspace im Meta-Repo gebaut
 4. nach Firebase Hosting wird nur `hosting:client` deployt

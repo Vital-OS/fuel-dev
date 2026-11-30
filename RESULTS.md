@@ -634,7 +634,7 @@ Gemeinsame mini-app-shell erweitert bzw. aktualisiert: versionsunabhängiger öf
 
 - Auf ausdrückliche Nutzerfreigabe die sieben lokalen Fuel-Commits einschließlich Scanner `d4ba0ae` nach `origin/dev` gepusht. Der dev-Pre-Push-Hook hätte zusätzlich einen unbenötigten lokalen Backend-Staging-Deploy ausgeführt; für diesen geprüften Firebase-Release gezielt übersprungen.
 - Vorhandenen lokalen öffentlichen reCAPTCHA-Site-Key als Repository-Variable `VITE_RECAPTCHA_SITE_KEY` gesetzt; kein Secret-Wert ausgegeben. Registrierung/Enforcement und echte App-Check-Tokens damit noch nicht nachgewiesen.
-- Release-PR #6 (`https://github.com/nimmsel23/fuel-dev/pull/6`) nach grünem Check automatisch mit Merge-Commit `746e3ac` nach `master` übernommen. Standalone-CI `41050794246` erfolgreich; `https://fuel-vos.web.app` liefert HTTP 200 und Release-Metadaten mit diesem Commit. Tatsächliches App-Bundle `/assets/index-CrDf4wmY.js` enthält Foto-Warteliste, Etikett-Modus und den App-Check-Site-Key. Service Worker zuletzt geändert: 2026-10-30 11:50:19 UTC.
+- Release-PR #6 (`https://github.com/Vital-OS/fuel-dev/pull/6`) nach grünem Check automatisch mit Merge-Commit `746e3ac` nach `master` übernommen. Standalone-CI `41050794246` erfolgreich; `https://fuel-vos.web.app` liefert HTTP 200 und Release-Metadaten mit diesem Commit. Tatsächliches App-Bundle `/assets/index-CrDf4wmY.js` enthält Foto-Warteliste, Etikett-Modus und den App-Check-Site-Key. Service Worker zuletzt geändert: 2026-10-30 11:50:19 UTC.
 - Anschließend `vos-release fuel --yes` im sichtbaren Kitty-Tab: `vitalos`-Branch des Fuel-Checkouts auf `746e3ac` gepusht, Lockfile-Check grün, Fuel-Pointer im Meta-Repo mit `17db6ae` committed und gepusht. Der vorher vorhandene Meta-Commit `987a901` enthielt ausschließlich pnpm-Sandbox-Dokumentation und ging mit hinaus. Shell-CI `41051151490` scheiterte anschließend am bisher fehlenden Shell-Export `messaging` für Fuel; Integrationsfix und Abschluss siehe unten.
 - Keine Fuel-Mini-App, Firestore-Rules oder Push-Functions veröffentlicht. Physischer Kamera-/Jakob-Gerätetest und echte App-Check-Projektprüfung bleiben ausstehend.
 
@@ -673,7 +673,7 @@ Enabled Dependabot alerts and security updates. Configured weekly GitHub Actions
 ## 2026-11-07 — Gemini CI-Agent aktiviert
 
 - Agent-Workflow und lokale Trigger für `fuel-dev` auf `dev` eingerichtet; `GEMINI_API_KEY` als Actions-Secret gesetzt.
-- `Check`/Preview und Agent-Run [42405225362](https://github.com/nimmsel23/fuel-dev/actions/runs/42405225362) waren auf Commit `a980265b` grün. Dieser Lauf war ein No-op auf einem erfolgreichen Check; ein roter Code-Fehler wurde noch nicht absichtlich simuliert.
+- `Check`/Preview und Agent-Run [42405225362](https://github.com/Vital-OS/fuel-dev/actions/runs/42405225362) waren auf Commit `a980265b` grün. Dieser Lauf war ein No-op auf einem erfolgreichen Check; ein roter Code-Fehler wurde noch nicht absichtlich simuliert.
 - Pushes und PR-Merges verwenden die eng berechtigte `GITHUB_TOKEN`-Workflow-Berechtigung; kein separates `SYNC_TOKEN` erforderlich.
 ## 2026-11-08 — Konkrete Uhrzeit pro Supplement-Einnahme
 
