@@ -1,8 +1,14 @@
 #!/bin/bash
-# pre-push hook: build + deploy to Firebase when relevant frontend files are
-# part of the push to master (sw cache-busting version wird erst nach dem
-# Build in dist-firebase/ gestempelt, scripts/stamp-sw.mjs — public/sw.js
-# bleibt dabei unverändert, siehe .githooks/README.md).
+# pre-push hook: bei einem direkten Push auf master baut und deployt er
+# Firebase, wenn relevante Frontend-Dateien im Diff sind (sw cache-busting
+# version wird erst nach dem Build in dist-firebase/ gestempelt,
+# scripts/stamp-sw.mjs — public/sw.js bleibt dabei unverändert, siehe
+# .githooks/README.md).
+#
+# Trunk-basiert (Entscheid 2026-11-30, vos#187): master ist der einzige
+# Hauptbranch. Arbeit läuft auf codex/ vibe/ claude/ research/ orch/, der PR
+# geht gegen master, der Org-Bot mergt bei grünen Checks, der Live-Deploy
+# läuft in der CI. Ein Push auf dev promoted nicht und spiegelt kein Staging.
 #
 # Runs once per push (not per ref), reads pushed refs from stdin.
 
@@ -12,53 +18,11 @@ cd "$(git rev-parse --show-toplevel)"
 # separate `while read`-Schleifen würden sich die Zeilen streitig machen.
 pushed_refs="$(cat)"
 
-# Reminder: der volle Release-Flow (fuel-dev dev -> Shell-Pin auf origin/master) läuft bereits automatisiert über
-# ~/vitalos/bin/fuel-release (bzw. vos-release fuel). Der kritische Moment ist
-# der Push von dev — direkt danach folgt sonst von Hand: Merge in
-# vitalos/fuel-app master, Push, Submodule-Pointer in vitalos bumpen. Deshalb
-# hier auf "dev" triggern, nicht erst auf "master" (das waere schon der
-# vorletzte Schritt der manuellen Kette).
-while read -r local_ref local_sha remote_ref remote_sha; do
+# Der alte dev-Branch darf noch existieren, ist aber keine Release-Linie.
+while read -r local_ref _local_sha _remote_ref _remote_sha; do
   [ -z "$local_ref" ] && continue
   [ "${local_ref#refs/heads/}" = "dev" ] || continue
-
-  # dev-Push spiegelt den Staging-Stand nur bei Backend-Änderungen nach ~/.local/fuel.
-  # deploy.sh ohne Argument = TARGET=staging: rsync der BESTEHENDEN dist/ (kein
-  # frischer Build, dafür `./deploy.sh staging --build`), Dependencies im
-  # Stage-Ordner und Neustart des user-scope fuel-preview.service (:8700).
-  # Endet mit `exit 0` VOR dem Prod-Block — kein /opt, kein sudo, Prod
-  # bleibt unberührt. Schlägt es fehl, läuft der Push trotzdem
-  # weiter (dev-Push ist das Primärziel, Staging nur der Spiegel);
-  # manuell nachziehen mit `pnpm run deploy:local`.
-  if [ "$remote_sha" = "0000000000000000000000000000000000000000" ]; then
-    changed=$(git diff-tree --no-commit-id --name-only -r "$local_sha")
-  else
-    changed=$(git diff --name-only "$remote_sha" "$local_sha")
-  fi
-  relevant=$(echo "$changed" | grep -Ev '(^|/)(AGENTS\.md|README([^/]*)?\.md)$|(^|/)docs/|\.(md|mdx|markdown|txt|bak)$|^dist-firebase/' || true)
-  frontend_hit=false
-  backend_hit=false
-  echo "$relevant" | grep -Eq '^(src/|public/|index.html$|vite\.config|package\.json$|firebase\.json$|mini-app\.json$|scripts/mini-app-shell/|scripts/fuel-sw-extra\.js$|firestore\.rules$)' && frontend_hit=true
-  # Backend = Node/Python-Server, CLI-Paket (fuel/) und das Deploy-Skript selbst.
-  echo "$relevant" | grep -Eq '^(fuel/|backend/|server/|deploy\.sh$)' && backend_hit=true
-
-  if [ "$frontend_hit" = true ] || [ "$backend_hit" = true ]; then
-    echo "💡 Release: dev → master per PR mit 'vos-release-pr fuel' (Check, Auto-Merge, Live per CI); Shell-Pin (vos-release) (Shell) mit 'fuel-release'. Doku: ~/vitalos/docs/DEPLOYMENT.md" >&2
-  fi
-
-  # Staging-Spiegel nur bei Backend-Änderungen (User-Vorgabe 2026-10-26); Frontend-Änderungen
-  # gehen nur in den Preview-Channel (s.u.).
-  if [ "$backend_hit" = true ]; then
-    echo "📦 fuel-dev: Backend-Änderung — Staging-Deploy nach ~/.local/fuel…" >&2
-    if ./deploy.sh; then
-      echo "✅ Staging aktualisiert (~/.local/fuel)." >&2
-    else
-      echo "⚠️  Staging-Deploy fehlgeschlagen — Push läuft weiter. Nachziehen: pnpm run deploy:local" >&2
-    fi
-  fi
-
-  # 24h-Preview-Channel läuft nicht mehr hier, sondern in CI (.github/workflows/preview-dev.yml,
-  # dev-Push mit Änderungen unter src/**; User-Vorgabe 2026-10-26).
+  echo "Hinweis: kein dev→master mehr (trunk-basiert). PRs gehen gegen master; der Org-Bot mergt bei grünen Checks. Live-Deploy macht die CI auf master. Dieser Push deployt nichts." >&2
   break
 done <<< "$pushed_refs"
 
