@@ -49,6 +49,7 @@ jobs:
           private-key: ${{ secrets.ORG_BOT_PRIVATE_KEY }}
           owner: nimmsel23
           repositories: backend
+          permission-contents: read
 
       - name: Checkout backend (shared SOT)
         if: github.actor != 'dependabot[bot]'
@@ -58,6 +59,7 @@ jobs:
           ref: dev
           path: backend
           token: ${{ steps.backend-token.outputs.token }}
+          persist-credentials: false
 
       # Dependabot hat kein App-Token. Ohne die Shared-Dateien scheitern Unit-Tests
       # und der Cloud-Build an den Re-Exports. 7795f299 ist der letzte Commit, in dem
