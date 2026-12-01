@@ -19,3 +19,13 @@ overrides:
   # (latest 11.1.0), rimraf@6 auf 14.0.4. ^14 hält die Linie unter glob 15.
   # workbox-build nutzt globSync, rimraf schon glob 14.
   "glob": "^14.0.6"
+  # websocket-driver <0.8.1 ist advisory-verwundbar. Konsument ist
+  # faye-websocket@0.11.4 (exakt, via @firebase/database). Die Range
+  # >=0.5.1 erlaubt 0.8.x; Dependabot hebt den Lockfile-Pin 0.7.5 nicht.
+  # 0.8.3 (2026-12-01) liegt innerhalb von minimumReleaseAge 24h — das
+  # Lockfile bleibt auf 0.8.2.
+  "websocket-driver": "^0.8.1"
+  # cross-spawn <7.1.0 ist advisory-verwundbar. Konsument ist
+  # @ionic/utils-subprocess@3.0.1 (^7.0.3, über @capacitor/cli).
+  # Nicht auf 8.x zwingen.
+  "cross-spawn@^7": "^7.1.0"
