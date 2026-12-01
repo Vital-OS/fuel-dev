@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-01T18:42:41+00:00",
+  "generated_at": "2026-12-01T19:32:24+00:00",
   "repo": "Vital-OS/fuel-dev",
   "meta": {
    "name": "fuel-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fuel-dev",
-   "pushed_at": "2026-12-01T18:42:21Z",
+   "pushed_at": "2026-12-01T19:32:03Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fuel-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 2,
+   "dev_behind": 3,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "6234bb4 2026-11-29T18:20:23+01:00",
-   "master_head": "d2b8e9e 2026-12-01T19:42:18+01:00"
+   "master_head": "b7edd89 2026-12-01T19:31:59Z"
   },
   "work": {
    "branch": "master",
-   "sha": "d2b8e9ed8a534f563e36f5c0c5f18584dab99081"
+   "sha": "b7edd8947cea1d1bff7ed5f9497bd8bae2147717"
   },
   "commits": [
+   {
+    "sha": "b7edd89",
+    "date": "2026-12-01T19:31:59Z",
+    "author": "vitalos-org-bot[bot]",
+    "subject": "ci: Dependabot-Overrides ignorieren und glob auf 14.0.7 heben (#44)"
+   },
    {
     "sha": "d2b8e9e",
     "date": "2026-12-01T19:42:18+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-11-24T08:39:46+01:00",
     "author": "nimmsel23",
     "subject": "ci: Org-Bot v2 und CI-Heilung aus Vorlage (vos cto/tools)"
-   },
-   {
-    "sha": "47ac58a",
-    "date": "2026-11-23T19:43:59+01:00",
-    "author": "nimmsel23",
-    "subject": "docs(grok): Fuel-dev Dashboard als Canvas-Kopie nach docs/grok/"
    }
   ],
   "activity": [
@@ -233,29 +233,29 @@
    },
    {
     "day": "2026-12-01",
-    "n": 2
+    "n": 3
    }
   ],
   "workflows": [
    {
     "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/fuel-vercel-push-actions",
-    "event": "pull_request_target",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-01T18:42:29Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46717882499",
-    "sha": "3337baf"
+    "branch": "master",
+    "event": "check_suite",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-01T19:32:11Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46727424000",
+    "sha": "b7edd89"
    },
    {
-    "name": "Check (Fuel)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-01T18:42:23Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46717863446",
-    "sha": "d2b8e9e"
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/ci-fix-fuel-dev-dependabot",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-01T19:32:09Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46727418288",
+    "sha": "129a152"
    },
    {
     "name": "Live Deploy (Fuel Mini-Apps je Tab)",
@@ -263,9 +263,9 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-01T18:42:23Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46717863437",
-    "sha": "d2b8e9e"
+    "created_at": "2026-12-01T19:32:04Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46727402025",
+    "sha": "b7edd89"
    },
    {
     "name": "Live Deploy (Fuel master)",
@@ -273,9 +273,49 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-01T18:42:23Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46717863298",
-    "sha": "d2b8e9e"
+    "created_at": "2026-12-01T19:32:04Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46727401996",
+    "sha": "b7edd89"
+   },
+   {
+    "name": "Check (Fuel)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-01T19:32:04Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46727401819",
+    "sha": "b7edd89"
+   },
+   {
+    "name": "Check (Fuel)",
+    "branch": "migration/vitalos-org-engine-cutover",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-01T18:55:09Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46720311245",
+    "sha": "09707bd"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "migration/vitalos-org-engine-cutover",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-01T18:55:07Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46720306869",
+    "sha": "09707bd"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/fuel-vercel-push-actions",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-01T18:42:29Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46717882499",
+    "sha": "3337baf"
    },
    {
     "name": "Check (Fuel)",
@@ -296,16 +336,6 @@
     "created_at": "2026-12-01T07:17:06Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46597100053",
     "sha": "32cf638"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/ci-fix-fuel-dev-dependabot",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T02:40:11Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46562817022",
-    "sha": "129a152"
    },
    {
     "name": "Preview (Fuel)",
@@ -379,16 +409,6 @@
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_suite",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-01T02:15:05Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46559628795",
-    "sha": "32cf638"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "codex/trunk-based",
     "event": "pull_request_target",
     "status": "completed",
@@ -446,16 +466,6 @@
     "created_at": "2026-11-30T21:52:41Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46521297803",
     "sha": "6efab1f"
-   },
-   {
-    "name": "Check (Fuel)",
-    "branch": "dev",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-29T17:20:27Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46289044936",
-    "sha": "6234bb4"
    }
   ],
   "issues": [
@@ -484,18 +494,6 @@
   ],
   "pulls": [
    {
-    "number": 44,
-    "title": "ci: Dependabot-Overrides ignorieren und glob auf 14.0.7 heben",
-    "created_at": "2026-12-01T02:40:07Z",
-    "updated_at": "2026-12-01T02:41:01Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/fuel-dev/pull/44",
-    "author": "vitalos-org-bot[bot]",
-    "head": "codex/ci-fix-fuel-dev-dependabot",
-    "base": "master",
-    "draft": false
-   },
-   {
     "number": 43,
     "title": "deps: bump the minor-and-patch group across 1 directory with 24 updates",
     "created_at": "2026-12-01T02:28:19Z",
@@ -514,7 +512,7 @@
     "number": 42,
     "title": "ci: bump the actions group with 4 updates",
     "created_at": "2026-12-01T02:15:54Z",
-    "updated_at": "2026-12-01T02:15:59Z",
+    "updated_at": "2026-12-01T19:32:08Z",
     "labels": [
      "dependencies",
      "github_actions"
@@ -529,7 +527,7 @@
     "number": 39,
     "title": "Cutover: dashboard engine in vitalos-org",
     "created_at": "2026-11-29T14:09:03Z",
-    "updated_at": "2026-11-29T14:09:03Z",
+    "updated_at": "2026-12-01T18:55:04Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/fuel-dev/pull/39",
     "author": "nimmsel23",
