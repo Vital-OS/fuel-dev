@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-01T19:32:24+00:00",
+  "generated_at": "2026-12-01T23:02:30+00:00",
   "repo": "Vital-OS/fuel-dev",
   "meta": {
    "name": "fuel-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fuel-dev",
-   "pushed_at": "2026-12-01T19:32:03Z",
+   "pushed_at": "2026-12-01T19:50:15Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fuel-dev/"
@@ -238,6 +238,116 @@
   ],
   "workflows": [
    {
+    "name": "Preview (Fuel)",
+    "branch": "codex/ci-fix-fuel-dev-websocket-crossspawn",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-01T19:50:31Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46730897299",
+    "sha": "9e743af"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/ci-fix-fuel-dev-websocket-crossspawn",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-01T19:50:30Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46730897120",
+    "sha": "9e743af"
+   },
+   {
+    "name": "Check (Fuel)",
+    "branch": "codex/ci-fix-fuel-dev-websocket-crossspawn",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-01T19:50:30Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46730897022",
+    "sha": "9e743af"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "dependabot/npm_and_yarn/minor-and-patch-76aa44efb5",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-01T19:40:49Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46729045487",
+    "sha": "5501128"
+   },
+   {
+    "name": "Check (Fuel)",
+    "branch": "dependabot/npm_and_yarn/minor-and-patch-76aa44efb5",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-01T19:40:48Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46729044539",
+    "sha": "5501128"
+   },
+   {
+    "name": "Preview (Fuel)",
+    "branch": "dependabot/npm_and_yarn/minor-and-patch-76aa44efb5",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-01T19:40:48Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46729044272",
+    "sha": "5501128"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "dependabot/npm_and_yarn/terser-5.51.4",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-01T19:33:59Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46727761649",
+    "sha": "b4289fc"
+   },
+   {
+    "name": "Preview (Fuel)",
+    "branch": "dependabot/npm_and_yarn/terser-5.51.4",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-01T19:33:58Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46727758620",
+    "sha": "b4289fc"
+   },
+   {
+    "name": "Check (Fuel)",
+    "branch": "dependabot/npm_and_yarn/terser-5.51.4",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-01T19:33:58Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46727758257",
+    "sha": "b4289fc"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "dependabot/github_actions/actions-f53d73353a",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-01T19:33:13Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46727616901",
+    "sha": "3e7a90a"
+   },
+   {
+    "name": "Check (Fuel)",
+    "branch": "dependabot/github_actions/actions-f53d73353a",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-01T19:33:12Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46727614174",
+    "sha": "3e7a90a"
+   },
+   {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
     "event": "check_suite",
@@ -261,8 +371,8 @@
     "name": "Live Deploy (Fuel Mini-Apps je Tab)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-01T19:32:04Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46727402025",
     "sha": "b7edd89"
@@ -271,8 +381,8 @@
     "name": "Live Deploy (Fuel master)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-01T19:32:04Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46727401996",
     "sha": "b7edd89"
@@ -281,8 +391,8 @@
     "name": "Check (Fuel)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-01T19:32:04Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46727401819",
     "sha": "b7edd89"
@@ -389,26 +499,6 @@
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "dependabot/github_actions/actions-f53d73353a",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T02:16:01Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46559754858",
-    "sha": "c74ba11"
-   },
-   {
-    "name": "Check (Fuel)",
-    "branch": "dependabot/github_actions/actions-f53d73353a",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T02:16:01Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46559754245",
-    "sha": "c74ba11"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "codex/trunk-based",
     "event": "pull_request_target",
     "status": "completed",
@@ -494,6 +584,48 @@
   ],
   "pulls": [
    {
+    "number": 48,
+    "title": "ci: websocket-driver 0.8.2 und cross-spawn 7.1.2 per Override",
+    "created_at": "2026-12-01T19:50:25Z",
+    "updated_at": "2026-12-01T19:51:27Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/fuel-dev/pull/48",
+    "author": "vitalos-org-bot[bot]",
+    "head": "codex/ci-fix-fuel-dev-websocket-crossspawn",
+    "base": "master",
+    "draft": false
+   },
+   {
+    "number": 47,
+    "title": "deps: bump the minor-and-patch group across 1 directory with 20 updates",
+    "created_at": "2026-12-01T19:40:39Z",
+    "updated_at": "2026-12-01T19:40:45Z",
+    "labels": [
+     "dependencies",
+     "javascript"
+    ],
+    "url": "https://github.com/Vital-OS/fuel-dev/pull/47",
+    "author": "dependabot[bot]",
+    "head": "dependabot/npm_and_yarn/minor-and-patch-76aa44efb5",
+    "base": "master",
+    "draft": false
+   },
+   {
+    "number": 46,
+    "title": "deps: bump terser from 5.51.2 to 5.51.4",
+    "created_at": "2026-12-01T19:33:50Z",
+    "updated_at": "2026-12-01T19:33:54Z",
+    "labels": [
+     "dependencies",
+     "javascript"
+    ],
+    "url": "https://github.com/Vital-OS/fuel-dev/pull/46",
+    "author": "dependabot[bot]",
+    "head": "dependabot/npm_and_yarn/terser-5.51.4",
+    "base": "master",
+    "draft": false
+   },
+   {
     "number": 43,
     "title": "deps: bump the minor-and-patch group across 1 directory with 24 updates",
     "created_at": "2026-12-01T02:28:19Z",
@@ -510,9 +642,9 @@
    },
    {
     "number": 42,
-    "title": "ci: bump the actions group with 4 updates",
+    "title": "ci: bump the actions group across 1 directory with 4 updates",
     "created_at": "2026-12-01T02:15:54Z",
-    "updated_at": "2026-12-01T19:32:08Z",
+    "updated_at": "2026-12-01T19:33:07Z",
     "labels": [
      "dependencies",
      "github_actions"
