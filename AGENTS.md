@@ -47,17 +47,16 @@ Siehe `docs/BACKEND-MOVED.md`.
 <!-- release-weg:start -->
 ## Release-Weg und Branches (Fuel)
 
-Stand 2026-11-09. Ausführlich: `~/vitalos/docs/DEPLOYMENT.md`.
+Stand 2026-11-30. Trunk-basiert: [Entscheid](https://github.com/nimmsel23/vos/blob/codex/bot-zusammenspiel-vital-os/org/DECISIONS/2026-11-30-trunk-based-dev-repos.md) (vos#187). `master` ist der einzige Hauptbranch.
 
-**dev → master** (+ Shell-Pin auf `origin/master`)
+| Branch | Rolle |
+|---|---|
+| `codex/` `vibe/` `claude/` `research/` `orch/` | Arbeit. PR direkt gegen `master`. Der Org-Bot mergt bei grünen Checks. |
+| `master` | **Standalone-Prod** (Hosting-Target `client` = vos-fuel.web.app; die Fuel-Mini-Apps `vos-fuel-*` laufen nie per CI, nur manuell). Check läuft auf PR und auf Push. Live-Deploy nur per CI (`Live Deploy (Fuel master)`). |
+| `dev` | Liegt noch, wird nicht gelöscht und nicht neu angelegt. Kein Promote, kein Workflow-Trigger. |
+| `vitalos` | **Legacy** (darf remote noch existieren) — kein Pin-Ziel mehr. |
 
-| Branch | Rolle | Lokal |
-|---|---|---|
-| `dev` | Edits und Previews (Preview-Channel `dev`, PR-Channel je PR) | ja — dieser Klon steht fest auf `dev` |
-| `master` | **Standalone-Prod** (Hosting-Target `client` = vos-fuel.web.app (die Fuel-Mini-Apps `vos-fuel-*` laufen nie per CI, nur manuell)); deployt nur per CI (`Live Deploy (Fuel master)`) | nein, lokal nicht nötig |
-| `vitalos` | **Legacy** (darf remote noch existieren) — kein Pin-Ziel mehr | nicht für Shell nutzen |
-
-- Release (automatisch): `dev` committen und pushen. Nach grünem Check promotet `automerge.yml` nach `master` und startet den Live-Deploy. Direkte Pushes auf `master` vermeiden; Hotfixes über `dev`.
+- Preview: PR-Kanal je PR. Der feste Kanal „dev“ entfällt.
 - Shell: `vos-release` / `vos-ship` pinnt `origin/master` (detached im `*-app`) und bumpt den Meta-Pointer → `deploy-shell.yml`. Vorher `vos-overview`.
 - `.gitmodules` im Meta-Repo: `branch = master`. Kein Auto-Vorspulen eines App-Branches `vitalos` mehr.
 - Parallel-Branches/Worktrees nur mit Owner-Ausnahme.

@@ -5,13 +5,12 @@ updates:
   schedule:
     interval: weekly
     day: monday
-    time: 07:00
+    time: '07:00'
     timezone: Europe/Vienna
   open-pull-requests-limit: 5
   commit-message:
     prefix: ci
   directory: /
-  target-branch: dev
   groups:
     actions:
       patterns:
@@ -20,16 +19,14 @@ updates:
   schedule:
     interval: weekly
     day: monday
-    time: 07:00
+    time: '07:00'
     timezone: Europe/Vienna
   open-pull-requests-limit: 5
   commit-message:
     prefix: deps
   directories:
   - /
-  - /frontend
   - /functions
-  target-branch: dev
   cooldown:
     default-days: 7
   groups:
@@ -41,15 +38,13 @@ updates:
   schedule:
     interval: weekly
     day: monday
-    time: 07:00
+    time: '07:00'
     timezone: Europe/Vienna
   open-pull-requests-limit: 5
   commit-message:
     prefix: deps
   directories:
   - /
-  - /backend
-  target-branch: dev
   cooldown:
     default-days: 7
   groups:

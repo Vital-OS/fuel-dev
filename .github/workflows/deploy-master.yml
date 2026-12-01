@@ -2,7 +2,7 @@
 # Repo + backend (Shared-Stubs unter src/shared → ../../../../backend/fuel/...).
 # Kein vitalos-Meta, keine Fitness-KB, keine Nachbar-Repos (seit Standalone 2026-10).
 #
-# Auslöser: push auf master und workflow_dispatch (automerge.yml) -> baut und deployt live (nur master).
+# Auslöser: push auf master und workflow_dispatch -> baut und deployt live (nur master).
 # Push auf `ci-test/**` -> reiner Build-Test, KEIN Deploy.
 # Shell-Pin im Meta-Repo bleibt bewusst: Pointer-Bump via vos-release/vos-ship.
 
@@ -29,7 +29,7 @@ permissions:
 
 jobs:
   deploy:
-    # dependabot[bot] hat kein SYNC_TOKEN. Job bleibt aus, inklusive Checkout
+    # dependabot[bot] hat kein App-Token. Job bleibt aus, inklusive Checkout
     # backend, Build und Firebase-Deploy. Andere Actors unverändert.
     if: github.actor != 'dependabot[bot]'
     runs-on: ubuntu-latest
@@ -44,15 +44,26 @@ jobs:
           # Volle Historie: der Changelog (scripts/vos-changelog) liest bei workflow_dispatch `git log <parent>..HEAD`.
           fetch-depth: 0
 
+      - name: App-Token für nimmsel23/backend
+        if: github.actor != 'dependabot[bot]'
+        id: backend-token
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ vars.ORG_BOT_APP_ID }}
+          private-key: ${{ secrets.ORG_BOT_PRIVATE_KEY }}
+          owner: nimmsel23
+          repositories: backend
+
       - name: Checkout backend (shared SOT)
         if: github.actor != 'dependabot[bot]'
         uses: actions/checkout@v4
         with:
           repository: nimmsel23/backend
           # Shared liegt auf dev; main ist divergiert/ohne fuel/src/shared.
+          # ref: dev ist der Branch im Backend-Repo, nicht der Branch dieses Repos.
           ref: dev
           path: backend
-          token: ${{ secrets.SYNC_TOKEN }}
+          token: ${{ steps.backend-token.outputs.token }}
 
       - uses: pnpm/action-setup@v4
         with:

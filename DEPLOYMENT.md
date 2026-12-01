@@ -116,7 +116,7 @@ Die GitHub-Actions für Fuel bauen **nicht** in einem nackten Checkout dieses
 Repos, sondern im `vitalos`-Meta-Repo.
 
 Ablauf:
-- `fuel-dev` Workflow checkt `nimmsel23/vitalos` aus
+- `fuel-dev` Workflow checkt `Vital-OS/vitalos` aus
 - Submodule werden initialisiert
 - das Fuel-Submodule wird im Meta-Repo unter `fuel-app/` auf den ausgelösten
   Commit gesetzt

@@ -1,23 +1,16 @@
-# Preview-Deploy für Fuel: dev-Push → 24h-Channel "dev", PR → eigener PR-Channel.
+# Preview-Deploy für Fuel: PR gegen master → eigener PR-Channel (24h).
+# Der feste Kanal „dev“ entfällt (trunk-basiert, Entscheid 2026-11-30, vos#187).
 #
 # Fuel braucht für Shared-Stubs das private backend-Repo (fuel/src/shared) als
 # Geschwister backend/ neben fuel-dev/ — analog lokal ~/dev/backend. Kein vitalos-Meta.
-# Telegram-Link kommt wie bei der lokalen Pipeline (scripts/deploy-preview.mjs).
+# ref: dev beim Backend-Checkout ist der Branch im Repo nimmsel23/backend.
 
-name: Preview (Fuel dev)
+name: Preview (Fuel)
 
 on:
   workflow_dispatch:
-  push:
-    branches: [dev]
-    paths:
-      - 'src/**'
-      - 'vite.config.*'
-      - 'package.json'
-      - 'pnpm-lock.yaml'
-      - '.github/workflows/preview-dev.yml'
   pull_request:
-    branches: [master, dev]
+    branches: [master]
     paths:
       - 'src/**'
       - 'vite.config.*'
@@ -26,8 +19,8 @@ on:
 
 jobs:
   preview:
-    # dependabot[bot] hat kein SYNC_TOKEN und keine Firebase-Secrets. Der ganze Job
-    # bleibt aus: Checkout backend, Install, Build, Deploy Preview Channel, Telegram.
+    # dependabot[bot] hat kein App-Token und keine Firebase-Secrets. Der ganze Job
+    # bleibt aus: Checkout backend, Install, Build, Deploy Preview Channel.
     # Unit-Tests und der Cloud-Build laufen im Workflow Check (Fuel).
     if: github.actor != 'dependabot[bot]'
     runs-on: ubuntu-latest
@@ -42,6 +35,17 @@ jobs:
         with:
           path: fuel-dev
 
+      - name: App-Token für nimmsel23/backend
+        if: github.actor != 'dependabot[bot]'
+        id: backend-token
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ vars.ORG_BOT_APP_ID }}
+          private-key: ${{ secrets.ORG_BOT_PRIVATE_KEY }}
+          owner: nimmsel23
+          repositories: backend
+          permission-contents: read
+
       - name: Checkout backend (shared SOT)
         if: github.actor != 'dependabot[bot]'
         uses: actions/checkout@v4
@@ -49,7 +53,8 @@ jobs:
           repository: nimmsel23/backend
           ref: dev
           path: backend
-          token: ${{ secrets.SYNC_TOKEN }}
+          token: ${{ steps.backend-token.outputs.token }}
+          persist-credentials: false
 
       - uses: pnpm/action-setup@v4
         with:
@@ -81,19 +86,7 @@ jobs:
           projectId: fitness-aos
           # firebase.json kennt fünf Hosting-Targets (Haupt-App + vier Mini-Apps) — Preview nur für die Haupt-App.
           target: client
-          channelId: ${{ github.event_name != 'pull_request' && 'dev' || '' }}
+          # PR: leere channelId → Firebase-PR-Kanal. workflow_dispatch: Kanal "manual"
+          # (24h), nie live und nicht der abgeschaffte Kanal "dev".
+          channelId: ${{ github.event_name != 'pull_request' && 'manual' || '' }}
           expires: 24h
-
-      - name: Telegram-Link senden
-        if: success()
-        uses: appleboy/telegram-action@master
-        with:
-          to: ${{ secrets.TELEGRAM_TO }}
-          token: ${{ secrets.TELEGRAM_TOKEN }}
-          message: |
-            🚀 Preview für Fuel (${{ github.event_name == 'pull_request' && format('PR #{0}', github.event.pull_request.number) || 'dev' }}) gebaut!
-
-            🔗 ${{ steps.firebase_deploy.outputs.details_url }}
-            ⏱️ Gültig 24h.
-
-            Commit: ${{ github.event.pull_request.title || github.event.head_commit.message }}

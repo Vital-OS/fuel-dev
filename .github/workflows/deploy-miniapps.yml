@@ -3,14 +3,14 @@
 # `pnpm run build:miniapp <id>` (VITE_SOLO=<id>, danach stamp-solo). Neue App = Eintrag in der Tabelle
 # (+ mini-app.json, Target, Icon, siehe _note); an diesem Workflow ändert sich nichts.
 #
-# Push auf dev (früher Mini-App-Release ohne Preview) und master deployt nur die betroffenen Apps:
+# Push auf master deployt nur die betroffenen Apps:
 #   - Dateien in den "paths" einer App                        -> diese App
 #   - solo-icons/<id>/                                        -> diese App
 #   - gemeinsamer App-Code (src/ ausser den App-paths, scripts/, vite.config.cjs, package.json,
 #     Lockfile, mini-app.json, firebase.json, miniapps.json) -> alle Apps
 #   - api.local.js ist nur lokaler Dev-Code und löst keinen Mini-App-Deploy aus
-# workflow_dispatch: alle oder eine App gezielt; mit `before` (so startet automerge.yml nach dem
-# Release-Merge) wie ein Push per Diff. Ein Merge mit GITHUB_TOKEN löst keinen push-Trigger aus.
+# workflow_dispatch: alle oder eine App gezielt; mit `before` wie ein Push per Diff.
+# Ein Merge mit GITHUB_TOKEN löst keinen push-Trigger aus.
 # Aufbau wie fitness-dev/deploy-miniapps.yml; Shared-SOT aus backend als backend/.
 
 name: Live Deploy (Fuel Mini-Apps je Tab)
@@ -28,7 +28,6 @@ name: Live Deploy (Fuel Mini-Apps je Tab)
         default: ''
   push:
     branches:
-      - dev
       - master
     paths:
       - 'src/**'
@@ -74,7 +73,7 @@ jobs:
               selected="$INPUT_APP"
             fi
           else
-            BEFORE="${INPUT_BEFORE:-$BEFORE}"   # dispatch mit before (Automerge) diffed wie ein Push
+            BEFORE="${INPUT_BEFORE:-$BEFORE}"   # dispatch mit before diffed wie ein Push
             if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
               changed=$(git diff-tree --no-commit-id --name-only -r "$GITHUB_SHA")
             else
@@ -103,7 +102,7 @@ jobs:
 
   deploy:
     needs: detect
-    # dependabot[bot] hat kein SYNC_TOKEN. Checkout backend, Build und Deploy
+    # dependabot[bot] hat kein App-Token. Checkout backend, Build und Deploy
     # bleiben aus. detect braucht das Backend nicht und läuft weiter.
     if: needs.detect.outputs.any == 'true' && github.actor != 'dependabot[bot]'
     runs-on: ubuntu-latest
@@ -118,14 +117,25 @@ jobs:
         with:
           path: fuel-dev
 
+      - name: App-Token für nimmsel23/backend
+        if: github.actor != 'dependabot[bot]'
+        id: backend-token
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ vars.ORG_BOT_APP_ID }}
+          private-key: ${{ secrets.ORG_BOT_PRIVATE_KEY }}
+          owner: nimmsel23
+          repositories: backend
+
       - name: Checkout backend (shared SOT)
         if: github.actor != 'dependabot[bot]'
         uses: actions/checkout@v4
         with:
           repository: nimmsel23/backend
+          # ref: dev ist der Branch im Backend-Repo, nicht der Branch dieses Repos.
           ref: dev
           path: backend
-          token: ${{ secrets.SYNC_TOKEN }}
+          token: ${{ steps.backend-token.outputs.token }}
 
       - uses: pnpm/action-setup@v4
         with:

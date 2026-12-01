@@ -15,11 +15,11 @@ Fuel is a mobile nutrition journal for meal logging, nutrient review, and supple
 
 ## Project documentation
 
-- [Repository overview](https://github.com/nimmsel23/fuel-dev/blob/dev/README.md)
-- [Nutrition stack](https://github.com/nimmsel23/fuel-dev/blob/dev/NUTRITION.md)
-- [Architecture](https://github.com/nimmsel23/fuel-dev/blob/dev/ARCHITECTURE.md)
-- [Firebase integration](https://github.com/nimmsel23/fuel-dev/blob/dev/FIREBASE.md)
-- [Deployment guide](https://github.com/nimmsel23/fuel-dev/blob/dev/DEPLOYMENT.md)
-- [Fuel source repository](https://github.com/nimmsel23/fuel-dev)
+- [Repository overview](https://github.com/Vital-OS/fuel-dev/blob/dev/README.md)
+- [Nutrition stack](https://github.com/Vital-OS/fuel-dev/blob/dev/NUTRITION.md)
+- [Architecture](https://github.com/Vital-OS/fuel-dev/blob/dev/ARCHITECTURE.md)
+- [Firebase integration](https://github.com/Vital-OS/fuel-dev/blob/dev/FIREBASE.md)
+- [Deployment guide](https://github.com/Vital-OS/fuel-dev/blob/dev/DEPLOYMENT.md)
+- [Fuel source repository](https://github.com/Vital-OS/fuel-dev)
 
 This page is the documentation site's entry point. GitHub Pages publishes this `docs/` directory; the lowercase root `index.html` belongs to the Vite app and remains its build entry.

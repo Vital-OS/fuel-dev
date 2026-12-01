@@ -17,23 +17,15 @@ Doppel-Deploy-Logik reaktiviert.
 
 ### pre-push
 
-**Push auf `dev`:** spiegelt den Staging-Stand nach `~/.local/fuel`
-(`./deploy.sh` ohne Argument = `TARGET=staging`: `build:local` + `frontend/`-Build
-+ rsync, endet vor dem Prod-Block — **kein** `/opt`, **kein** `systemctl`, **kein**
-sudo). Schlägt der Staging-Deploy fehl, läuft der Push trotzdem weiter (dev-Push
-ist das Primärziel, Staging nur der Spiegel) — manuell nachziehen mit
-`npm run deploy:local`. Zusätzlich der Hinweis auf `~/vitalos/bin/fuel-release`
-für den vollen dev→master + Shell-Pin-Flow.
+**Trunk-basiert (2026-11-30):** `master` ist der einzige Hauptbranch. Es gibt
+keinen dev→master-Promote und keinen Staging-Spiegel beim Push auf `dev`.
+Arbeit läuft auf `codex/` `vibe/` `claude/` `research/` `orch/`, der PR geht
+gegen `master`, der Org-Bot mergt bei grünen Checks. Der Live-Deploy der
+eigenständigen App läuft in der CI (`deploy-master.yml`). Ein Push auf den
+liegengebliebenen Branch `dev` deployt nichts und gibt nur einen Hinweis aus.
+Lokales Staging weiter von Hand mit `pnpm run deploy:local`.
 
-**Seit 2026-10-25 – Push auf `dev` im Detail:** Der Staging-Spiegel (`./deploy.sh`,
-kein Prod/sudo) läuft nur noch bei Backend-Änderungen (`fuel/`, `backend/`,
-`server/`, `deploy.sh`; User-Vorgabe 2026-10-26). Der 24h-Preview-Channel
-(Telegram-Link, **nicht live**) läuft nicht mehr im Hook, sondern in CI
-(`.github/workflows/preview-dev.yml`, dev-Push mit Änderungen unter `src/**`; seit 2026-10-26).
-Live-Firebase und `deploy.sh prod` laufen weiterhin nur manuell bzw. (Firebase) beim
-Push auf `master`.
-
-**Push auf `master`:** baut + deployt zu Firebase (`npm run firebase`) wenn der
+**Push auf `master`:** baut + deployt zu Firebase (`pnpm run firebase`) wenn der
 Push relevante Dateien enthält (`src/`, `public/`, `index.html`, `vite.config*`,
 `package.json`, `firebase.json`, `firestore.rules`).
 
