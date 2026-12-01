@@ -4,6 +4,12 @@ allowBuilds:
   '@firebase/util': true
   better-sqlite3: true
   protobufjs: true
+overrides:
+  # @fastify/swagger-ui@2 zieht @fastify/static@6, das glob@8 als Funktion
+  # required. static@6 verträgt glob 14 nicht. static@7 (Fastify 4) nutzt
+  # den named export und bleibt der Konsument; glob selbst auf die gefixte Linie.
+  '@fastify/swagger-ui>@fastify/static': 7.0.4
+  glob: ^14.0.6
 minimumReleaseAgeExclude:
   - fastify@5.7.2
   - form-data@2.5.6

@@ -25,8 +25,39 @@ updates:
   commit-message:
     prefix: deps
   directories:
+  # Nur das Workspace-Root. /functions hat ein eigenes package-lock.json
+  # und ist kein Mitglied (packages: ["."]). Im selben Eintrag läuft
+  # `pnpm update` für Root-Pakete aus /functions und bricht ab, weil
+  # pnpm-lock.yaml und pnpm-workspace.yaml im Parent liegen.
   - /
-  - /functions
+  # Solange pnpm-workspace.yaml diese Overrides pinnt (Rolldown-Preload,
+  # Motion-Linie), hebt Dependabot sie nicht an. pnpm ändert sonst nichts
+  # und der Lauf endet rot.
+  ignore:
+  - dependency-name: vite
+  - dependency-name: "@vitejs/plugin-react"
+  - dependency-name: rolldown
+  - dependency-name: rollup
+  - dependency-name: framer-motion
+  - dependency-name: motion-dom
+  - dependency-name: motion-utils
+  cooldown:
+    default-days: 7
+  groups:
+    minor-and-patch:
+      update-types:
+      - minor
+      - patch
+- package-ecosystem: npm
+  schedule:
+    interval: weekly
+    day: monday
+    time: '07:00'
+    timezone: Europe/Vienna
+  open-pull-requests-limit: 5
+  commit-message:
+    prefix: deps
+  directory: /functions
   cooldown:
     default-days: 7
   groups:
