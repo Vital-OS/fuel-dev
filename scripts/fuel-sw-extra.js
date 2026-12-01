@@ -72,7 +72,9 @@ self.addEventListener('push', (event) => {
 //   nur das verifizierte Firebase-ID-Token. Die App schiebt es per
 //   FUEL_AUTH_TOKEN hierher (src/client/lib/swAuthBridge.js). Ohne Token oder
 //   bei 401 öffnet der SW die App auf #supplements/{datum}/{aktion}/{ids}.
-const IS_CLOUD = self.location.hostname.includes('web.app') || self.location.hostname.includes('firebaseapp.com')
+const IS_CLOUD = ['.web.app', '.firebaseapp.com', '.vercel.app'].some((suffix) =>
+  self.location.hostname.endsWith(suffix),
+)
 const CLOUD_FN_BASE = 'https://europe-west1-fitness-aos.cloudfunctions.net'
 const AUTH_DB = 'fuel-sw-auth'
 const AUTH_KEY = 'idToken'

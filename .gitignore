@@ -47,3 +47,6 @@ dist-solo-*/
 *.env
 .env.*
 .idea/
+
+# Repo-local session log
+/RESULTS.md
