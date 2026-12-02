@@ -10,10 +10,15 @@ overrides:
   # den named export und bleibt der Konsument; glob selbst auf die gefixte Linie.
   '@fastify/swagger-ui>@fastify/static': 7.0.4
   glob: ^14.0.6
+  # Dieselbe Linie wie im Root. Konsument ist faye-websocket@0.11.4 über
+  # @firebase/database-compat (firebase-admin). 0.8.3 (2026-12-01) ist jünger
+  # als minimumReleaseAge 24h — Lockfile bleibt auf 0.8.2.
+  # cross-spawn liegt in diesem Baum nicht (glob 14 hat foreground-child
+  # abgelöst); der Root-Override deckt den einzigen Konsumenten.
+  websocket-driver: ^0.8.1
 minimumReleaseAgeExclude:
   - fastify@5.7.2
   - form-data@2.5.6
-  - websocket-driver@0.7.5
   - fast-uri@3.1.4
   - fast-uri@2.4.3
   - find-my-way@9.6.1
