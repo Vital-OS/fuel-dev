@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-01T23:02:30+00:00",
+  "generated_at": "2026-12-02T15:48:44+00:00",
   "repo": "Vital-OS/fuel-dev",
   "meta": {
    "name": "fuel-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fuel-dev",
-   "pushed_at": "2026-12-01T19:50:15Z",
+   "pushed_at": "2026-12-02T15:48:23Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fuel-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 3,
+   "dev_behind": 4,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "6234bb4 2026-11-29T18:20:23+01:00",
-   "master_head": "b7edd89 2026-12-01T19:31:59Z"
+   "master_head": "db3aae7 2026-12-02T15:48:20Z"
   },
   "work": {
    "branch": "master",
-   "sha": "b7edd8947cea1d1bff7ed5f9497bd8bae2147717"
+   "sha": "db3aae7736d7795c8b066a4da84f2a69941d09ac"
   },
   "commits": [
+   {
+    "sha": "db3aae7",
+    "date": "2026-12-02T15:48:20Z",
+    "author": "vitalos-org-bot[bot]",
+    "subject": "ci: websocket-driver 0.8.2 und cross-spawn 7.1.2 per Override (#48)"
+   },
    {
     "sha": "b7edd89",
     "date": "2026-12-01T19:31:59Z",
@@ -142,22 +148,12 @@
     "date": "2026-11-24T08:41:07+01:00",
     "author": "nimmsel23",
     "subject": "ci(org-bot): v2 wartet auf PR-Events auf angemeldete Checks"
-   },
-   {
-    "sha": "da1dd62",
-    "date": "2026-11-24T08:39:46+01:00",
-    "author": "nimmsel23",
-    "subject": "ci: Org-Bot v2 und CI-Heilung aus Vorlage (vos cto/tools)"
    }
   ],
   "activity": [
    {
-    "day": "2026-11-11",
-    "n": 0
-   },
-   {
     "day": "2026-11-12",
-    "n": 14
+    "n": 4
    },
    {
     "day": "2026-11-13",
@@ -234,9 +230,73 @@
    {
     "day": "2026-12-01",
     "n": 3
+   },
+   {
+    "day": "2026-12-02",
+    "n": 1
    }
   ],
   "workflows": [
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "check_suite",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-02T15:48:35Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46919115195",
+    "sha": "db3aae7"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/ci-fix-fuel-dev-websocket-crossspawn",
+    "event": "pull_request_target",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-02T15:48:30Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46919098662",
+    "sha": "9e743af"
+   },
+   {
+    "name": "Check (Fuel)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-02T15:48:26Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46919086739",
+    "sha": "db3aae7"
+   },
+   {
+    "name": "Live Deploy (Fuel master)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-02T15:48:26Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46919086440",
+    "sha": "db3aae7"
+   },
+   {
+    "name": "Live Deploy (Fuel Mini-Apps je Tab)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-02T15:48:26Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46919086331",
+    "sha": "db3aae7"
+   },
+   {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-02T04:59:19Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46813788544",
+    "sha": "b7edd89"
+   },
    {
     "name": "Preview (Fuel)",
     "branch": "codex/ci-fix-fuel-dev-websocket-crossspawn",
@@ -245,16 +305,6 @@
     "conclusion": "success",
     "created_at": "2026-12-01T19:50:31Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46730897299",
-    "sha": "9e743af"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/ci-fix-fuel-dev-websocket-crossspawn",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T19:50:30Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46730897120",
     "sha": "9e743af"
    },
    {
@@ -349,16 +399,6 @@
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_suite",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-01T19:32:11Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46727424000",
-    "sha": "b7edd89"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "codex/ci-fix-fuel-dev-dependabot",
     "event": "pull_request_target",
     "status": "completed",
@@ -366,36 +406,6 @@
     "created_at": "2026-12-01T19:32:09Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46727418288",
     "sha": "129a152"
-   },
-   {
-    "name": "Live Deploy (Fuel Mini-Apps je Tab)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T19:32:04Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46727402025",
-    "sha": "b7edd89"
-   },
-   {
-    "name": "Live Deploy (Fuel master)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T19:32:04Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46727401996",
-    "sha": "b7edd89"
-   },
-   {
-    "name": "Check (Fuel)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T19:32:04Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46727401819",
-    "sha": "b7edd89"
    },
    {
     "name": "Check (Fuel)",
@@ -436,16 +446,6 @@
     "created_at": "2026-12-01T18:33:59Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46716241373",
     "sha": "3337baf"
-   },
-   {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T07:17:06Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46597100053",
-    "sha": "32cf638"
    },
    {
     "name": "Preview (Fuel)",
@@ -584,22 +584,10 @@
   ],
   "pulls": [
    {
-    "number": 48,
-    "title": "ci: websocket-driver 0.8.2 und cross-spawn 7.1.2 per Override",
-    "created_at": "2026-12-01T19:50:25Z",
-    "updated_at": "2026-12-01T19:51:27Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/fuel-dev/pull/48",
-    "author": "vitalos-org-bot[bot]",
-    "head": "codex/ci-fix-fuel-dev-websocket-crossspawn",
-    "base": "master",
-    "draft": false
-   },
-   {
     "number": 47,
     "title": "deps: bump the minor-and-patch group across 1 directory with 20 updates",
     "created_at": "2026-12-01T19:40:39Z",
-    "updated_at": "2026-12-01T19:40:45Z",
+    "updated_at": "2026-12-02T15:48:31Z",
     "labels": [
      "dependencies",
      "javascript"
@@ -644,7 +632,7 @@
     "number": 42,
     "title": "ci: bump the actions group across 1 directory with 4 updates",
     "created_at": "2026-12-01T02:15:54Z",
-    "updated_at": "2026-12-01T19:33:07Z",
+    "updated_at": "2026-12-02T15:48:31Z",
     "labels": [
      "dependencies",
      "github_actions"
