@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-03T04:13:13+00:00",
+  "generated_at": "2026-12-03T22:19:43+00:00",
   "repo": "Vital-OS/fuel-dev",
   "meta": {
    "name": "fuel-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fuel-dev",
-   "pushed_at": "2026-12-02T15:58:11Z",
+   "pushed_at": "2026-12-03T22:19:25Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fuel-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 4,
+   "dev_behind": 5,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "6234bb4 2026-11-29T18:20:23+01:00",
-   "master_head": "db3aae7 2026-12-02T15:48:20Z"
+   "master_head": "327f1b8 2026-12-03T23:19:21+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "db3aae7736d7795c8b066a4da84f2a69941d09ac"
+   "sha": "327f1b8fb40175c43159fdb31f77af9d1cd65639"
   },
   "commits": [
+   {
+    "sha": "327f1b8",
+    "date": "2026-12-03T23:19:21+01:00",
+    "author": "nimmsel23",
+    "subject": "ci(org-bot): Dependabot minor/patch automatisch mergen (#56)"
+   },
    {
     "sha": "db3aae7",
     "date": "2026-12-02T15:48:20Z",
@@ -142,18 +148,12 @@
     "date": "2026-11-24T07:43:01Z",
     "author": "dependabot[bot]",
     "subject": "chore(deps): bump qs and express in /functions (#35)"
-   },
-   {
-    "sha": "9ec5521",
-    "date": "2026-11-24T08:41:07+01:00",
-    "author": "nimmsel23",
-    "subject": "ci(org-bot): v2 wartet auf PR-Events auf angemeldete Checks"
    }
   ],
   "activity": [
    {
     "day": "2026-11-13",
-    "n": 1
+    "n": 0
    },
    {
     "day": "2026-11-14",
@@ -233,18 +233,78 @@
    },
    {
     "day": "2026-12-03",
-    "n": 0
+    "n": 1
    }
   ],
   "workflows": [
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "check_run",
+    "event": "workflow_dispatch",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-03T22:19:29Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47216131820",
+    "sha": "327f1b8"
+   },
+   {
+    "name": "Live Deploy (Fuel master)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-03T22:19:26Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47216122012",
+    "sha": "327f1b8"
+   },
+   {
+    "name": "Check (Fuel)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-03T22:19:26Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47216121992",
+    "sha": "327f1b8"
+   },
+   {
+    "name": "Check (Fuel)",
+    "branch": "codex/org-bot-dependabot",
+    "event": "pull_request",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-02T15:58:53Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46921201279",
+    "created_at": "2026-12-03T22:18:20Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47215930279",
+    "sha": "31f7d99"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/org-bot-dependabot",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-03T22:18:19Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47215925817",
+    "sha": "31f7d99"
+   },
+   {
+    "name": ".github/workflows/org-bot.yml",
+    "branch": "codex/org-bot-dependabot",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-03T20:47:03Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47199618208",
+    "sha": "13b52bf"
+   },
+   {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-03T04:53:41Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47038573339",
     "sha": "db3aae7"
    },
    {
@@ -308,26 +368,6 @@
     "sha": "9e743af"
    },
    {
-    "name": "Check (Fuel)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-02T15:48:26Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46919086739",
-    "sha": "db3aae7"
-   },
-   {
-    "name": "Live Deploy (Fuel master)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-02T15:48:26Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46919086440",
-    "sha": "db3aae7"
-   },
-   {
     "name": "Live Deploy (Fuel Mini-Apps je Tab)",
     "branch": "master",
     "event": "push",
@@ -336,16 +376,6 @@
     "created_at": "2026-12-02T15:48:26Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46919086331",
     "sha": "db3aae7"
-   },
-   {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-02T04:59:19Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46813788544",
-    "sha": "b7edd89"
    },
    {
     "name": "Preview (Fuel)",
@@ -476,39 +506,72 @@
     "created_at": "2026-12-01T02:28:25Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46561318556",
     "sha": "9cc6948"
-   },
-   {
-    "name": "Preview (Fuel)",
-    "branch": "dependabot/npm_and_yarn/minor-and-patch-1a9a057981",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-01T02:28:25Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46561317722",
-    "sha": "9cc6948"
-   },
-   {
-    "name": "Check (Fuel)",
-    "branch": "dependabot/npm_and_yarn/minor-and-patch-1a9a057981",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T02:28:25Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46561317694",
-    "sha": "9cc6948"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/trunk-based",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T02:15:04Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46559626879",
-    "sha": "6efab1f"
    }
   ],
   "issues": [
+   {
+    "number": 55,
+    "title": "Epic: Adaptive Fuel Reminders & Smart Interventions",
+    "created_at": "2026-12-03T12:15:18Z",
+    "updated_at": "2026-12-03T12:15:18Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/fuel-dev/issues/55",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 54,
+    "title": "Adaptive reminder timing: learn from user responses",
+    "created_at": "2026-12-03T12:15:09Z",
+    "updated_at": "2026-12-03T12:15:09Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/fuel-dev/issues/54",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 53,
+    "title": "I need food now: immediate meal suggestions",
+    "created_at": "2026-12-03T12:15:05Z",
+    "updated_at": "2026-12-03T12:15:05Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/fuel-dev/issues/53",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 52,
+    "title": "Fuel Strike: escalation and reminder fatigue controls",
+    "created_at": "2026-12-03T12:15:04Z",
+    "updated_at": "2026-12-03T12:15:04Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/fuel-dev/issues/52",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 51,
+    "title": "Body Check: focus-session-aware nutrition reminders",
+    "created_at": "2026-12-03T12:15:01Z",
+    "updated_at": "2026-12-03T12:15:01Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/fuel-dev/issues/51",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 50,
+    "title": "Service Worker: actionable Fuel push notifications",
+    "created_at": "2026-12-03T12:14:59Z",
+    "updated_at": "2026-12-03T12:14:59Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/fuel-dev/issues/50",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 49,
+    "title": "Adaptive reminder engine: Meal & hydration gaps",
+    "created_at": "2026-12-03T12:14:57Z",
+    "updated_at": "2026-12-03T12:14:57Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/fuel-dev/issues/49",
+    "author": "nimmsel23"
+   },
    {
     "number": 32,
     "title": "App Check: reCAPTCHA-Schwelle (minValidScore) senken für iPhone-Safari-PWA",
