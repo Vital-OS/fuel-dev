@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-02T15:48:44+00:00",
+  "generated_at": "2026-12-03T04:13:13+00:00",
   "repo": "Vital-OS/fuel-dev",
   "meta": {
    "name": "fuel-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fuel-dev",
-   "pushed_at": "2026-12-02T15:48:23Z",
+   "pushed_at": "2026-12-02T15:58:11Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fuel-dev/"
@@ -152,12 +152,8 @@
   ],
   "activity": [
    {
-    "day": "2026-11-12",
-    "n": 4
-   },
-   {
     "day": "2026-11-13",
-    "n": 7
+    "n": 1
    },
    {
     "day": "2026-11-14",
@@ -234,25 +230,79 @@
    {
     "day": "2026-12-02",
     "n": 1
+   },
+   {
+    "day": "2026-12-03",
+    "n": 0
    }
   ],
   "workflows": [
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "check_suite",
+    "event": "check_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-02T15:58:53Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46921201279",
+    "sha": "db3aae7"
+   },
+   {
+    "name": "Preview (Fuel)",
+    "branch": "dependabot/npm_and_yarn/minor-and-patch-76aa44efb5",
+    "event": "pull_request",
     "status": "completed",
     "conclusion": "skipped",
-    "created_at": "2026-12-02T15:48:35Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46919115195",
-    "sha": "db3aae7"
+    "created_at": "2026-12-02T15:58:19Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46921093804",
+    "sha": "ab504a9"
+   },
+   {
+    "name": "Check (Fuel)",
+    "branch": "dependabot/npm_and_yarn/minor-and-patch-76aa44efb5",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-02T15:58:19Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46921093781",
+    "sha": "ab504a9"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "dependabot/npm_and_yarn/minor-and-patch-76aa44efb5",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-02T15:58:17Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46921087891",
+    "sha": "ab504a9"
+   },
+   {
+    "name": "Check (Fuel)",
+    "branch": "dependabot/github_actions/actions-f53d73353a",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-02T15:49:47Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46919356420",
+    "sha": "027c5b8"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "dependabot/github_actions/actions-f53d73353a",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-02T15:49:46Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46919352942",
+    "sha": "027c5b8"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "codex/ci-fix-fuel-dev-websocket-crossspawn",
     "event": "pull_request_target",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-02T15:48:30Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46919098662",
     "sha": "9e743af"
@@ -261,8 +311,8 @@
     "name": "Check (Fuel)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-02T15:48:26Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46919086739",
     "sha": "db3aae7"
@@ -271,8 +321,8 @@
     "name": "Live Deploy (Fuel master)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-02T15:48:26Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46919086440",
     "sha": "db3aae7"
@@ -281,8 +331,8 @@
     "name": "Live Deploy (Fuel Mini-Apps je Tab)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-02T15:48:26Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46919086331",
     "sha": "db3aae7"
@@ -319,36 +369,6 @@
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "dependabot/npm_and_yarn/minor-and-patch-76aa44efb5",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T19:40:49Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46729045487",
-    "sha": "5501128"
-   },
-   {
-    "name": "Check (Fuel)",
-    "branch": "dependabot/npm_and_yarn/minor-and-patch-76aa44efb5",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T19:40:48Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46729044539",
-    "sha": "5501128"
-   },
-   {
-    "name": "Preview (Fuel)",
-    "branch": "dependabot/npm_and_yarn/minor-and-patch-76aa44efb5",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-01T19:40:48Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46729044272",
-    "sha": "5501128"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "dependabot/npm_and_yarn/terser-5.51.4",
     "event": "pull_request_target",
     "status": "completed",
@@ -376,26 +396,6 @@
     "created_at": "2026-12-01T19:33:58Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46727758257",
     "sha": "b4289fc"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "dependabot/github_actions/actions-f53d73353a",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T19:33:13Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46727616901",
-    "sha": "3e7a90a"
-   },
-   {
-    "name": "Check (Fuel)",
-    "branch": "dependabot/github_actions/actions-f53d73353a",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T19:33:12Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46727614174",
-    "sha": "3e7a90a"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -506,56 +506,6 @@
     "created_at": "2026-12-01T02:15:04Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46559626879",
     "sha": "6efab1f"
-   },
-   {
-    "name": "Auto-Promote dev -> master (Check (Fuel))",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-30T23:23:14Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46536146752",
-    "sha": "6234bb4"
-   },
-   {
-    "name": "PR-AutoMerge (Dependabot -> dev)",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-11-30T21:53:21Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46521410428",
-    "sha": "6234bb4"
-   },
-   {
-    "name": "Gemini CI Agent",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-30T21:53:21Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46521410416",
-    "sha": "6234bb4"
-   },
-   {
-    "name": "Check (Fuel)",
-    "branch": "codex/trunk-based",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-30T21:52:42Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46521300913",
-    "sha": "6efab1f"
-   },
-   {
-    "name": "Gemini CI Agent",
-    "branch": "codex/trunk-based",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-30T21:52:41Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/46521297803",
-    "sha": "6efab1f"
    }
   ],
   "issues": [
@@ -587,7 +537,7 @@
     "number": 47,
     "title": "deps: bump the minor-and-patch group across 1 directory with 20 updates",
     "created_at": "2026-12-01T19:40:39Z",
-    "updated_at": "2026-12-02T15:48:31Z",
+    "updated_at": "2026-12-02T15:58:47Z",
     "labels": [
      "dependencies",
      "javascript"
@@ -632,7 +582,7 @@
     "number": 42,
     "title": "ci: bump the actions group across 1 directory with 4 updates",
     "created_at": "2026-12-01T02:15:54Z",
-    "updated_at": "2026-12-02T15:48:31Z",
+    "updated_at": "2026-12-02T15:49:44Z",
     "labels": [
      "dependencies",
      "github_actions"
