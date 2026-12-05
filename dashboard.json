@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-05T16:00:17+00:00",
+  "generated_at": "2026-12-05T18:00:32+00:00",
   "repo": "Vital-OS/fuel-dev",
   "meta": {
    "name": "fuel-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fuel-dev",
-   "pushed_at": "2026-12-05T15:59:57Z",
+   "pushed_at": "2026-12-05T18:00:05Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fuel-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 18,
+   "dev_behind": 19,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "6234bb4 2026-11-29T18:20:23+01:00",
-   "master_head": "84f61c0 2026-12-05T16:59:55+01:00"
+   "master_head": "d5867cd 2026-12-05T19:00:00+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "84f61c044d54f2cd240895cda29d92e110f7b63b"
+   "sha": "d5867cd326ed8ab76aa662934a27ea16bacb0d7b"
   },
   "commits": [
+   {
+    "sha": "d5867cd",
+    "date": "2026-12-05T19:00:00+01:00",
+    "author": "nimmsel23",
+    "subject": "feat(twa): Fuel Centre als Android-TWA-APK (vos-fuel.web.app)"
+   },
    {
     "sha": "84f61c0",
     "date": "2026-12-05T16:59:55+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-11-29T18:20:23+01:00",
     "author": "Alpha",
     "subject": "fix(functions): admin-Fassade statt Direktimport in supplement-actions — Test-Vertrag (Stub-Injektion) wiederhergestellt"
-   },
-   {
-    "sha": "0c1824e",
-    "date": "2026-11-29T17:26:36+01:00",
-    "author": "Alpha",
-    "subject": "fix(functions): modular firebase-admin imports — v14 entfernt Namespace-Zugriffe (admin.firestore/auth/messaging)"
    }
   ],
   "activity": [
@@ -233,19 +233,19 @@
    },
    {
     "day": "2026-12-05",
-    "n": 13
+    "n": 14
    }
   ],
   "workflows": [
    {
-    "name": "Org-Bot (PR anlegen & mergen)",
+    "name": "Check (Fuel)",
     "branch": "master",
-    "event": "check_suite",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-05T16:00:03Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47539403571",
-    "sha": "84f61c0"
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-05T18:00:08Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47551070996",
+    "sha": "d5867cd"
    },
    {
     "name": "Live Deploy (Fuel master)",
@@ -253,18 +253,18 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-05T15:59:58Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47539395904",
-    "sha": "84f61c0"
+    "created_at": "2026-12-05T18:00:08Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47551070735",
+    "sha": "d5867cd"
    },
    {
-    "name": "Check (Fuel)",
+    "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-05T15:59:58Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47539395854",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-05T16:00:49Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47539489948",
     "sha": "84f61c0"
    },
    {
@@ -608,7 +608,7 @@
    "live": "https://fuel-vos.web.app",
    "apk": null,
    "twa_apk": null,
-   "twa_pending": false
+   "twa_pending": true
   }
  },
  "assessment": {
