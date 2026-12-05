@@ -18,6 +18,8 @@ Fuel erfasst, was gegessen wird — Freitext, Katalog, Foto/Bon — und analysie
 
 KI-Analyse heimischer Lebensmittel im DACH-Kontext (de-AT, Rohgewicht-Logik, Markenprodukte gegen echte Herstellerangaben via wöchentlicher Haiku-Verifikation), offline-tolerant als PWA mit durable Outbox. Bring! ist der UX-Benchmark für den Einkaufszettel; das eigene Gerichts-Logging bleibt der Alleinstellungsanspruch.
 
+**Ontologie (Owner-Statement 2026-12-05):** Fuel ist die tägliche Ernährungs-Notiz als Logger/Tracker — wie Fitness die tägliche Fitness-Notiz und Relax ebenso. Die gemeinsame Grundlage aller User-Apps sind journal-dev und die VitalOS-Shell; sie verkörpern das smarte Logging, das Fuel vorlebt. Langfristig („wenn es richtig gut funktioniert") ist fuel-dev nur noch eine besondere Ernährungs-Maske — Shell oder Wrapper um journal-dev, denn Journal ist im Kern die tägliche Notiz. Coach ist die Backdoor-Shell um das Ganze: täglicher Zugang zu den Daten aller User und Bedienung der C-Suites.
+
 ## Operating Context
 
 - **Cloud-first**: App läuft via Firestore (Optimistic Save + Offline-Outbox mit Replay/Receipts); Konnektivität darf das Logging nie blockieren.
