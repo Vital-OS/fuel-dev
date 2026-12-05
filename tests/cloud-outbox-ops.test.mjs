@@ -8,6 +8,9 @@ test('Katalog-Upsert: neu anhängen, per ID ersetzen, per Name die bestehende ID
   assert.equal(applyCatalogOp(base, { op: 'upsert', item: { id: 'a', name: 'Hafer' } })[0].name, 'Hafer');
   const byName = applyCatalogOp(base, { op: 'upsert', matchName: true, item: { id: 'neu', name: '  haferflocken ' } });
   assert.equal(byName.length, 1); assert.equal(byName[0].id, 'a');
+  // matchName falten (matchKey): Mengen-/Pluralvariante trifft denselben Eintrag
+  const folded = applyCatalogOp(base, { op: 'upsert', matchName: true, item: { id: 'neu', name: '2 Haferflocken' } });
+  assert.equal(folded.length, 1); assert.equal(folded[0].id, 'a');
   // ohne matchName (Supplements) bleibt ein Namens-Duplikat bewusst ein zweiter Eintrag
   assert.equal(applyCatalogOp(base, { op: 'upsert', item: { id: 'neu', name: 'Haferflocken' } }).length, 2);
 });

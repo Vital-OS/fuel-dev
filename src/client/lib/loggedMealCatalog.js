@@ -1,13 +1,16 @@
 import { normalizeMealMacros } from "./mealMacros.js";
 import { mealDetails } from "./mealDetails.js";
-const normalize = name => String(name || "").trim().toLowerCase().replace(/\s+/g, " ");
+import { matchKey } from "./kitchenLogic.js";
 
 // Runs inside the log transaction, including durable offline replay. Its stable
 // ID and the log receipt keep retries from duplicating entries or use counts.
+// Duplikat-Schutz läuft über den gefalteten Namen (matchKey): "2 Käsleberkäsesemmeln"
+// und "Käsleberkäsesemmel" sind dieselbe Speise — exakte Namen haben hier die
+// Katalog-Varianten erzeugt.
 export function catalogFromLoggedMeal(items, meal) {
   if (!meal.description || meal.catalog_id) return items;
   const next = [...items];
-  const idx = next.findIndex(item => normalize(item.name) === normalize(meal.description));
+  const idx = next.findIndex(item => matchKey(item.name) === matchKey(meal.description));
   const now = meal.logged_at || meal.time;
   if (idx >= 0) {
     const current = next[idx];

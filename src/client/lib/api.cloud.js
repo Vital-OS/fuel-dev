@@ -2,6 +2,7 @@
 import * as firestore from "./db.firestore.js";
 import { submitCloudLog } from "./cloudOutbox.js";
 import { mealFromCatalogItem } from "./catalogMeal.js";
+import { matchKey } from "./kitchenLogic.js";
 
 async function searchOFF(query, limit) {
   const url = `https://world.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(query)}&search_simple=1&action=process&json=1&page_size=${limit}`;
