@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-05T23:04:40+00:00",
+  "generated_at": "2026-12-05T23:09:52+00:00",
   "repo": "Vital-OS/fuel-dev",
   "meta": {
    "name": "fuel-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fuel-dev",
-   "pushed_at": "2026-12-05T23:04:22Z",
+   "pushed_at": "2026-12-05T23:09:27Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fuel-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 20,
+   "dev_behind": 21,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "6234bb4 2026-11-29T18:20:23+01:00",
-   "master_head": "e9419d7 2026-12-06T00:04:14+01:00"
+   "master_head": "df87645 2026-12-06T00:09:21+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "e9419d7b9f8c77a835728ef3fb527252f5ea6bb5"
+   "sha": "df87645b251f02f34f198c95f9932c3be77df370"
   },
   "commits": [
+   {
+    "sha": "df87645",
+    "date": "2026-12-06T00:09:21+01:00",
+    "author": "nimmsel23",
+    "subject": "refactor(twa): TWA-Werkzeug zentral ins Meta-Repo — scripts/twa-apk.sh raus"
+   },
    {
     "sha": "e9419d7",
     "date": "2026-12-06T00:04:14+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-01T19:42:18+01:00",
     "author": "vitalos-org-bot[bot]",
     "subject": "fix(push): route Vercel supplement actions to Firebase (#45)"
-   },
-   {
-    "sha": "32cf638",
-    "date": "2026-12-01T02:14:56Z",
-    "author": "vitalos-org-bot[bot]",
-    "subject": "ci: trunk-basiert — master ist der einzige Hauptbranch (#41)"
    }
   ],
   "activity": [
@@ -243,19 +243,9 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-05T23:04:24Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47580398585",
-    "sha": "e9419d7"
-   },
-   {
-    "name": "Live Deploy (Fuel master)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-05T23:04:24Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47580398440",
-    "sha": "e9419d7"
+    "created_at": "2026-12-05T23:09:29Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47580869970",
+    "sha": "df87645"
    },
    {
     "name": "Live Deploy (Fuel Mini-Apps je Tab)",
@@ -263,8 +253,28 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-05T23:04:24Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47580398427",
+    "created_at": "2026-12-05T23:09:29Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47580869969",
+    "sha": "df87645"
+   },
+   {
+    "name": "Live Deploy (Fuel master)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-05T23:09:29Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47580869926",
+    "sha": "df87645"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-05T23:05:12Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47580473919",
     "sha": "e9419d7"
    },
    {
@@ -275,16 +285,6 @@
     "conclusion": "success",
     "created_at": "2026-12-05T21:29:16Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47571443909",
-    "sha": "d5867cd"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-05T18:48:19Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47555865508",
     "sha": "d5867cd"
    },
    {
@@ -436,26 +436,6 @@
     "created_at": "2026-12-05T14:21:32Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47530070666",
     "sha": "95d0df2"
-   },
-   {
-    "name": "Check (Fuel)",
-    "branch": "docs/product-ontologie",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-05T13:47:16Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47526889939",
-    "sha": "33dd96f"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "docs/product-ontologie",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-05T13:47:16Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47526889831",
-    "sha": "33dd96f"
    }
   ],
   "issues": [
