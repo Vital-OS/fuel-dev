@@ -1,4 +1,5 @@
 import * as Dialog from "@radix-ui/react-dialog";
+import { useEffect, useState } from "react";
 import { X, Pencil, Trash2 } from "lucide-react";
 import { twMerge } from "tailwind-merge";
 import { formatMetric } from "../../shared/utils/utils.js";
@@ -114,4 +115,21 @@ export function Field({ label, children, className }) {
 
 export function Input(props) {
   return <input className={inputClassName} {...props} />;
+}
+
+const SPINNER_FRAMES = "⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏";
+
+// Braille-Spinner im npm/gum-Stil: läuft neben dem Text statt modale Lastigkeit
+// aufzubauen — signalisiert Hintergrundarbeit, für die nicht gewartet werden muss.
+export function Spinner({ className = "" }) {
+  const [frame, setFrame] = useState(0);
+  useEffect(() => {
+    const timer = setInterval(() => setFrame((f) => (f + 1) % SPINNER_FRAMES.length), 80);
+    return () => clearInterval(timer);
+  }, []);
+  return (
+    <span aria-hidden="true" className={twMerge("inline-block w-[1em] text-center", className)}>
+      {SPINNER_FRAMES[frame]}
+    </span>
+  );
 }

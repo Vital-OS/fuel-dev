@@ -11,6 +11,7 @@ import { syncPotAfterMealChange } from "../../hooks/usePots.js";
 import { useAiMealLogger } from "../../hooks/useAiMealLogger.js";
 import { useSettings } from "../../store.js";
 import FoodSearch from "../../components/FoodSearch.jsx";
+import { Spinner } from "../../components/ui.jsx";
 import ScannerModal from "./components/ScannerModal.jsx";
 import MealListMinimal from "./components/MealListMinimal.jsx";
 import MealListDashboard, { StatTile } from "./components/MealListDashboard.jsx";
@@ -111,6 +112,7 @@ export default function LogView({ date, nutrition, notes, journal, mode }) {
   const {
     text: aiText, setText: setAiText, loading: aiLoading, error: aiError,
     submit: handleAiLog, pendingEntries: pendingAiEntries, reanalyzePending,
+    analyzingEntryId: analyzingAiEntryId,
   } = useAiMealLogger(date);
 
   useEffect(() => {
@@ -647,24 +649,41 @@ export default function LogView({ date, nutrition, notes, journal, mode }) {
     </div>
   );
 
+  const pendingAiAnalyzing = pendingAiEntries.some((entry) => entry.id === analyzingAiEntryId);
   const pendingAiBlock = AI_ENABLED && cloud && pendingAiEntries.length > 0 && (
     <div className="rounded-3xl border border-amber-400/20 bg-amber-400/5 p-5 backdrop-blur">
       <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-widest text-amber-300">
-        <AlertTriangle className="h-4 w-4" />
-        Wartet auf Analyse ({pendingAiEntries.length})
+        {pendingAiAnalyzing ? (
+          <>
+            <Spinner className="text-base leading-none" />
+            Gespeichert — KI analysiert ({pendingAiEntries.length})
+          </>
+        ) : (
+          <>
+            <AlertTriangle className="h-4 w-4" />
+            Analyse ausstehend ({pendingAiEntries.length})
+          </>
+        )}
       </h3>
       <div className="space-y-2">
         {pendingAiEntries.map((entry) => (
           <div key={entry.id} className="flex items-center justify-between gap-3 rounded-2xl border border-white/5 bg-slate-900/40 px-4 py-3">
             <div className="min-w-0 flex-1 truncate text-sm text-slate-200">{entry.text}</div>
-            <button
-              onClick={() => reanalyzePending.mutate(entry)}
-              disabled={reanalyzePending.isPending && reanalyzePending.variables?.id === entry.id}
-              title="Neu analysieren"
-              className="flex shrink-0 items-center gap-1.5 rounded-full bg-amber-500/15 px-3 py-1.5 text-xs font-semibold text-amber-300 hover:bg-amber-500/25 transition-colors">
-              <RefreshCw className={twMerge("h-3.5 w-3.5", reanalyzePending.isPending && reanalyzePending.variables?.id === entry.id && "animate-spin")} />
-              Neu analysieren
-            </button>
+            {entry.id === analyzingAiEntryId ? (
+              <span className="flex shrink-0 items-center gap-1.5 text-xs font-semibold text-amber-300">
+                <Spinner className="text-sm leading-none" />
+                wird analysiert
+              </span>
+            ) : (
+              <button
+                onClick={() => reanalyzePending.mutate(entry)}
+                disabled={reanalyzePending.isPending && reanalyzePending.variables?.id === entry.id}
+                title="Neu analysieren"
+                className="flex shrink-0 items-center gap-1.5 rounded-full bg-amber-500/15 px-3 py-1.5 text-xs font-semibold text-amber-300 hover:bg-amber-500/25 transition-colors">
+                <RefreshCw className={twMerge("h-3.5 w-3.5", reanalyzePending.isPending && reanalyzePending.variables?.id === entry.id && "animate-spin")} />
+                Neu analysieren
+              </button>
+            )}
           </div>
         ))}
       </div>
