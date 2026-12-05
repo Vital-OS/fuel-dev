@@ -13,8 +13,19 @@ mit jedem Web-Deploy, nur die Hülle braucht eine neue APK.
   `twa/android.keystore` ist nur ein ignorierter Symlink darauf. Schlüssel verloren = App nicht mehr
   aktualisierbar (Fingerabdruck in `assetlinks.json` passt nicht mehr).
 
-## Bauen
-Kurzform (vollständig: `docs/TWA-APK.md`):
+## Bauen und Versenden
+```bash
+pnpm run twa:build             # APK bauen; Signatur wird gegen assetlinks.json geprüft
+pnpm run twa:send Matthias     # APK per wacli (WhatsApp) senden — Nummer oder Kontaktname
+scripts/twa-apk.sh install     # per adb auf Gerät/Emulator installieren
+```
+`scripts/twa-apk.sh` ist universell gehalten: Es liest Name, Version, Package und Alias aus
+`twa/twa-manifest.json` und den Keystore aus `~/.env/<app>-twa.env` (hier `FUEL_TWA_*`) —
+unverändert übernehmbar in jedes App-Repo mit gleichem `twa/`-Aufbau (fitness-dev & Co.).
+`twa:send`-Flags: `--dry-run`, `--message "…"`, `--no-text`, `--caption "…"`, `--apk <pfad>`,
+`--pick N`, `--account <name>`; Versanddauer-Lock via `TWA_WACLI_LOCK_WAIT` (Default 60s).
+
+Manuell (Fallback, vollständig: `docs/TWA-APK.md`):
 ```bash
 set -a; . ~/.env/fuel-twa.env; set +a
 export JAVA_HOME=/usr/lib/jvm/java-17-openjdk ANDROID_HOME=/home/alpha/Android/Sdk

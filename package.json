@@ -16,6 +16,8 @@
     "native:android": "cap open android",
     "build:android": "pnpm run native:sync && cd android && ./gradlew assembleDebug",
     "run:android": "pnpm run native:sync && cap run android",
+    "twa:build": "scripts/twa-apk.sh build",
+    "twa:send": "scripts/twa-apk.sh send",
     "build:local": "VITE_APP_MODE=coach vite build --config vite.config.js && node scripts/mini-app-shell/cli.mjs sw dist --app fuel && node scripts/mini-app-shell/cli.mjs splash dist --app fuel",
     "build:cloud": "VITE_APP_MODE=client vite build --config vite.config.cjs && pnpm run stamp:sw && node scripts/bundle-miniapps.mjs",
     "build:firebase": "pnpm run build:cloud",
