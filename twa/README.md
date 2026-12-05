@@ -14,14 +14,17 @@ mit jedem Web-Deploy, nur die Hülle braucht eine neue APK.
   aktualisierbar (Fingerabdruck in `assetlinks.json` passt nicht mehr).
 
 ## Bauen und Versenden
+Zentrales TWA-Werkzeug für alle Apps liegt im Meta-Repo: `~/vitalos/scripts/twa-apk.sh`
+(Doku im Script-Kopf). Es liest Name, Version, Package und Alias aus `twa/twa-manifest.json`
+und den Keystore aus `~/.env/fuel-twa.env` (`FUEL_TWA_*`).
 ```bash
-pnpm run twa:build             # APK bauen; Signatur wird gegen assetlinks.json geprüft
-pnpm run twa:send Matthias     # APK per wacli (WhatsApp) senden — Nummer oder Kontaktname
-scripts/twa-apk.sh install     # per adb auf Gerät/Emulator installieren
+cd ~/vitalos
+pnpm run twa:build fuel            # APK bauen; Signatur wird gegen assetlinks.json geprüft
+pnpm run twa:send fuel Matthias    # APK per wacli (WhatsApp) senden — Nummer oder Kontaktname
+scripts/twa-apk.sh install fuel    # per adb auf Gerät/Emulator installieren
 ```
-`scripts/twa-apk.sh` ist universell gehalten: Es liest Name, Version, Package und Alias aus
-`twa/twa-manifest.json` und den Keystore aus `~/.env/<app>-twa.env` (hier `FUEL_TWA_*`) —
-unverändert übernehmbar in jedes App-Repo mit gleichem `twa/`-Aufbau (fitness-dev & Co.).
+Aus `~/dev/fuel-dev` heraus geht das App-Argument auch weg (App wird aus dem Pfad erkannt):
+`~/vitalos/scripts/twa-apk.sh send Matthias`.
 `twa:send`-Flags: `--dry-run`, `--message "…"`, `--no-text`, `--caption "…"`, `--apk <pfad>`,
 `--pick N`, `--account <name>`; Versanddauer-Lock via `TWA_WACLI_LOCK_WAIT` (Default 60s).
 
