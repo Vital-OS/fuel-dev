@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-05T15:52:26+00:00",
+  "generated_at": "2026-12-05T15:53:13+00:00",
   "repo": "Vital-OS/fuel-dev",
   "meta": {
    "name": "fuel-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fuel-dev",
-   "pushed_at": "2026-12-05T15:52:19Z",
+   "pushed_at": "2026-12-05T15:52:32Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fuel-dev/"
@@ -18,17 +18,29 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 15,
+   "dev_behind": 17,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "6234bb4 2026-11-29T18:20:23+01:00",
-   "master_head": "410d89d 2026-12-05T16:52:05+01:00"
+   "master_head": "905588e 2026-12-05T16:52:16+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "410d89d7c7fd60296f2fbda9eb6194b73c9f9e3a"
+   "sha": "905588e0aefcde1a0678014f9ca87ad295f99cd5"
   },
   "commits": [
+   {
+    "sha": "905588e",
+    "date": "2026-12-05T16:52:16+01:00",
+    "author": "dependabot[bot]",
+    "subject": "ci: bump the actions group across 1 directory with 4 updates (#42)"
+   },
+   {
+    "sha": "9bc3b61",
+    "date": "2026-12-05T16:52:09+01:00",
+    "author": "dependabot[bot]",
+    "subject": "deps: bump the minor-and-patch group across 1 directory with 20 updates (#47)"
+   },
    {
     "sha": "410d89d",
     "date": "2026-12-05T16:52:05+01:00",
@@ -136,18 +148,6 @@
     "date": "2026-11-29T17:15:51+01:00",
     "author": "nimmsel23",
     "subject": "fix(functions): firebase-functions/v1 import (runtime fix for #38) (#40)"
-   },
-   {
-    "sha": "fb5c623",
-    "date": "2026-11-29T16:08:36Z",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump uuid, firebase-admin and firebase-functions (#38)"
-   },
-   {
-    "sha": "32e711b",
-    "date": "2026-11-24T10:39:30+01:00",
-    "author": "nimmsel23",
-    "subject": "ci: Merge nur mit --match-head-commit des geprüften Heads"
    }
   ],
   "activity": [
@@ -233,15 +233,25 @@
    },
    {
     "day": "2026-12-05",
-    "n": 10
+    "n": 12
    }
   ],
   "workflows": [
    {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-05T15:53:06Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47538766934",
+    "sha": "905588e"
+   },
+   {
     "name": "Live Deploy (Fuel Mini-Apps je Tab)",
     "branch": "master",
     "event": "push",
-    "status": "pending",
+    "status": "queued",
     "conclusion": null,
     "created_at": "2026-12-05T15:52:19Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47538694958",
@@ -251,7 +261,7 @@
     "name": "Live Deploy (Fuel master)",
     "branch": "master",
     "event": "push",
-    "status": "pending",
+    "status": "in_progress",
     "conclusion": null,
     "created_at": "2026-12-05T15:52:19Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47538694954",
@@ -261,20 +271,10 @@
     "name": "Check (Fuel)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-05T15:52:19Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47538694947",
-    "sha": "905588e"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-05T15:52:18Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47538693621",
     "sha": "905588e"
    },
    {
@@ -496,26 +496,6 @@
     "created_at": "2026-12-05T12:15:45Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47518697208",
     "sha": "e6b1198"
-   },
-   {
-    "name": "Check (Fuel)",
-    "branch": "docs/product-md",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-05T12:11:33Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47518323905",
-    "sha": "cab0a2c"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "docs/product-md",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-05T12:11:33Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47518323737",
-    "sha": "cab0a2c"
    }
   ],
   "issues": [
@@ -610,7 +590,7 @@
     "number": 46,
     "title": "deps: bump terser from 5.51.2 to 5.51.4",
     "created_at": "2026-12-01T19:33:50Z",
-    "updated_at": "2026-12-05T15:33:51Z",
+    "updated_at": "2026-12-05T15:52:46Z",
     "labels": [
      "dependencies",
      "javascript"
