@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-05T23:09:52+00:00",
+  "generated_at": "2026-12-05T23:16:25+00:00",
   "repo": "Vital-OS/fuel-dev",
   "meta": {
    "name": "fuel-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fuel-dev",
-   "pushed_at": "2026-12-05T23:09:27Z",
+   "pushed_at": "2026-12-05T23:16:04Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fuel-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 21,
+   "dev_behind": 22,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "6234bb4 2026-11-29T18:20:23+01:00",
-   "master_head": "df87645 2026-12-06T00:09:21+01:00"
+   "master_head": "015855f 2026-12-06T00:16:01+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "df87645b251f02f34f198c95f9932c3be77df370"
+   "sha": "015855f1db6f1cbc05d817a443277228fff09384"
   },
   "commits": [
+   {
+    "sha": "015855f",
+    "date": "2026-12-06T00:16:01+01:00",
+    "author": "nimmsel23",
+    "subject": "feat(twa): npm-Aliase auf zentrales twa-apk.sh im Meta-Repo"
+   },
    {
     "sha": "df87645",
     "date": "2026-12-06T00:09:21+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-01T19:31:59Z",
     "author": "vitalos-org-bot[bot]",
     "subject": "ci: Dependabot-Overrides ignorieren und glob auf 14.0.7 heben (#44)"
-   },
-   {
-    "sha": "d2b8e9e",
-    "date": "2026-12-01T19:42:18+01:00",
-    "author": "vitalos-org-bot[bot]",
-    "subject": "fix(push): route Vercel supplement actions to Firebase (#45)"
    }
   ],
   "activity": [
@@ -243,9 +243,9 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-05T23:09:29Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47580869970",
-    "sha": "df87645"
+    "created_at": "2026-12-05T23:16:06Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47581488769",
+    "sha": "015855f"
    },
    {
     "name": "Live Deploy (Fuel Mini-Apps je Tab)",
@@ -253,9 +253,9 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-05T23:09:29Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47580869969",
-    "sha": "df87645"
+    "created_at": "2026-12-05T23:16:06Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47581488725",
+    "sha": "015855f"
    },
    {
     "name": "Live Deploy (Fuel master)",
@@ -263,9 +263,9 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-05T23:09:29Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47580869926",
-    "sha": "df87645"
+    "created_at": "2026-12-05T23:16:06Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47581488716",
+    "sha": "015855f"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -273,9 +273,9 @@
     "event": "workflow_run",
     "status": "completed",
     "conclusion": "skipped",
-    "created_at": "2026-12-05T23:05:12Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47580473919",
-    "sha": "e9419d7"
+    "created_at": "2026-12-05T23:10:21Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47580950610",
+    "sha": "df87645"
    },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
