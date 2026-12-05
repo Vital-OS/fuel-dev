@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { Sparkles, RotateCcw, RefreshCw } from "lucide-react";
 import { twMerge } from "tailwind-merge";
 import { useAiMealLogger } from "../hooks/useAiMealLogger.js";
+import { Spinner } from "./ui.jsx";
 import { consumeNotificationIntent } from "../lib/notification-intents.js";
 
 // Kompaktes Freitext-Log-Widget fürs Dashboard. Nutzt denselben
@@ -10,7 +11,7 @@ import { consumeNotificationIntent } from "../lib/notification-intents.js";
 // Sicherheitsnetz. Unterschied ist nur die kompaktere Darstellung, nicht
 // mehr die zugrundeliegende Logik.
 export default function QuickAiLog({ date }) {
-  const { text, setText, loading, error, submit, pendingEntries, reanalyzePending, cloud } = useAiMealLogger(date);
+  const { text, setText, loading, error, submit, pendingEntries, reanalyzePending, analyzingEntryId, cloud } = useAiMealLogger(date);
   const inputRef = useRef(null);
 
   useEffect(() => {
@@ -68,15 +69,22 @@ export default function QuickAiLog({ date }) {
           {pendingEntries.map((entry) => (
             <div key={entry.id} className="flex items-center justify-between gap-2 rounded-xl border border-amber-400/20 bg-amber-400/5 px-3 py-2 text-xs text-amber-200">
               <span className="min-w-0 flex-1 truncate">{entry.text}</span>
-              <button
-                type="button"
-                onClick={() => reanalyzePending.mutate(entry)}
-                disabled={reanalyzePending.isPending && reanalyzePending.variables?.id === entry.id}
-                title="Neu analysieren"
-                className="flex shrink-0 items-center gap-1 rounded-full bg-amber-500/15 px-2 py-1 font-semibold hover:bg-amber-500/25"
-              >
-                <RefreshCw className={twMerge("h-3 w-3", reanalyzePending.isPending && reanalyzePending.variables?.id === entry.id && "animate-spin")} />
-              </button>
+              {entry.id === analyzingEntryId ? (
+                <span className="flex shrink-0 items-center gap-1 font-semibold">
+                  <Spinner className="text-sm leading-none" />
+                  wird analysiert
+                </span>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => reanalyzePending.mutate(entry)}
+                  disabled={reanalyzePending.isPending && reanalyzePending.variables?.id === entry.id}
+                  title="Neu analysieren"
+                  className="flex shrink-0 items-center gap-1 rounded-full bg-amber-500/15 px-2 py-1 font-semibold hover:bg-amber-500/25"
+                >
+                  <RefreshCw className={twMerge("h-3 w-3", reanalyzePending.isPending && reanalyzePending.variables?.id === entry.id && "animate-spin")} />
+                </button>
+              )}
             </div>
           ))}
         </div>

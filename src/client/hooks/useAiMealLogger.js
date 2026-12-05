@@ -17,6 +17,9 @@ export function useAiMealLogger(date) {
   const [text, setText] = useState("");
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  // ID des Pending-Eintrags, dessen Analyse gerade läuft — die UI unterscheidet
+  // daran Spinner ("läuft") von Retry-Button ("ist hängen geblieben").
+  const [analyzingEntryId, setAnalyzingEntryId] = useState(null);
   const cloud = isCloud();
 
   const { data: pendingEntries = [] } = usePendingAiEntries(date);
@@ -52,10 +55,15 @@ export function useAiMealLogger(date) {
   };
 
   const resolvePendingEntry = async (entry, assertOwner = createDraftOwnerGuard(getUidOrNull)) => {
-    assertOwner();
-    await resolveMealText({ date, rawText: entry.text, entryId: entry.id, catalogItems, suppCatalog, assertOwner });
-    assertOwner();
-    await firestore.removePendingAiEntry(date, entry);
+    setAnalyzingEntryId(entry.id);
+    try {
+      assertOwner();
+      await resolveMealText({ date, rawText: entry.text, entryId: entry.id, catalogItems, suppCatalog, assertOwner });
+      assertOwner();
+      await firestore.removePendingAiEntry(date, entry);
+    } finally {
+      setAnalyzingEntryId(null);
+    }
   };
 
   const reanalyzePending = useMutation({
@@ -135,6 +143,7 @@ export function useAiMealLogger(date) {
     retryLast,
     pendingEntries,
     reanalyzePending,
+    analyzingEntryId,
     cloud,
   };
 }
