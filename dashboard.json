@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-05T23:16:25+00:00",
+  "generated_at": "2026-12-06T13:53:17+00:00",
   "repo": "Vital-OS/fuel-dev",
   "meta": {
    "name": "fuel-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fuel-dev",
-   "pushed_at": "2026-12-05T23:16:04Z",
+   "pushed_at": "2026-12-06T10:44:08Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fuel-dev/"
@@ -152,12 +152,8 @@
   ],
   "activity": [
    {
-    "day": "2026-11-15",
-    "n": 0
-   },
-   {
     "day": "2026-11-16",
-    "n": 3
+    "n": 0
    },
    {
     "day": "2026-11-17",
@@ -234,15 +230,39 @@
    {
     "day": "2026-12-05",
     "n": 14
+   },
+   {
+    "day": "2026-12-06",
+    "n": 3
    }
   ],
   "workflows": [
    {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-06T11:45:04Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47645461718",
+    "sha": "015855f"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "workflow_dispatch",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-06T11:15:37Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47642843915",
+    "sha": "015855f"
+   },
+   {
     "name": "Check (Fuel)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-05T23:16:06Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47581488769",
     "sha": "015855f"
@@ -251,8 +271,8 @@
     "name": "Live Deploy (Fuel Mini-Apps je Tab)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-05T23:16:06Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47581488725",
     "sha": "015855f"
@@ -261,31 +281,11 @@
     "name": "Live Deploy (Fuel master)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-05T23:16:06Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47581488716",
     "sha": "015855f"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-05T23:10:21Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47580950610",
-    "sha": "df87645"
-   },
-   {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-05T21:29:16Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47571443909",
-    "sha": "d5867cd"
    },
    {
     "name": "Check (Fuel)",
@@ -406,50 +406,9 @@
     "created_at": "2026-12-05T14:27:09Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47530602779",
     "sha": "1187df0"
-   },
-   {
-    "name": "Check (Fuel)",
-    "branch": "ci/dashboard-engine-cutover",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-05T14:24:39Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47530370894",
-    "sha": "9bb17f8"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "ci/dashboard-engine-cutover",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-05T14:24:39Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47530370758",
-    "sha": "9bb17f8"
-   },
-   {
-    "name": ".github/workflows/dashboard.yml",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-05T14:21:32Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47530070666",
-    "sha": "95d0df2"
    }
   ],
   "issues": [
-   {
-    "number": 67,
-    "title": "Dashboard-Lage: rot",
-    "created_at": "2026-12-05T14:26:11Z",
-    "updated_at": "2026-12-05T14:26:11Z",
-    "labels": [
-     "dashboard"
-    ],
-    "url": "https://github.com/Vital-OS/fuel-dev/issues/67",
-    "author": "github-actions[bot]"
-   },
    {
     "number": 62,
     "title": "Fuel als Ernährungs-Maske über journal-dev (Konsolidierung, Vision)",
@@ -525,36 +484,7 @@
     "author": "nimmsel23"
    }
   ],
-  "pulls": [
-   {
-    "number": 43,
-    "title": "deps: bump the minor-and-patch group across 1 directory with 24 updates",
-    "created_at": "2026-12-01T02:28:19Z",
-    "updated_at": "2026-12-05T18:48:33Z",
-    "labels": [
-     "dependencies",
-     "javascript",
-     "merge:B"
-    ],
-    "url": "https://github.com/Vital-OS/fuel-dev/pull/43",
-    "author": "dependabot[bot]",
-    "head": "dependabot/npm_and_yarn/minor-and-patch-1a9a057981",
-    "base": "master",
-    "draft": false
-   },
-   {
-    "number": 39,
-    "title": "Cutover: dashboard engine in vitalos-org",
-    "created_at": "2026-11-29T14:09:03Z",
-    "updated_at": "2026-12-01T18:55:04Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/fuel-dev/pull/39",
-    "author": "nimmsel23",
-    "head": "migration/vitalos-org-engine-cutover",
-    "base": "master",
-    "draft": true
-   }
-  ],
+  "pulls": [],
   "live_sites": [
    "https://fuel-os.web.app",
    "https://fuel-vos.web.app",
@@ -572,15 +502,8 @@
   }
  },
  "assessment": {
-  "status": "red",
-  "signals": [
-   {
-    "level": "red",
-    "key": "ci:.github/workflows/dashboard.yml:master",
-    "text": "„.github/workflows/dashboard.yml“ auf master ist rot (failure, 95d0df2)",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47530070666"
-   }
-  ],
+  "status": "green",
+  "signals": [],
   "ai": null,
   "ai_at": null
  },
@@ -590,5 +513,6 @@
    "title": "",
    "src": "PRODUCT.md"
   }
- ]
+ ],
+ "view_audits": []
 }
