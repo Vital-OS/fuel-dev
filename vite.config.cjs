@@ -140,12 +140,18 @@ module.exports = defineConfig(async ({ mode }) => {
         host: '127.0.0.1',
         port: 9001,
       },
+      // Lokales Backend ist die coach-api (python, systemd user service) auf :9150.
+      // v4 hängt dort unter /api/fuel/* — der Client ruft bare Pfade, daher Rewrite.
+      // Der alte Node-v3-Stack auf :9000/:9080 ist abgelöst.
       proxy: {
-        '/nutrition': 'http://127.00.1:9000',
-        '/supplements': 'http://127.0.0.1:9000',
-        '/fuel': 'http://127.0.0.1:9000',
-        '/health': 'http://127.0.0.1:9000',
-        '/api': 'http://127.0.0.1:9080',
+        '/nutrition': { target: 'http://127.0.0.1:9150', rewrite: (p) => '/api/fuel' + p },
+        '/supplements': { target: 'http://127.0.0.1:9150', rewrite: (p) => '/api/fuel' + p },
+        '/journal': { target: 'http://127.0.0.1:9150', rewrite: (p) => '/api/fuel' + p },
+        '/fuel': 'http://127.0.0.1:9150',
+        '/coach': 'http://127.0.0.1:9150',
+        '/v4': 'http://127.0.0.1:9150',
+        '/health': 'http://127.0.0.1:9150',
+        '/api': 'http://127.0.0.1:9150',
       },
     },
   }
