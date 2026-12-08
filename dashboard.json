@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-07T16:07:56+00:00",
+  "generated_at": "2026-12-08T07:48:34+00:00",
   "repo": "Vital-OS/fuel-dev",
   "meta": {
    "name": "fuel-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fuel-dev",
-   "pushed_at": "2026-12-06T13:53:23Z",
+   "pushed_at": "2026-12-08T07:48:14Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fuel-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 22,
+   "dev_behind": 23,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "6234bb4 2026-11-29T18:20:23+01:00",
-   "master_head": "015855f 2026-12-06T00:16:01+01:00"
+   "master_head": "ab525ad 2026-12-08T07:48:12Z"
   },
   "work": {
    "branch": "master",
-   "sha": "015855f1db6f1cbc05d817a443277228fff09384"
+   "sha": "ab525ad454c7c2b1fd67f3d0b80a3966566e5568"
   },
   "commits": [
+   {
+    "sha": "ab525ad",
+    "date": "2026-12-08T07:48:12Z",
+    "author": "vitalos-org-bot[bot]",
+    "subject": "fix(org-bot): cursor/ als Agenten-Branch erkennen (#70)"
+   },
    {
     "sha": "015855f",
     "date": "2026-12-06T00:16:01+01:00",
@@ -142,19 +148,9 @@
     "date": "2026-12-02T15:48:20Z",
     "author": "vitalos-org-bot[bot]",
     "subject": "ci: websocket-driver 0.8.2 und cross-spawn 7.1.2 per Override (#48)"
-   },
-   {
-    "sha": "b7edd89",
-    "date": "2026-12-01T19:31:59Z",
-    "author": "vitalos-org-bot[bot]",
-    "subject": "ci: Dependabot-Overrides ignorieren und glob auf 14.0.7 heben (#44)"
    }
   ],
   "activity": [
-   {
-    "day": "2026-11-17",
-    "n": 2
-   },
    {
     "day": "2026-11-18",
     "n": 0
@@ -234,37 +230,71 @@
    {
     "day": "2026-12-07",
     "n": 0
+   },
+   {
+    "day": "2026-12-08",
+    "n": 1
    }
   ],
   "workflows": [
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/org-bot-cursor-prefix",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-08T07:48:19Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48013800079",
+    "sha": "ab868f0"
+   },
+   {
+    "name": "Live Deploy (Fuel master)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-08T07:48:15Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48013791407",
+    "sha": "ab525ad"
+   },
+   {
+    "name": "Check (Fuel)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-08T07:48:15Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48013791374",
+    "sha": "ab525ad"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-08T07:47:59Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48013752737",
+    "sha": "015855f"
+   },
+   {
+    "name": "Check (Fuel)",
+    "branch": "codex/org-bot-cursor-prefix",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-08T07:47:17Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48013653041",
+    "sha": "ab868f0"
+   },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
     "branch": "master",
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-07T11:27:46Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47810326439",
-    "sha": "015855f"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-07T08:59:49Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47785523948",
-    "sha": "015855f"
-   },
-   {
-    "name": "Check (Fuel)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-05T23:16:06Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47581488769",
+    "created_at": "2026-12-08T00:46:15Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47956732229",
     "sha": "015855f"
    },
    {
@@ -275,16 +305,6 @@
     "conclusion": "success",
     "created_at": "2026-12-05T23:16:06Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47581488725",
-    "sha": "015855f"
-   },
-   {
-    "name": "Live Deploy (Fuel master)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-05T23:16:06Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47581488716",
     "sha": "015855f"
    },
    {
@@ -386,26 +406,6 @@
     "created_at": "2026-12-05T15:33:35Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47536896977",
     "sha": "dc69cd2"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "dependabot/npm_and_yarn/functions/websocket-driver-0.8.3",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-05T14:27:10Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47530604700",
-    "sha": "1187df0"
-   },
-   {
-    "name": "Check (Fuel)",
-    "branch": "dependabot/npm_and_yarn/functions/websocket-driver-0.8.3",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-05T14:27:09Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/47530602779",
-    "sha": "1187df0"
    }
   ],
   "issues": [
