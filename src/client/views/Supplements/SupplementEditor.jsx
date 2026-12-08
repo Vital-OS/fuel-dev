@@ -37,6 +37,9 @@ export default function SupplementEditor({ item, onClose, onSaved }) {
   const [reminderTime, setReminderTime] = useState(item?.reminder?.time || "08:00");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
+  // Neu anlegen startet schlank (Name + Dosis + Tageszeit); beim Bearbeiten
+  // ist alles ausgeklappt. "Erweitert" klappt Art, Rhythmus und Reminder auf.
+  const [advanced, setAdvanced] = useState(isEdit);
 
   // Dropdown-Wahl füllt Einheit (und Namen, solange leer) automatisch vor.
   function pickMicro(key) {
@@ -119,10 +122,52 @@ export default function SupplementEditor({ item, onClose, onSaved }) {
     <Modal
       open={true}
       onOpenChange={(open) => !open && onClose()}
-      title={isEdit ? "Supplement bearbeiten" : "Supplement manuell anlegen"}
-      description="Name, Dosis und wann es fällig ist."
+      title={isEdit ? "Supplement bearbeiten" : "Neues Supplement anlegen"}
+      description={isEdit ? "Name, Dosis und wann es fällig ist." : "Name und Dosis reichen — alles Weitere ist optional und später erweiterbar."}
     >
       <div className="space-y-4">
+        <div>
+          <label className={labelCls}>Name</label>
+          <input autoFocus className={inputCls} value={name} onChange={(e) => setName(e.target.value)} placeholder="z. B. Magnesium, Omega-3, Kreatin" />
+        </div>
+        <div className="grid grid-cols-2 gap-3">
+          <div>
+            <label className={labelCls}>Dosis</label>
+            <input type="number" min="0" className={inputCls} value={defaultDose} onChange={(e) => setDefaultDose(e.target.value)} />
+          </div>
+          <div>
+            <label className={labelCls}>Einheit</label>
+            <select className={inputCls} value={unit} onChange={(e) => setUnit(e.target.value)}>
+              <option value="mg">mg</option>
+              <option value="g">g</option>
+              <option value="ml">ml</option>
+              <option value="IU">IU</option>
+              <option value="µg">µg</option>
+              <option value="Stk">Stk</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label className={labelCls}>Tageszeit</label>
+          <select className={inputCls} value={timeOfDay} onChange={(e) => setTimeOfDay(e.target.value)}>
+            <option value="any">Egal</option>
+            <option value="morning">Morgens</option>
+            <option value="midday">Mittags</option>
+            <option value="evening">Abends</option>
+            <option value="night">Nachts</option>
+          </select>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setAdvanced((v) => !v)}
+          className="w-full rounded-2xl border border-dashed border-white/15 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-slate-400 transition hover:bg-white/5 hover:text-slate-200"
+        >
+          {advanced ? "Weniger anzeigen" : "Erweitert: Art, Rhythmus, Reminder"}
+        </button>
+
+        {advanced && (
+        <>
         <div>
           <label className={labelCls}>Art</label>
           <select className={inputCls} value={kind} onChange={(e) => setKind(e.target.value)}>
@@ -154,37 +199,6 @@ export default function SupplementEditor({ item, onClose, onSaved }) {
             </select>
           </div>
         )}
-        <div>
-          <label className={labelCls}>Name</label>
-          <input className={inputCls} value={name} onChange={(e) => setName(e.target.value)} placeholder="z.B. Magnesium" />
-        </div>
-        <div className="grid grid-cols-2 gap-3">
-          <div>
-            <label className={labelCls}>Dosis</label>
-            <input type="number" min="0" className={inputCls} value={defaultDose} onChange={(e) => setDefaultDose(e.target.value)} />
-          </div>
-          <div>
-            <label className={labelCls}>Einheit</label>
-            <select className={inputCls} value={unit} onChange={(e) => setUnit(e.target.value)}>
-              <option value="mg">mg</option>
-              <option value="g">g</option>
-              <option value="ml">ml</option>
-              <option value="IU">IU</option>
-              <option value="µg">µg</option>
-              <option value="Stk">Stk</option>
-            </select>
-          </div>
-        </div>
-        <div>
-          <label className={labelCls}>Tageszeit</label>
-          <select className={inputCls} value={timeOfDay} onChange={(e) => setTimeOfDay(e.target.value)}>
-            <option value="morning">Morgens</option>
-            <option value="midday">Mittags</option>
-            <option value="evening">Abends</option>
-            <option value="night">Nachts</option>
-            <option value="any">Egal</option>
-          </select>
-        </div>
 
         <div className="rounded-2xl border border-white/10 bg-slate-950/40 p-4">
           <label className={labelCls}>Rhythmus (für Habit-Tracking)</label>
@@ -251,6 +265,8 @@ export default function SupplementEditor({ item, onClose, onSaved }) {
             />
           )}
         </div>
+        </>
+        )}
 
         {error && <p className="text-sm text-rose-300">{error}</p>}
 
