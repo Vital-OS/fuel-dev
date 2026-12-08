@@ -1,4 +1,5 @@
 import NutritionDataNotice from "./NutritionDataNotice.jsx";
+import TabOnboarding from "./TabOnboarding.jsx";
 import { TAB_CONFIG } from "../routes.js";
 import { ChunkErrorBoundary } from "./ErrorBoundary.jsx";
 
@@ -9,6 +10,7 @@ export default function TabContent({ activeTab, ctx }) {
   return (
     <ChunkErrorBoundary>
       {["dashboard", "log", "log-dashboard", "log-timeline", "food"].includes(activeTab) && <NutritionDataNotice nutrition={ctx.nutrition} error={ctx.nutritionError} onRetry={ctx.reloadNutrition} />}
+      <TabOnboarding tabKey={activeTab} onAction={(next) => ctx.setActiveTab?.(next)} />
       <View {...getProps(ctx)} />
     </ChunkErrorBoundary>
   );
