@@ -21,7 +21,7 @@ function loadSubtab() {
   } catch { return "shopping"; }
 }
 
-export default function KitchenView() {
+export default function KitchenView({ setActiveTab }) {
   const [active, setActive] = useState(loadSubtab);
   const select = (key) => {
     setActive(key);
@@ -41,7 +41,7 @@ export default function KitchenView() {
         ))}
       </div>
       <ChunkErrorBoundary>
-        <View />
+        <View onCooked={() => setActiveTab?.("pots")} />
       </ChunkErrorBoundary>
     </div>
   );

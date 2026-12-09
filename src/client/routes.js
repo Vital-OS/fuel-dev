@@ -87,7 +87,7 @@ export const TAB_CONFIG = [
     label: "Küche",
     Icon: Refrigerator,
     View: KitchenView,
-    getProps: (ctx) => ({ activeDate: ctx.activeDate }),
+    getProps: (ctx) => ({ activeDate: ctx.activeDate, setActiveTab: ctx.setActiveTab }),
     cloudOnly: true,
   }] : []),
   ...((!SOLO || SOLO === "recipes") ? [{
