@@ -9,7 +9,7 @@ export default function TabContent({ activeTab, ctx }) {
   const { View, getProps } = tab;
   return (
     <ChunkErrorBoundary>
-      {["dashboard", "log", "log-dashboard", "log-timeline", "food"].includes(activeTab) && <NutritionDataNotice nutrition={ctx.nutrition} error={ctx.nutritionError} onRetry={ctx.reloadNutrition} />}
+      {["dashboard", "log", "food"].includes(activeTab) && <NutritionDataNotice nutrition={ctx.nutrition} error={ctx.nutritionError} onRetry={ctx.reloadNutrition} />}
       <TabOnboarding tabKey={activeTab} onAction={(next) => ctx.setActiveTab?.(next)} />
       <View {...getProps(ctx)} />
     </ChunkErrorBoundary>

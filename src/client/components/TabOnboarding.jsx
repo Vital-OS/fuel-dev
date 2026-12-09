@@ -13,15 +13,7 @@ const CONTENT = {
   fasting: { title: "Fasten", body: "Essensfenster tracken: Timer starten/stoppen. Optional — nur wenn du fastest." },
   log: {
     title: "Log — so geht's",
-    body: "Mahlzeit eintragen: Freitext (KI schätzt die Makros), Barcode scannen, Teller-Foto oder Katalog-Treffer. Landet alles im Tages-Log.",
-  },
-  "log-dashboard": {
-    title: "Tagesübersicht",
-    body: "Dieselbe Log-Ansicht wie der Log-Tab, fest im Modus „Übersicht“. Tipp: Der Log-Tab kann beides — hier doppelt.",
-  },
-  "log-timeline": {
-    title: "Tagesverlauf",
-    body: "Dasselbe wie der Log-Tab, fest im Timeline-Modus. Tipp: Im Log-Tab oben umschalten.",
+    body: "Mahlzeit eintragen: Freitext (KI schätzt die Makros), Barcode scannen, Teller-Foto oder Katalog-Treffer. Landet alles im Tages-Log. Oben rechts das Layout wählen (Liste/Dashboard/Timeline) — deine Wahl wird als Frontdoor gespeichert.",
   },
   food: {
     title: "Lebensmittel",

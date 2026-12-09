@@ -1,4 +1,4 @@
-import { Flame, UtensilsCrossed, NotebookPen, Pill, Microscope, Settings2, History, LayoutGrid, GitCommitVertical, TerminalSquare, ChefHat, Library, FileText, CookingPot, Refrigerator, Timer, GraduationCap } from "lucide-react";
+import { Flame, UtensilsCrossed, NotebookPen, Pill, Microscope, Settings2, History, TerminalSquare, ChefHat, Library, FileText, CookingPot, Refrigerator, Timer, GraduationCap } from "lucide-react";
 
 // Keine dynamischen Imports/lazy(): jeder Chunk, der einzeln nachgeladen wird, bricht nach einem Deploy weg
 // (Firebase Hosting hält nur den letzten Release vor, der SPA-Rewrite liefert dann index.html als "Modul").
@@ -61,20 +61,9 @@ export const TAB_CONFIG = [
     View: LogView,
     getProps: (ctx) => ({ date: ctx.activeDate, nutrition: ctx.nutrition, notes: ctx.journal }),
   }] : []),
-  ...(!SOLO ? [{
-    // Log-Ansichten als eigene Tab-Pills (gleiche LogView, erzwungener Modus).
-    key: "log-dashboard",
-    label: t("Tagesübersicht", "Log-Dashboard"),
-    Icon: LayoutGrid,
-    View: LogView,
-    getProps: (ctx) => ({ date: ctx.activeDate, nutrition: ctx.nutrition, notes: ctx.journal, mode: "dashboard" }),
-  }, {
-    key: "log-timeline",
-    label: t("Tagesverlauf", "Timeline"),
-    Icon: GitCommitVertical,
-    View: LogView,
-    getProps: (ctx) => ({ date: ctx.activeDate, nutrition: ctx.nutrition, notes: ctx.journal, mode: "timeline" }),
-  }] : []),
+  // 2026-12-09: log-dashboard/log-timeline entfernt — ein Log-Tab, Layout oben im
+  // Tab umschaltbar (persistiert als Setting log_view_mode = Frontdoor des Users).
+
   ...((!SOLO || SOLO === "food") ? [{
     key: "food",
     label: t("Lebensmittel", "Food"),
