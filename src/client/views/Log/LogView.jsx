@@ -14,7 +14,7 @@ import FoodSearch from "../../components/FoodSearch.jsx";
 import { Spinner } from "../../components/ui.jsx";
 import ScannerModal from "./components/ScannerModal.jsx";
 import MealListMinimal from "./components/MealListMinimal.jsx";
-import MealListDashboard, { StatTile } from "./components/MealListDashboard.jsx";
+import MealListDashboard from "./components/MealListDashboard.jsx";
 import MealListTimeline from "./components/MealListTimeline.jsx";
 import { computeMacroGoals } from "../Settings/GoalsSection.jsx";
 import { Camera, RotateCcw } from "lucide-react";
@@ -68,7 +68,7 @@ const inputCls = "w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4
 function Field({ label, children }) {
   return (
     <label className="grid gap-2 text-sm text-slate-300">
-      <span className="text-xs uppercase tracking-[0.18em] text-slate-500">{label}</span>
+      <span className="text-xs uppercase tracking-[0.18em] text-slate-400">{label}</span>
       {children}
     </label>
   );
@@ -297,6 +297,50 @@ export default function LogView({ date, nutrition, notes, journal, mode }) {
     },
   });
 
+  // Undo fürs Löschen: Eintrag bleibt 6s lang rückgängig (optimistisches Delete
+  // plus re-post mit derselben ID — siehe undoDelete).
+  const [undoMeal, setUndoMeal] = useState(null);
+  const undoTimer = useRef(null);
+  const handleDelete = (id) => {
+    const m = meals.find((x) => x.id === id);
+    deleteMeal.mutate(id);
+    if (m) {
+      setUndoMeal(m);
+      clearTimeout(undoTimer.current);
+      undoTimer.current = setTimeout(() => setUndoMeal(null), 6000);
+    }
+  };
+  const undoDeleteBody = (m) => ({
+    ...mealDetails(m),
+    id: m.id, logged_at: m.logged_at, type: m.type,
+    description: m.description, notes: m.notes || "",
+    kcal: m.kcal, protein: m.protein, carbs: m.carbs, fat: m.fat,
+    grams: m.grams ?? null, catalog_item_id: m.catalog_item_id || null,
+  });
+  const undoDelete = useMutation({
+    mutationFn: (meal) => postJson("/nutrition/log", { date, meal: undoDeleteBody(meal) }),
+    onMutate: (meal) => patchNutritionDay(qc, date, { meal: undoDeleteBody(meal) }),
+    onError: () => reloadNutritionDay(qc, date),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["nutrition", date] });
+      qc.invalidateQueries({ queryKey: ["week-logs"] });
+      qc.invalidateQueries({ queryKey: ["nutrition-history"] });
+      setUndoMeal(null);
+    },
+  });
+  const undoToast = undoMeal ? (
+    <div className="fixed bottom-4 left-1/2 z-50 flex -translate-x-1/2 items-center gap-3 rounded-2xl border border-white/10 bg-slate-900/95 px-4 py-3 shadow-xl backdrop-blur">
+      <span className="text-sm text-slate-200">Eintrag gelöscht</span>
+      <button onClick={() => undoDelete.mutate(undoMeal)} disabled={undoDelete.isPending}
+        className="rounded-xl bg-orange-400 px-3 py-1.5 text-xs font-bold text-slate-950 transition hover:bg-orange-300 disabled:opacity-50">
+        Rückgängig
+      </button>
+      <button onClick={() => setUndoMeal(null)} aria-label="Schließen" className="rounded-lg p-1 text-slate-500 transition hover:text-slate-200">
+        <X className="h-4 w-4" />
+      </button>
+    </div>
+  ) : null;
+
   // "Nochmal loggen" — legt denselben Eintrag ein weiteres Mal an, ohne
   // erneut Text eintippen oder durch den AI Logger zu müssen. Löst den Fall
   // "3x dasselbe Getränk" direkt über einen Klick pro Wiederholung.
@@ -339,7 +383,7 @@ export default function LogView({ date, nutrition, notes, journal, mode }) {
           aria-pressed={log_view_mode === value}
           className={twMerge(
             "flex h-8 items-center gap-1.5 rounded-full px-3 text-xs font-semibold transition",
-            log_view_mode === value ? "bg-orange-400 text-slate-950" : "text-slate-500 hover:text-slate-200"
+            log_view_mode === value ? "bg-orange-400 text-slate-950" : "text-slate-400 hover:text-slate-200"
           )}>
           <Icon className="h-3.5 w-3.5" />
           {label}
@@ -527,10 +571,14 @@ export default function LogView({ date, nutrition, notes, journal, mode }) {
             </Field>
           </div>
 
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <details className="group rounded-2xl border border-white/10 bg-slate-950/40 px-4 py-3" defaultOpen={isEditing || ["kcal", "protein", "carbs", "fat"].some((k) => form[k] != null && form[k] !== "")}>
+            <summary className="cursor-pointer list-none text-xs font-semibold uppercase tracking-[0.18em] text-slate-400 group-open:text-orange-300">
+              Nährwerte bearbeiten
+            </summary>
+            <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {[["kcal", "kcal"], ["protein", "Prot g"], ["carbs", "Carb g"], ["fat", "Fett g"]].map(([k, lbl]) => (
               <div key={k} className="grid gap-2 text-sm text-slate-300">
-                <label htmlFor={`meal-macro-${k}`} className="text-xs uppercase tracking-[0.18em] text-slate-500">{lbl}</label>
+                <label htmlFor={`meal-macro-${k}`} className="text-xs uppercase tracking-[0.18em] text-slate-400">{lbl}</label>
                 <input id={`meal-macro-${k}`} type="number" min="0" className={inputCls} value={form[k] ?? ""}
                   onChange={(e) => setMacro(k, e.target.value)} />
                 <label className="mt-1 flex items-center gap-1 text-xs text-slate-400">
@@ -543,7 +591,8 @@ export default function LogView({ date, nutrition, notes, journal, mode }) {
                 </label>
               </div>
             ))}
-          </div>
+            </div>
+          </details>
           {!validMacros && <p role="alert" className="text-xs text-amber-300">Nährwerte müssen gültige, nicht negative Zahlen sein.</p>}
           <p className="text-xs text-slate-500">Leere Nährwertfelder bleiben unbekannt; 0 steht für einen bekannten Nullwert.</p>
           {scanBaseline && rebaseMealPortion(form) && (
@@ -595,7 +644,7 @@ export default function LogView({ date, nutrition, notes, journal, mode }) {
       formId={form.id}
       onRepeat={repeat}
       onEdit={loadForEdit}
-      onDelete={(id) => deleteMeal.mutate(id)}
+      onDelete={handleDelete}
       repeatPendingId={repeatMeal.isPending ? repeatMeal.variables?.id : null}
       totals={totals}
       goals={goals}
@@ -609,7 +658,7 @@ export default function LogView({ date, nutrition, notes, journal, mode }) {
       formId={form.id}
       onRepeat={repeat}
       onEdit={loadForEdit}
-      onDelete={(id) => deleteMeal.mutate(id)}
+      onDelete={handleDelete}
       repeatPendingId={repeatMeal.isPending ? repeatMeal.variables?.id : null}
       getTime={(m) => hhmmFromISO(m.time || m.logged_at)}
       nowLabel={nowHHMM()}
@@ -630,7 +679,7 @@ export default function LogView({ date, nutrition, notes, journal, mode }) {
                   formId={form.id}
                   onRepeat={repeat}
                   onEdit={loadForEdit}
-                  onDelete={(id) => deleteMeal.mutate(id)}
+                  onDelete={handleDelete}
         repeatPendingId={repeatMeal.isPending ? repeatMeal.variables?.id : null}
       />
     </>
@@ -643,7 +692,7 @@ export default function LogView({ date, nutrition, notes, journal, mode }) {
           <UtensilsCrossed className="h-5 w-5 text-orange-300" />
           Heutiges Log ({meals.length})
         </h3>
-        {log_view_mode === "minimal" && viewSwitcher}
+        {viewSwitcher}
       </div>
       {mealListInner}
     </div>
@@ -724,7 +773,7 @@ export default function LogView({ date, nutrition, notes, journal, mode }) {
           id="journal-notes"
           className={twMerge(
             "w-full rounded-2xl border border-white/10 bg-slate-950/70 p-4 text-slate-100 placeholder-slate-500 focus:ring-2 focus:ring-sky-400/50 outline-none transition-all",
-            log_view_mode === "minimal" ? "min-h-[500px]" : "min-h-[160px]"
+            log_view_mode === "minimal" ? "min-h-[240px]" : "min-h-[160px]"
           )}
           value={notesReady || editor.dirty ? text : ""}
           onChange={(e) => dispatchNotes({ type: "edit", text: e.target.value })}
@@ -796,28 +845,18 @@ export default function LogView({ date, nutrition, notes, journal, mode }) {
     </>
   );
 
-  // Dashboard-Modus: Tagesbilanz-Kacheln laufen über die volle Breite,
-  // statt in der Meal-Card versteckt zu sein (showTotals=false oben).
-  const dashboardTotalsRow = (
-    <div className="grid grid-cols-4 gap-3">
-      <StatTile label="Kcal" value={totals.kcal} unit="" goal={goals.kcal_goal} color="#fb923c" />
-      <StatTile label="Protein" value={totals.protein} unit="g" goal={goals.protein_goal} color="#34d399" />
-      <StatTile label="Carbs" value={totals.carbs} unit="g" goal={goals.carbs_goal} color="#38bdf8" />
-      <StatTile label="Fett" value={totals.fat} unit="g" goal={goals.fat_goal} color="#a78bfa" />
-    </div>
-  );
-
+  // Dashboard-Modus: Tagesbilanz-Kacheln entfernt — der App-Header (main.jsx)
+  // zeigt die Tagessumme bereits; doppelt war redundant.
   if (log_view_mode === "dashboard") {
     return (
       <div className="space-y-6">
+        {undoToast}
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <UtensilsCrossed className="h-6 w-6 text-orange-300" />
             <h2 className="text-2xl font-bold tracking-tight">Dashboard</h2>
           </div>
-          {viewSwitcher}
         </div>
-        {dashboardTotalsRow}
         <div className="grid gap-8 lg:grid-cols-2">
           <section className="space-y-6">
             <details className="group rounded-3xl border border-white/10 bg-white/5 backdrop-blur open:pb-2">
@@ -844,12 +883,12 @@ export default function LogView({ date, nutrition, notes, journal, mode }) {
   if (log_view_mode === "timeline") {
     return (
       <div className="space-y-6">
+        {undoToast}
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <UtensilsCrossed className="h-6 w-6 text-orange-300" />
             <h2 className="text-2xl font-bold tracking-tight">Timeline</h2>
           </div>
-          {viewSwitcher}
         </div>
         <details className="group rounded-3xl border border-white/10 bg-white/5 backdrop-blur">
           <summary className="cursor-pointer list-none p-5 text-sm font-semibold uppercase tracking-widest text-slate-400 group-open:text-orange-300">
@@ -868,6 +907,7 @@ export default function LogView({ date, nutrition, notes, journal, mode }) {
 
   return (
     <div className="grid gap-8 lg:grid-cols-2">
+      {undoToast}
       {/* Left Column: Food Logging */}
       <section className="space-y-6">
         <div className="flex items-center gap-3">

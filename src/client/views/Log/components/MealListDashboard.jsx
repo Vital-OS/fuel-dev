@@ -65,19 +65,19 @@ export default function MealListDashboard({
               <span style={{ width: `${fPct}%`, backgroundColor: "#a78bfa" }} />
             </span>
             <span className="text-right text-[13px] font-bold tabular-nums text-slate-100">{formatMealMetric(m, "kcal")}</span>
-            <div className="col-span-4 mt-1 hidden justify-end gap-1 group-hover:flex">
+            <div className="col-span-4 mt-1 flex justify-end gap-1">
               <span className="mr-auto text-[10px] text-slate-500">{mealLabel[m.type] || m.type}</span>
-              <button onClick={() => onRepeat(m)} disabled={repeatPendingId === m.id} title="Nochmal loggen"
-                className="rounded-lg p-1.5 text-slate-500 hover:text-emerald-400 hover:bg-emerald-400/10 transition">
-                <CopyPlus className="h-3.5 w-3.5" />
+              <button onClick={() => onRepeat(m)} disabled={repeatPendingId === m.id} title="Nochmal loggen" aria-label="Nochmal loggen"
+                className="rounded-lg p-2 text-slate-500 hover:text-emerald-400 hover:bg-emerald-400/10 transition">
+                <CopyPlus className="h-4 w-4" />
               </button>
-              <button onClick={() => onEdit(m)} title="Bearbeiten"
-                className="rounded-lg p-1.5 text-slate-500 hover:text-orange-400 hover:bg-orange-400/10 transition">
-                <Pencil className="h-3.5 w-3.5" />
+              <button onClick={() => onEdit(m)} title="Bearbeiten" aria-label="Bearbeiten"
+                className="rounded-lg p-2 text-slate-500 hover:text-orange-400 hover:bg-orange-400/10 transition">
+                <Pencil className="h-4 w-4" />
               </button>
-              <button onClick={() => onDelete(m.id)} title="Löschen"
-                className="rounded-lg p-1.5 text-slate-500 hover:text-red-400 hover:bg-red-400/10 transition">
-                <Trash2 className="h-3.5 w-3.5" />
+              <button onClick={() => onDelete(m.id)} title="Löschen" aria-label="Löschen"
+                className="rounded-lg p-2 text-slate-500 hover:text-red-400 hover:bg-red-400/10 transition">
+                <Trash2 className="h-4 w-4" />
               </button>
             </div>
           </div>
