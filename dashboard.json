@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-09T18:20:35+00:00",
+  "generated_at": "2026-12-09T21:29:49+00:00",
   "repo": "Vital-OS/fuel-dev",
   "meta": {
    "name": "fuel-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fuel-dev",
-   "pushed_at": "2026-12-09T17:45:30Z",
+   "pushed_at": "2026-12-09T21:29:29Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fuel-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 32,
+   "dev_behind": 33,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "6234bb4 2026-11-29T18:20:23+01:00",
-   "master_head": "ca36cab 2026-12-09T18:44:59+01:00"
+   "master_head": "7d36b98 2026-12-09T21:29:27Z"
   },
   "work": {
    "branch": "master",
-   "sha": "ca36cab355d92fc5ad886ff1789da5e357d84151"
+   "sha": "7d36b9802ab7a3a96794f8e13db5dd940f58a9ca"
   },
   "commits": [
+   {
+    "sha": "7d36b98",
+    "date": "2026-12-09T21:29:27Z",
+    "author": "Daniel Nimmrichter",
+    "subject": "kitchen: Rezept-Vorschlag \"Als Topf kochen\" — Brücke Küche → Töpfe (#71)"
+   },
    {
     "sha": "ca36cab",
     "date": "2026-12-09T18:44:59+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-05T15:25:41+01:00",
     "author": "nimmsel23",
     "subject": "ci(dashboard): Engine-Cutover auf Vital-OS — repo-dashboard@engine mit engine_owner (#66)"
-   },
-   {
-    "sha": "95d0df2",
-    "date": "2026-12-05T15:21:28+01:00",
-    "author": "nimmsel23",
-    "subject": "docs(product): Ontologie-Statement — Fuel als Ernährungs-Notiz über der Journal-Basis (#65)"
    }
   ],
   "activity": [
@@ -233,49 +233,79 @@
    },
    {
     "day": "2026-12-09",
-    "n": 5
+    "n": 6
    }
   ],
   "workflows": [
    {
     "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-09T17:46:10Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48365665109",
-    "sha": "ca36cab"
-   },
-   {
-    "name": "Live Deploy (Fuel Mini-Apps je Tab)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-09T17:45:05Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48365434550",
-    "sha": "ca36cab"
+    "branch": "vibe/kitchen-pot-bridge",
+    "event": "pull_request_target",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-09T21:29:36Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48409732519",
+    "sha": "4f544d6"
    },
    {
     "name": "Check (Fuel)",
     "branch": "master",
     "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-09T17:45:05Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48365434275",
-    "sha": "ca36cab"
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-09T21:29:31Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48409718121",
+    "sha": "7d36b98"
    },
    {
     "name": "Live Deploy (Fuel master)",
     "branch": "master",
     "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-09T21:29:31Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48409718010",
+    "sha": "7d36b98"
+   },
+   {
+    "name": "Live Deploy (Fuel Mini-Apps je Tab)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-09T21:29:31Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48409717832",
+    "sha": "7d36b98"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "workflow_run",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-09T17:45:05Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48365434251",
+    "created_at": "2026-12-09T21:29:14Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48409666275",
     "sha": "ca36cab"
+   },
+   {
+    "name": "Preview (Fuel)",
+    "branch": "vibe/kitchen-pot-bridge",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-09T21:27:58Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48409432917",
+    "sha": "4f544d6"
+   },
+   {
+    "name": "Check (Fuel)",
+    "branch": "vibe/kitchen-pot-bridge",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-09T21:27:58Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48409432763",
+    "sha": "4f544d6"
    },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
