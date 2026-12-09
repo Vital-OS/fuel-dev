@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-09T00:14:56+00:00",
+  "generated_at": "2026-12-09T14:55:15+00:00",
   "repo": "Vital-OS/fuel-dev",
   "meta": {
    "name": "fuel-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fuel-dev",
-   "pushed_at": "2026-12-09T00:14:34Z",
+   "pushed_at": "2026-12-09T14:54:48Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fuel-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 29,
+   "dev_behind": 30,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "6234bb4 2026-11-29T18:20:23+01:00",
-   "master_head": "202e43b 2026-12-09T01:14:30+01:00"
+   "master_head": "d3738ff 2026-12-09T15:54:45+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "202e43b5091adcf3e96494f98994b5c5f3118f8a"
+   "sha": "d3738ffa0091e129b5f27988c36e9cff1af7af34"
   },
   "commits": [
+   {
+    "sha": "d3738ff",
+    "date": "2026-12-09T15:54:45+01:00",
+    "author": "nimmsel23",
+    "subject": "AGENTS.md: fuel-dev = Frontend der Fuel-App; Backend-SOT bleibt coach-dev/backend/fuel; Einbettung in vitalos-Shell"
+   },
    {
     "sha": "202e43b",
     "date": "2026-12-09T01:14:30+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-05T13:55:16+01:00",
     "author": "nimmsel23",
     "subject": "docs(impeccable): Surface-Briefs für jeden Tab/View der Fuel-App (#61)"
-   },
-   {
-    "sha": "af707ea",
-    "date": "2026-12-05T13:55:10+01:00",
-    "author": "nimmsel23",
-    "subject": "docs(product): PRODUCT.md via /impeccable init (#60)"
    }
   ],
   "activity": [
@@ -233,29 +233,19 @@
    },
    {
     "day": "2026-12-09",
-    "n": 2
+    "n": 3
    }
   ],
   "workflows": [
-   {
-    "name": "Live Deploy (Fuel Mini-Apps je Tab)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-09T00:14:36Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48194227812",
-    "sha": "202e43b"
-   },
    {
     "name": "Check (Fuel)",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-09T00:14:36Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48194227742",
-    "sha": "202e43b"
+    "created_at": "2026-12-09T14:54:51Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48329692291",
+    "sha": "d3738ff"
    },
    {
     "name": "Live Deploy (Fuel master)",
@@ -263,19 +253,9 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-09T00:14:36Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48194227691",
-    "sha": "202e43b"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-08T23:48:13Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48190145038",
-    "sha": "6ba8688"
+    "created_at": "2026-12-09T14:54:51Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48329691624",
+    "sha": "d3738ff"
    },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
@@ -283,9 +263,29 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-08T23:29:22Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48187147559",
-    "sha": "aae50fd"
+    "created_at": "2026-12-09T07:55:26Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48256144584",
+    "sha": "202e43b"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-09T05:06:38Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48233494482",
+    "sha": "202e43b"
+   },
+   {
+    "name": "Live Deploy (Fuel Mini-Apps je Tab)",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-09T00:14:36Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48194227812",
+    "sha": "202e43b"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
