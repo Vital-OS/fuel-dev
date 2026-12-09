@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-08T23:47:35+00:00",
+  "generated_at": "2026-12-09T00:14:56+00:00",
   "repo": "Vital-OS/fuel-dev",
   "meta": {
    "name": "fuel-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fuel-dev",
-   "pushed_at": "2026-12-08T23:47:14Z",
+   "pushed_at": "2026-12-09T00:14:34Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fuel-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 28,
+   "dev_behind": 29,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "6234bb4 2026-11-29T18:20:23+01:00",
-   "master_head": "6ba8688 2026-12-09T00:47:09+01:00"
+   "master_head": "202e43b 2026-12-09T01:14:30+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "6ba86886a0a4ca93cb579254d5ea904f65bd4e87"
+   "sha": "202e43b5091adcf3e96494f98994b5c5f3118f8a"
   },
   "commits": [
+   {
+    "sha": "202e43b",
+    "date": "2026-12-09T01:14:30+01:00",
+    "author": "nimmsel23",
+    "subject": "dev: npm run dev startet direkt vite auf :9001 (Proxy zu coach-api :9150); Node-v3-Loop als dev:legacy erhalten"
+   },
    {
     "sha": "6ba8688",
     "date": "2026-12-09T00:47:09+01:00",
@@ -142,19 +148,9 @@
     "date": "2026-12-05T13:55:10+01:00",
     "author": "nimmsel23",
     "subject": "docs(product): PRODUCT.md via /impeccable init (#60)"
-   },
-   {
-    "sha": "3f836e7",
-    "date": "2026-12-05T12:32:47Z",
-    "author": "vitalos-org-bot[bot]",
-    "subject": "fix(portal): Koordination-Links auf das Org-Repo statt prod/coordination (#63)"
    }
   ],
   "activity": [
-   {
-    "day": "2026-11-18",
-    "n": 0
-   },
    {
     "day": "2026-11-19",
     "n": 0
@@ -234,18 +230,32 @@
    {
     "day": "2026-12-08",
     "n": 4
+   },
+   {
+    "day": "2026-12-09",
+    "n": 2
    }
   ],
   "workflows": [
+   {
+    "name": "Live Deploy (Fuel Mini-Apps je Tab)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-09T00:14:36Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48194227812",
+    "sha": "202e43b"
+   },
    {
     "name": "Check (Fuel)",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-08T23:47:16Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48189999282",
-    "sha": "6ba8688"
+    "created_at": "2026-12-09T00:14:36Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48194227742",
+    "sha": "202e43b"
    },
    {
     "name": "Live Deploy (Fuel master)",
@@ -253,18 +263,18 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-08T23:47:16Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48189999233",
-    "sha": "6ba8688"
+    "created_at": "2026-12-09T00:14:36Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48194227691",
+    "sha": "202e43b"
    },
    {
-    "name": "Live Deploy (Fuel Mini-Apps je Tab)",
+    "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-08T23:47:16Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48189999227",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-08T23:48:13Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48190145038",
     "sha": "6ba8688"
    },
    {
@@ -275,16 +285,6 @@
     "conclusion": "success",
     "created_at": "2026-12-08T23:29:22Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48187147559",
-    "sha": "aae50fd"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-08T22:17:13Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48174702409",
     "sha": "aae50fd"
    },
    {
