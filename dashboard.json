@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-09T14:55:15+00:00",
+  "generated_at": "2026-12-09T15:03:38+00:00",
   "repo": "Vital-OS/fuel-dev",
   "meta": {
    "name": "fuel-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fuel-dev",
-   "pushed_at": "2026-12-09T14:54:48Z",
+   "pushed_at": "2026-12-09T15:03:18Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fuel-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 30,
+   "dev_behind": 31,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "6234bb4 2026-11-29T18:20:23+01:00",
-   "master_head": "d3738ff 2026-12-09T15:54:45+01:00"
+   "master_head": "0af9b96 2026-12-09T16:03:14+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "d3738ffa0091e129b5f27988c36e9cff1af7af34"
+   "sha": "0af9b96782bc503f3d3525bf6d9630b42ea8329f"
   },
   "commits": [
+   {
+    "sha": "0af9b96",
+    "date": "2026-12-09T16:03:14+01:00",
+    "author": "nimmsel23",
+    "subject": "fuel: log-dashboard/log-timeline Tabs entfernt — ein Log-Tab, Layout oben umschaltbar (persistiert als log_view_mode = Frontdoor des Users)"
+   },
    {
     "sha": "d3738ff",
     "date": "2026-12-09T15:54:45+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-05T15:21:23+01:00",
     "author": "nimmsel23",
     "subject": "fix(githooks): pre-push Lokal-Deploy retiren — Live-Deploy nur noch CI (#64)"
-   },
-   {
-    "sha": "e243b49",
-    "date": "2026-12-05T13:55:16+01:00",
-    "author": "nimmsel23",
-    "subject": "docs(impeccable): Surface-Briefs für jeden Tab/View der Fuel-App (#61)"
    }
   ],
   "activity": [
@@ -233,7 +233,7 @@
    },
    {
     "day": "2026-12-09",
-    "n": 3
+    "n": 4
    }
   ],
   "workflows": [
@@ -243,9 +243,9 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-09T14:54:51Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48329692291",
-    "sha": "d3738ff"
+    "created_at": "2026-12-09T15:03:20Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48331439446",
+    "sha": "0af9b96"
    },
    {
     "name": "Live Deploy (Fuel master)",
@@ -253,8 +253,28 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-09T14:54:51Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48329691624",
+    "created_at": "2026-12-09T15:03:20Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48331439435",
+    "sha": "0af9b96"
+   },
+   {
+    "name": "Live Deploy (Fuel Mini-Apps je Tab)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-09T15:03:20Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48331439183",
+    "sha": "0af9b96"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-09T14:55:51Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48329900468",
     "sha": "d3738ff"
    },
    {
@@ -265,26 +285,6 @@
     "conclusion": "success",
     "created_at": "2026-12-09T07:55:26Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48256144584",
-    "sha": "202e43b"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-09T05:06:38Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48233494482",
-    "sha": "202e43b"
-   },
-   {
-    "name": "Live Deploy (Fuel Mini-Apps je Tab)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-09T00:14:36Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48194227812",
     "sha": "202e43b"
    },
    {
