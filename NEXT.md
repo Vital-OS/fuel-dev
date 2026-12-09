@@ -10,6 +10,12 @@
 Aktive Arbeitsliste (max. 5 Punkte).
 
 
+## 2026-12-09
+
+- [ ] Fiber-Tendenz: Branch `vibe/fiber-tendency` fertig (P1 App-Pfad: Heuristik + Tendenz-Pfeil Log-Tab/Dashboard + Vertex-/Foto-Prompt + Mikros-Aggregation; 208/208 Unit-Tests, build:cloud + Solo-Mikros grün) — wartet auf Parent-Push/PR gegen master. Gehört zusammen mit der DACH-SOT-Änderung im Backend-Monorepo (Branch `vibe/fiber-tendency`, dach.mjs fiber_g) und coach-dev `vibe/fiber-backend` (Python-CLI-Gemini); Befehle im Handoff /tmp/fiber-tendency-handoff.md. Worktree- Build- Symlink `~/.vibe/worktrees/backend/fuel` → fiber-dach-sot bleibt nötig, bis der SOT-Merge durch ist.
+- [ ] Nach Merge: Katalog-Bausteine um strukturiertes fiber_g-Feld ergänzen (Firestore nutrition/{uid}/meta/catalog) — Produkt-Daten-Write, Parent-Entscheidung; die Heuristik deckt die Namen inzwischen (CLEVER Basmati/Parboiled als Code-Hints).
+- [ ] Tendenz-Pfeil live abnehmen: echter Basmati-Topf (2026-12-09) muss ↓ zeigen, Naturreis-Topf muss sich klar abheben.
+
 ## 2026-11-09
 
 - [ ] Org-Task 6a0eeebc: warten auf Dependabot-PR-Merge-Beleg (Stabilität weiter grün 11.11.; due 2026-11-17 / nächster Mo-Scan; 0 PRs).
