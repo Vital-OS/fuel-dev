@@ -13,7 +13,7 @@ import { MICRO_KEYS } from "../../shared/config/dach.mjs";
 // weiterhin genau eine Vision-Implementierung.
 
 const PROMPT =
-  "Dies ist ein Foto von Essen, einem Etikett oder einer Einkaufsquittung. Identifiziere die Mahlzeit oder Zutaten und schätze die Nährwerte (Makros) sowie die genauen Mikronährstoffe (Vitamine, Mineralstoffe) so genau wie möglich ab. Gib außerdem in 'grams' an, auf welches Gewicht (in Gramm) sich diese Makros beziehen — von einer erkannten Verpackungsangabe oder sonst deiner besten Schätzung der abgebildeten Portionsgröße. Zerlege die Mahlzeit in Hauptzutaten (components) mit name, qty (z.B. 200g gekocht), kcal, protein, carbs und fat für die jeweilige Zutatenmenge. Übernimm Verpackungswerte mit ihrem Bezugsgewicht. Erfinde bei unbekannten Mikronährstoffen keine Nullwerte.";
+  "Dies ist ein Foto von Essen, einem Etikett oder einer Einkaufsquittung. Identifiziere die Mahlzeit oder Zutaten und schätze die Nährwerte (Makros) sowie die genauen Mikronährstoffe (Vitamine, Mineralstoffe) so genau wie möglich ab. Gib außerdem in 'grams' an, auf welches Gewicht (in Gramm) sich diese Makros beziehen — von einer erkannten Verpackungsangabe oder sonst deiner besten Schätzung der abgebildeten Portionsgröße. Zerlege die Mahlzeit in Hauptzutaten (components) mit name, qty (z.B. 200g gekocht), kcal, protein, carbs und fat für die jeweilige Zutatenmenge. Übernimm Verpackungswerte mit ihrem Bezugsgewicht. Schätze auch die Ballaststoffe (fiber_g in Gramm für die gesamte Portion) — Reissorte beachten: weißer Reis (Basmati/Jasmin) kaum Ballaststoffe, Parboiled etwas mehr, Naturreis deutlich mehr, Wildreis am meisten. Erfinde bei unbekannten Mikronährstoffen keine Nullwerte.";
 
 // Fotos und kleine Etikettenschrift brauchen unterschiedliche Auflösungen.
 export const SCAN_IMAGE_OPTIONS = { food: { maxSize: 1280, quality: 0.82 }, label: { maxSize: 2048, quality: 0.92 } };
@@ -92,7 +92,7 @@ export async function analyzeMealImage(file, { scanType = "food" } = {}) {
             },
             micros: {
               type: SchemaType.OBJECT,
-              properties: Object.fromEntries(MICRO_KEYS.map((k) => [k, { type: SchemaType.NUMBER, description: "Wert in mg oder ug" }])),
+              properties: Object.fromEntries(MICRO_KEYS.map((k) => [k, { type: SchemaType.NUMBER, description: k === "fiber_g" ? "Ballaststoffe in Gramm für die gesamte Portion" : "Wert in mg oder ug" }])),
             },
           },
           required: ["name", "grams", "macros", "components"],

@@ -11,6 +11,7 @@ import { syncPotAfterMealChange } from "../../hooks/usePots.js";
 import { useAiMealLogger } from "../../hooks/useAiMealLogger.js";
 import { useSettings } from "../../store.js";
 import FoodSearch from "../../components/FoodSearch.jsx";
+import FiberTendencyPill from "../../components/FiberTendencyPill.jsx";
 import { Spinner } from "../../components/ui.jsx";
 import ScannerModal from "./components/ScannerModal.jsx";
 import MealListMinimal from "./components/MealListMinimal.jsx";
@@ -687,10 +688,12 @@ export default function LogView({ date, nutrition, notes, journal, mode }) {
 
   const mealListBlock = (
     <div className="rounded-3xl border border-white/10 bg-white/5 p-5 backdrop-blur">
-      <div className="mb-4 flex items-center justify-between gap-3">
-        <h3 className="text-lg font-semibold flex items-center gap-2">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <h3 className="flex items-center gap-2 text-lg font-semibold">
           <UtensilsCrossed className="h-5 w-5 text-orange-300" />
           Heutiges Log ({meals.length})
+          {/* Ballaststoff-Tendenz des Tages — geschätzt, kein Manual-Log-Feld. */}
+          <FiberTendencyPill meals={meals} />
         </h3>
         {viewSwitcher}
       </div>

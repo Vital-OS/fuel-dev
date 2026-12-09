@@ -29,7 +29,7 @@ export default function DashboardView({ nutrition, sup, journal, macroTrend, set
         {missing.kcal === 0 && <IncompleteDayHint totalKcal={totalKcal} isToday={isToday} />}
         <FastingWindowBadge />
         <FirstMealTrend activeDate={activeDate} />
-        <StatsGrid mealsCount={meals.length} totalProtein={totalProtein} waterMl={waterMl} />
+        <StatsGrid mealsCount={meals.length} totalProtein={totalProtein} waterMl={waterMl} meals={meals} />
         <WaterTracker date={activeDate} waterMl={waterMl} />
         <DailyGoals totalKcal={totalKcal} totalProtein={totalProtein} waterMl={waterMl} missing={missing} />
         <MacroTrendChart macroTrend={macroTrend} />
