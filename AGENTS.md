@@ -1,10 +1,19 @@
 # AGENTS.md — Fuel Dev
 
+## VitalOS-Architektur (nur dieses Repo, Stand 2026-12-09)
+- **fuel-dev = Frontend der Fuel-App** (Ernährung). Backend-SOT bleibt `~/dev/coach-dev/backend/fuel` (siehe oben).
+- Einbettung: fuel als App-Modul in die vitalos-Shell (`vitalos/shell/apps/fuel/`), `upstream`-Remote = fitness-dev; Details siehe Epic vitalos#161.
 > **Python-Paket `fuel` (2026-11-10):** SOT `~/dev/coach-dev/backend/fuel/` (CLI+API). Kein `fuel/`-Package mehr in diesem Repo — siehe `docs/PYTHON-PACKAGE-MOVED.md`. `FUEL_REPO_DIR` default = dieses Checkout (catalogs/).
 
 **Simplicity (Owner 2026-11-11):** So simpel wie möglich. Ausnahme nur
 `vitalos/prod` — dieses `*-dev`-Repo nicht mit Prod-Komplexität aufblasen.
 Fleet-SOT: `.dotfiles/docs/CI.md` (Kopf).
+
+**Klienten-Gespräch → Workspace (Owner 2026-12-08):** Spricht Daniel über einen
+konkreten Klienten → Substanz in `~/.local/Klienten/<slug>/`, **nicht nur**
+`KLIENT.md` (auch `ANAMNESE.md`, `NOTES-*`/`STRATEGIE-*`, Maps, `client.json`/
+`client.env` je Thema). Coach-Muster → `~/.local/Klienten/COACH.md`. SOT:
+`~/.local/Klienten/AGENTS.md` / `~/AGENTS.md` §5. Nicht nur Chat.
 
 ## Repo- und Branch-Rollen
 
