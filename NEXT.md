@@ -1,5 +1,6 @@
 # CI-Agent — offener Betriebspunkt
 
+- [ ] PR #71 (kitchen→Töpfe-Brücke) nach grünem Check vom Org-Bot mergen lassen; danach Live-Deploy `master` und im Client-Modus einmal „Als Topf kochen" gegen Firestore abnehmen.
 - [x] Biome-Formatierung scripts/portal.mjs behoben (Check grün, dev→master Auto-Promote freigegeben)
 - [ ] `GEMINI_API_KEY` und `SYNC_TOKEN` als Actions-Secrets fuer diesen Repo-Zweig einrichten/prüfen; einen absichtlich roten Check bis zum grünen Promote/Deploy beobachten.
 - ~~Vite-8 Rolldown `__VITE_PRELOAD__`-Blackscreen~~: `fixRolldownPreloadMarker` in beiden Vite-Configs (Capacitor-Vorbeuge).
