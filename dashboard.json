@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-09T15:03:38+00:00",
+  "generated_at": "2026-12-09T17:45:24+00:00",
   "repo": "Vital-OS/fuel-dev",
   "meta": {
    "name": "fuel-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fuel-dev",
-   "pushed_at": "2026-12-09T15:03:18Z",
+   "pushed_at": "2026-12-09T17:45:02Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fuel-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 31,
+   "dev_behind": 32,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "6234bb4 2026-11-29T18:20:23+01:00",
-   "master_head": "0af9b96 2026-12-09T16:03:14+01:00"
+   "master_head": "ca36cab 2026-12-09T18:44:59+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "0af9b96782bc503f3d3525bf6d9630b42ea8329f"
+   "sha": "ca36cab355d92fc5ad886ff1789da5e357d84151"
   },
   "commits": [
+   {
+    "sha": "ca36cab",
+    "date": "2026-12-09T18:44:59+01:00",
+    "author": "nimmsel23",
+    "subject": "log-tab: critique-fixes — Delete mit Undo-Toast, Aktions-Buttons immer sichtbar + aria-label + 44px-Targets (alle 3 Listen), Makro-Grid einklappbar, Layout-Switcher an fester Stelle, Dashboard-Totals-Duplikat raus, Kontrast Labels/Pills erhöht, Notiz-Textarea kürzer"
+   },
    {
     "sha": "0af9b96",
     "date": "2026-12-09T16:03:14+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-05T15:21:28+01:00",
     "author": "nimmsel23",
     "subject": "docs(product): Ontologie-Statement — Fuel als Ernährungs-Notiz über der Journal-Basis (#65)"
-   },
-   {
-    "sha": "1887c37",
-    "date": "2026-12-05T15:21:23+01:00",
-    "author": "nimmsel23",
-    "subject": "fix(githooks): pre-push Lokal-Deploy retiren — Live-Deploy nur noch CI (#64)"
    }
   ],
   "activity": [
@@ -233,19 +233,29 @@
    },
    {
     "day": "2026-12-09",
-    "n": 4
+    "n": 5
    }
   ],
   "workflows": [
+   {
+    "name": "Live Deploy (Fuel Mini-Apps je Tab)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-09T17:45:05Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48365434550",
+    "sha": "ca36cab"
+   },
    {
     "name": "Check (Fuel)",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-09T15:03:20Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48331439446",
-    "sha": "0af9b96"
+    "created_at": "2026-12-09T17:45:05Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48365434275",
+    "sha": "ca36cab"
    },
    {
     "name": "Live Deploy (Fuel master)",
@@ -253,19 +263,9 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-09T15:03:20Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48331439435",
-    "sha": "0af9b96"
-   },
-   {
-    "name": "Live Deploy (Fuel Mini-Apps je Tab)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-09T15:03:20Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48331439183",
-    "sha": "0af9b96"
+    "created_at": "2026-12-09T17:45:05Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48365434251",
+    "sha": "ca36cab"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -273,9 +273,9 @@
     "event": "workflow_run",
     "status": "completed",
     "conclusion": "skipped",
-    "created_at": "2026-12-09T14:55:51Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48329900468",
-    "sha": "d3738ff"
+    "created_at": "2026-12-09T15:04:31Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48331688368",
+    "sha": "0af9b96"
    },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
