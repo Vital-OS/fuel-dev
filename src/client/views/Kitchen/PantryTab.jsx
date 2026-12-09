@@ -88,7 +88,7 @@ function PantryRow({ item, onChange, onRemove }) {
   );
 }
 
-export default function PantryTab() {
+export default function PantryTab({ onCooked }) {
   const { data: pantry = [], isLoading, error } = usePantry();
   const { save, remove } = usePantryMutations();
   const stock = pantry.filter(isInStock);
@@ -114,7 +114,7 @@ export default function PantryTab() {
           ))}
         </div>
       </section>
-      {AI_ENABLED && <RecipeSuggestions pantry={pantry} />}
+      {AI_ENABLED && <RecipeSuggestions pantry={pantry} onCooked={onCooked} />}
     </div>
   );
 }
