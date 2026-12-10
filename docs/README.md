@@ -7,6 +7,11 @@ permalink: /index.html
 
 Fuel is a mobile nutrition journal for meal logging, nutrient review, and supplement tracking.
 
+## Product
+
+- [Fuel product page](product/index.html) — product positioning and planned features
+- [Meal reuse demo](demo/index.html) — interactive prototype with synthetic data
+
 ## Open the apps
 
 - [Fuel Dev-Dashboard / apps](apps.html) (erzeugt von `vos-portal`, nicht von Hand)
