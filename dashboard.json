@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-09T22:14:32+00:00",
+  "generated_at": "2026-12-10T20:05:12+00:00",
   "repo": "Vital-OS/fuel-dev",
   "meta": {
    "name": "fuel-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fuel-dev",
-   "pushed_at": "2026-12-09T22:14:13Z",
+   "pushed_at": "2026-12-10T10:16:46Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fuel-dev/"
@@ -152,10 +152,6 @@
   ],
   "activity": [
    {
-    "day": "2026-11-19",
-    "n": 0
-   },
-   {
     "day": "2026-11-20",
     "n": 0
    },
@@ -234,47 +230,21 @@
    {
     "day": "2026-12-09",
     "n": 8
+   },
+   {
+    "day": "2026-12-10",
+    "n": 0
    }
   ],
   "workflows": [
    {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "vibe/fiber-tendency",
-    "event": "pull_request_target",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-09T22:14:20Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48417979946",
-    "sha": "8538474"
-   },
-   {
-    "name": "Live Deploy (Fuel master)",
+    "name": "CI-Heilung (rote Läufe wiederholen)",
     "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-09T22:14:14Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48417958974",
-    "sha": "f31bdd6"
-   },
-   {
-    "name": "Check (Fuel)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-09T22:14:14Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48417958968",
-    "sha": "f31bdd6"
-   },
-   {
-    "name": "Live Deploy (Fuel Mini-Apps je Tab)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-09T22:14:14Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48417958834",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-10T11:33:49Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48536645485",
     "sha": "f31bdd6"
    },
    {
@@ -283,9 +253,69 @@
     "event": "workflow_run",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-09T22:14:08Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48417937496",
-    "sha": "d4e850d"
+    "created_at": "2026-12-10T10:17:51Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48523508589",
+    "sha": "f31bdd6"
+   },
+   {
+    "name": "Check (Fuel)",
+    "branch": "product/structure",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-10T10:17:01Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48523363521",
+    "sha": "53685e5"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "product/structure",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-10T10:17:01Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48523363519",
+    "sha": "53685e5"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "vibe/fiber-tendency",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-09T22:14:20Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48417979946",
+    "sha": "8538474"
+   },
+   {
+    "name": "Live Deploy (Fuel master)",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-09T22:14:14Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48417958974",
+    "sha": "f31bdd6"
+   },
+   {
+    "name": "Check (Fuel)",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-09T22:14:14Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48417958968",
+    "sha": "f31bdd6"
+   },
+   {
+    "name": "Live Deploy (Fuel Mini-Apps je Tab)",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-09T22:14:14Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48417958834",
+    "sha": "f31bdd6"
    },
    {
     "name": "Preview (Fuel)",
@@ -338,16 +368,6 @@
     "sha": "d843fed"
    },
    {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-09T07:55:26Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48256144584",
-    "sha": "202e43b"
-   },
-   {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "codex/org-bot-cursor-prefix",
     "event": "pull_request_target",
@@ -369,6 +389,78 @@
    }
   ],
   "issues": [
+   {
+    "number": 81,
+    "title": "FUEL · Free vs. Premium — manuellen Kern und KI-Mehrwert abgrenzen",
+    "created_at": "2026-12-10T10:14:31Z",
+    "updated_at": "2026-12-10T10:14:31Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/fuel-dev/issues/81",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 80,
+    "title": "FUEL · Mobile Usability — 30-Sekunden-Klicktest",
+    "created_at": "2026-12-10T10:14:29Z",
+    "updated_at": "2026-12-10T10:14:29Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/fuel-dev/issues/80",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 79,
+    "title": "FUEL · Portion Scaling — Mengen und Nährwerte konsistent ändern",
+    "created_at": "2026-12-10T10:14:28Z",
+    "updated_at": "2026-12-10T10:14:28Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/fuel-dev/issues/79",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 78,
+    "title": "FUEL · Meal Reuse — Mahlzeit vom Vortag übernehmen",
+    "created_at": "2026-12-10T10:14:26Z",
+    "updated_at": "2026-12-10T10:14:26Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/fuel-dev/issues/78",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 77,
+    "title": "FUEL · Product Page — öffentliche Produktpräsenz auf GitHub Pages",
+    "created_at": "2026-12-10T10:14:24Z",
+    "updated_at": "2026-12-10T10:14:24Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/fuel-dev/issues/77",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 76,
+    "title": "Epic: Fuel Product Structure — Produktpage, Free-Einstieg und Meal Reuse",
+    "created_at": "2026-12-10T10:13:59Z",
+    "updated_at": "2026-12-10T10:17:12Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/fuel-dev/issues/76",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 75,
+    "title": "Epic: Küche-Tab glattlaufen — Vorräte→Einkauf→Rezept→Topf als Kreis (Benchmark: Yazio)",
+    "created_at": "2026-12-09T22:17:47Z",
+    "updated_at": "2026-12-09T22:17:47Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/fuel-dev/issues/75",
+    "author": "nimmdaniel"
+   },
+   {
+    "number": 74,
+    "title": "Epic: Töpfe-Tab glattlaufen — Cook once, eat for days (Benchmark: MealPrep-Apps)",
+    "created_at": "2026-12-09T22:17:36Z",
+    "updated_at": "2026-12-09T22:17:59Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/fuel-dev/issues/74",
+    "author": "nimmdaniel"
+   },
    {
     "number": 62,
     "title": "Fuel als Ernährungs-Maske über journal-dev (Konsolidierung, Vision)",
@@ -444,7 +536,20 @@
     "author": "nimmsel23"
    }
   ],
-  "pulls": [],
+  "pulls": [
+   {
+    "number": 82,
+    "title": "product: Fuel product structure, Pages landing and meal-reuse demo",
+    "created_at": "2026-12-10T10:16:57Z",
+    "updated_at": "2026-12-10T10:16:57Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/fuel-dev/pull/82",
+    "author": "nimmsel23",
+    "head": "product/structure",
+    "base": "master",
+    "draft": true
+   }
+  ],
   "live_sites": [
    "https://fuel-os.web.app",
    "https://fuel-vos.web.app",
