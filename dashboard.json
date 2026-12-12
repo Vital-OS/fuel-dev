@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-12T20:00:37+00:00",
+  "generated_at": "2026-12-12T20:37:18+00:00",
   "repo": "Vital-OS/fuel-dev",
   "meta": {
    "name": "fuel-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fuel-dev",
-   "pushed_at": "2026-12-12T18:53:36Z",
+   "pushed_at": "2026-12-12T20:36:58Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fuel-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 55,
+   "dev_behind": 56,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "6234bb4 2026-11-29T18:20:23+01:00",
-   "master_head": "0b47f72 2026-12-12T19:53:07+01:00"
+   "master_head": "4bc5388 2026-12-12T21:36:55+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "0b47f72b5b42c00ce11d85b95fc0f39fff3b5e76"
+   "sha": "4bc538862ed682bb7e6c18ec98449dd04df0e6fa"
   },
   "commits": [
+   {
+    "sha": "4bc5388",
+    "date": "2026-12-12T21:36:55+01:00",
+    "author": "nimmsel23",
+    "subject": "build: Mini-Apps nicht mehr automatisch bauen (build:cloud -> eigenes build:miniapps), parallel wenn explizit, chunkSizeWarningLimit 1200"
+   },
    {
     "sha": "0b47f72",
     "date": "2026-12-12T19:53:07+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-10T11:16:23+01:00",
     "author": "nimmsel23",
     "subject": "product: add product/ROADMAP.md"
-   },
-   {
-    "sha": "9176b8f",
-    "date": "2026-12-10T11:16:21+01:00",
-    "author": "nimmsel23",
-    "subject": "product: add product/PRODUCT.md"
    }
   ],
   "activity": [
@@ -233,10 +233,40 @@
    },
    {
     "day": "2026-12-12",
-    "n": 13
+    "n": 14
    }
   ],
   "workflows": [
+   {
+    "name": "Live Deploy (Fuel master)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-12T20:37:01Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49023311260",
+    "sha": "4bc5388"
+   },
+   {
+    "name": "Live Deploy (Fuel Mini-Apps je Tab)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-12T20:37:01Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49023311213",
+    "sha": "4bc5388"
+   },
+   {
+    "name": "Check (Fuel)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-12T20:37:01Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49023311206",
+    "sha": "4bc5388"
+   },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
@@ -245,36 +275,6 @@
     "conclusion": "skipped",
     "created_at": "2026-12-12T18:54:01Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49012784517",
-    "sha": "0b47f72"
-   },
-   {
-    "name": "Live Deploy (Fuel master)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-12T18:53:13Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49012707212",
-    "sha": "0b47f72"
-   },
-   {
-    "name": "Check (Fuel)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-12T18:53:13Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49012707147",
-    "sha": "0b47f72"
-   },
-   {
-    "name": "Live Deploy (Fuel Mini-Apps je Tab)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-12T18:53:13Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49012707129",
     "sha": "0b47f72"
    },
    {
@@ -369,6 +369,17 @@
    }
   ],
   "issues": [
+   {
+    "number": 96,
+    "title": "Dashboard-Lage: rot",
+    "created_at": "2026-12-12T20:00:44Z",
+    "updated_at": "2026-12-12T20:00:44Z",
+    "labels": [
+     "dashboard"
+    ],
+    "url": "https://github.com/Vital-OS/fuel-dev/issues/96",
+    "author": "github-actions[bot]"
+   },
    {
     "number": 81,
     "title": "FUEL · Free vs. Premium — manuellen Kern und KI-Mehrwert abgrenzen",
@@ -534,27 +545,8 @@
   }
  },
  "assessment": {
-  "status": "red",
-  "signals": [
-   {
-    "level": "red",
-    "key": "ci:Live Deploy (Fuel master):master",
-    "text": "„Live Deploy (Fuel master)“ auf master ist rot (failure, 0b47f72)",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49012707212"
-   },
-   {
-    "level": "red",
-    "key": "ci:Check (Fuel):master",
-    "text": "„Check (Fuel)“ auf master ist rot (failure, 0b47f72)",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49012707147"
-   },
-   {
-    "level": "red",
-    "key": "ci:Live Deploy (Fuel Mini-Apps je Tab):master",
-    "text": "„Live Deploy (Fuel Mini-Apps je Tab)“ auf master ist rot (failure, 0b47f72)",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49012707129"
-   }
-  ],
+  "status": "green",
+  "signals": [],
   "ai": null,
   "ai_at": null
  },
