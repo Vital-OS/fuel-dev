@@ -3,7 +3,7 @@ import { normalizeMealMacros, mealMacrosAreValid } from "../../lib/mealMacros.js
 import { mealDetails, scaleMeal, rebaseMealPortion } from "../../lib/mealDetails.js";
 import { useEffect, useReducer, useRef, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { NotebookPen, UtensilsCrossed, Pencil, Sparkles, AlertTriangle, RefreshCw, Check, X, ScanSearch, Clock, AlignJustify, LayoutGrid, GitCommitVertical } from "lucide-react";
+import { NotebookPen, UtensilsCrossed, Pencil, Sparkles, AlertTriangle, RefreshCw, Check, X, ScanSearch, Clock, AlignJustify, LayoutGrid, GitCommitVertical, History } from "lucide-react";
 import { twMerge } from "tailwind-merge";
 import { postJson, patchJson } from "@api";
 import { patchNutritionDay, reloadNutritionDay } from "../../lib/optimisticMeal.js";
@@ -19,7 +19,11 @@ import MealListDashboard from "./components/MealListDashboard.jsx";
 import MealListTimeline from "./components/MealListTimeline.jsx";
 import { computeMacroGoals } from "../Settings/GoalsSection.jsx";
 import { Camera, RotateCcw } from "lucide-react";
-import { sumMetric, sumCompleteMetric, formatMetric } from "../../../shared/utils/utils.js";
+import { sumMetric, sumCompleteMetric, formatMetric, formatMealMetric } from "../../../shared/utils/utils.js";
+import { useWeekLogs } from "../../hooks/weekLogs.js";
+import { shiftCalendarDay } from "../../lib/calendarDay.js";
+import { reuseMealAsDraft } from "../../lib/mealReuse.js";
+import { withComponentAmount } from "../../lib/portionScaling.js";
 import { consumeNotificationIntent } from "../../lib/notification-intents.js";
 import { missingMealMacros } from "../../lib/mealMacros.js";
 import { buildMealSavePlan } from "../../lib/mealSavePlan.js";
@@ -109,6 +113,10 @@ export default function LogView({ date, nutrition, notes, journal, mode }) {
   const incompleteMacros = ["kcal", "protein", "carbs", "fat"].some((key) => form[key] === "" || form[key] == null || !Number.isFinite(Number(form[key])) || Number(form[key]) < 0);
   const meals = nutrition?.meals || [];
   const cloud = isCloudRuntime();
+  // Vortag für "Vom Vortag übernehmen" (#78) — eigene Woche, falls date ein Montag ist.
+  const prevDay = shiftCalendarDay(date, -1);
+  const weekLogs = useWeekLogs(prevDay || date);
+  const prevMeals = (prevDay && weekLogs.data?.[prevDay]?.meals) || [];
 
   const {
     text: aiText, setText: setAiText, loading: aiLoading, error: aiError,
@@ -366,6 +374,26 @@ export default function LogView({ date, nutrition, notes, journal, mode }) {
   // ID und Zeitpunkt des Duplikats vorab festlegen (variables.id bleibt die Quell-ID für repeatPendingId)
   const repeat = (meal) => repeatMeal.mutate({ ...meal, repeat_id: crypto.randomUUID(), repeat_at: new Date().toISOString() });
 
+  // Meal Reuse (#78): Mahlzeit vom Vortag als Entwurf für heute laden —
+  // eigene ID erst beim expliziten Speichern, Original bleibt unverändert.
+  const reuseFromPreviousDay = (meal) => {
+    const draft = reuseMealAsDraft(meal);
+    setScanBaseline(draft.baseline);
+    setForm(draft.form);
+    setMoveDate("");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  // Portion Scaling (#79): Menge einer einzelnen Zutat ändern — nur diese
+  // Zutat skaliert proportional, Makros werden neu aggregiert, der Rest bleibt.
+  const setComponentAmount = (index, value) => {
+    try {
+      const next = withComponentAmount(form, index, value);
+      setForm(next);
+      setScanBaseline(rebaseMealPortion(next) || (next.grams ? { ...next } : null));
+    } catch { /* ungültige Menge wird nicht übernommen */ }
+  };
+
   const totals = {
     kcal: missingMealMacros(meals).kcal ? null : sumMetric(meals, "kcal"),
     protein: missingMealMacros(meals).protein ? null : sumMetric(meals, "protein"),
@@ -610,6 +638,33 @@ export default function LogView({ date, nutrition, notes, journal, mode }) {
             </p>
           )}
 
+          {/* Portion Scaling (#79): Zutaten einzeln skalieren — nur die geänderte
+              Zutat rechnet ihre Nährwerte proportional mit, fehlende Werte bleiben unbekannt. */}
+          {Array.isArray(form.components) && form.components.length > 0 && (
+            <div className="rounded-2xl border border-white/10 bg-slate-950/40 px-4 py-3">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">Zutaten</p>
+              <div className="mt-3 space-y-2">
+                {form.components.map((c, i) => (
+                  <div key={`${c.name}-${i}`} className="flex items-center gap-2 text-sm">
+                    <span className="min-w-0 flex-1 truncate text-slate-200">{c.name}</span>
+                    <input
+                      type="number" min="0" step="any"
+                      aria-label={`Menge ${c.name} in Gramm`}
+                      className="w-24 rounded-xl border border-white/10 bg-slate-950/70 px-2 py-1.5 text-right text-slate-100"
+                      value={c.amount_g ?? ""}
+                      onChange={(e) => setComponentAmount(i, e.target.value)}
+                    />
+                    <span className="w-6 text-xs text-slate-500">g</span>
+                    <span className="w-20 text-right text-xs tabular-nums text-slate-400">
+                      {c.kcal != null ? `${formatMetric(c.kcal)} kcal` : "kcal ?"}
+                    </span>
+                  </div>
+                ))}
+              </div>
+              <p className="mt-2 text-xs text-slate-500">Menge ändern skaliert die Nährwerte dieser Zutat proportional — andere Zutaten bleiben gleich.</p>
+            </div>
+          )}
+
           <div className="grid gap-3 sm:grid-cols-2">
             <button onClick={() => saveMeal.mutate(buildSavePlan())} disabled={saveMeal.isPending || !form.description.trim() || !validMacros}
               className={twMerge("w-full rounded-2xl py-4 font-bold transition shadow-lg",
@@ -685,6 +740,30 @@ export default function LogView({ date, nutrition, notes, journal, mode }) {
       />
     </>
   );
+
+  // Meal Reuse (#78): Panel mit den gestrigen Mahlzeiten. Nur sichtbar, wenn
+  // gestern etwas geloggt wurde — sonst kein Panel, kein Fehler.
+  const reuseBlock = prevMeals.length > 0 ? (
+    <div className="rounded-3xl border border-white/10 bg-white/5 p-5 backdrop-blur">
+      <h3 className="mb-1 flex items-center gap-2 text-sm font-semibold uppercase tracking-widest text-slate-400">
+        <History className="h-4 w-4" />
+        Vom Vortag übernehmen ({prevDay})
+      </h3>
+      <p className="mb-3 text-xs text-slate-500">Wird als Entwurf für heute geladen — anpassen und speichern, das Original bleibt unverändert.</p>
+      <div className="flex flex-wrap gap-2">
+        {prevMeals.map((m) => (
+          <button key={m.id} type="button" onClick={() => reuseFromPreviousDay(m)}
+            title={`${m.description} vom Vortag übernehmen`}
+            className="rounded-2xl border border-white/10 bg-slate-950/50 px-3.5 py-2 text-left transition hover:border-orange-400/40 hover:bg-orange-400/5 active:scale-[0.98]">
+            <span className="block max-w-[16rem] truncate text-sm font-semibold text-slate-100">{m.description}</span>
+            <span className="mt-0.5 block text-[11px] text-slate-500">
+              {MEAL_LABEL[m.type] || m.type}{m.grams ? ` · ${m.grams} g` : ""} · {formatMealMetric(m, "kcal")} kcal
+            </span>
+          </button>
+        ))}
+      </div>
+    </div>
+  ) : null;
 
   const mealListBlock = (
     <div className="rounded-3xl border border-white/10 bg-white/5 p-5 backdrop-blur">
@@ -869,6 +948,7 @@ export default function LogView({ date, nutrition, notes, journal, mode }) {
               <div className="space-y-6 px-5 pb-5">{loggingBlock}</div>
             </details>
             {mealListBlock}
+            {reuseBlock}
             {pendingAiBlock}
           </section>
           <section className="space-y-6">
@@ -900,6 +980,7 @@ export default function LogView({ date, nutrition, notes, journal, mode }) {
           <div className="space-y-6 px-5 pb-5">{loggingBlock}</div>
         </details>
         {mealListBlock}
+        {reuseBlock}
         {pendingAiBlock}
         <div className="grid gap-6 lg:grid-cols-2">
           {journalBlock}
@@ -919,6 +1000,7 @@ export default function LogView({ date, nutrition, notes, journal, mode }) {
         </div>
         {loggingBlock}
         {mealListBlock}
+        {reuseBlock}
         {pendingAiBlock}
       </section>
 
