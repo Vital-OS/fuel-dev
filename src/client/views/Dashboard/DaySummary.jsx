@@ -67,7 +67,7 @@ export default function DaySummary({ activeDate, isToday, nutrition }) {
   };
 
   return (
-    <section className="rounded-3xl border border-indigo-400/20 bg-indigo-400/5 p-5" aria-label="Tagesabschluss">
+    <section className="rounded-3xl border border-indigo-400/20 bg-indigo-400/5 p-4 sm:p-5" aria-label="Tagesabschluss">
       <CardHeader icon={MoonStar} title="Tagesabschluss" accent="text-indigo-300">
         <button
           type="button"

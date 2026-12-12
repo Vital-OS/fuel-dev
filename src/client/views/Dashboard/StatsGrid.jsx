@@ -33,7 +33,7 @@ function StreakBadge({ streak }) {
         🔥 {streak.current}
       </button>
       {open && (
-        <span className="absolute left-0 top-7 z-10 grid w-max grid-cols-7 gap-1 rounded-xl border border-white/10 bg-slate-900 p-2 shadow-xl">
+        <span className="absolute right-0 top-7 z-10 grid w-max grid-cols-7 gap-1 rounded-xl border border-white/10 bg-slate-900 p-2 shadow-xl">
           {streak.history.map((h) => (
             <span
               key={h.date}
@@ -86,7 +86,7 @@ export default function StatsGrid({ mealsCount, totalProtein, waterMl, meals = [
   const dots = Array.from({ length: dotCount }, (_, i) => i < mealsCount);
 
   return (
-    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
       <Card
         icon={UtensilsCrossed}
         title="Meals"

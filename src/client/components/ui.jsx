@@ -32,30 +32,31 @@ export function Modal({ open, onOpenChange, title, description, children }) {
   );
 }
 
+// Stat-Tile (nur StatsGrid): bewusst kompakt, aber im selben Card-System wie
+// die Section-Cards — Icon-Chip + Titel oben (wie CardHeader), großer Wert
+// darunter, Akzentfarbe pro Kachel (Issue #87).
 export function Card({ icon: Icon, title, value, hint, className, accent = "text-orange-300", style, badge, onClick, children }) {
   return (
     <section
-      className={twMerge("rounded-3xl border border-white/10 bg-white/5 p-5 backdrop-blur", onClick && "cursor-pointer transition hover:border-white/25", className)}
+      className={twMerge("rounded-3xl border border-white/10 bg-white/5 p-4 backdrop-blur sm:p-5", onClick && "cursor-pointer transition hover:border-white/25", className)}
       style={style}
       onClick={onClick}
       role={onClick ? "button" : undefined}
       tabIndex={onClick ? 0 : undefined}
       onKeyDown={onClick ? (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onClick(e); } } : undefined}
     >
-      <div className="flex items-center justify-between">
-        <div className="min-w-0">
-          <div className="flex items-center gap-2">
-            <p className="text-xs uppercase tracking-[0.25em] text-slate-400">{title}</p>
-            {badge}
-          </div>
-          <div className="mt-3 text-3xl font-semibold">{value}</div>
-          <p className="mt-2 text-sm text-slate-400">{hint}</p>
-          {children}
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex min-w-0 items-center gap-2">
+          <span className={`shrink-0 rounded-xl border border-white/10 bg-slate-950/70 p-2 ${accent}`}>
+            <Icon className="h-4 w-4" />
+          </span>
+          <p className="truncate text-xs uppercase tracking-[0.25em] text-slate-400">{title}</p>
         </div>
-        <div className={`rounded-2xl border border-white/10 bg-slate-950/70 p-3 ${accent}`}>
-          <Icon className="h-6 w-6" />
-        </div>
+        {badge}
       </div>
+      <div className="mt-3 text-3xl font-semibold">{value}</div>
+      <p className="mt-2 text-sm text-slate-400">{hint}</p>
+      {children}
     </section>
   );
 }
@@ -130,8 +131,26 @@ export function MealRow({ meal, onEdit, onDelete }) {
   );
 }
 
-export function Empty({ text }) {
+// Einheitliche Empty-/Loading-States für Dashboard-Widgets (Issue #85).
+// CardEmpty: dezenter Platzhalter im Card-Stil. CardSkeleton: grobe Kartenform
+// als Pulse-Platzhalter (wie im MicrosView-Ladezustand).
+export function CardEmpty({ text }) {
   return <div className="rounded-2xl border border-dashed border-white/10 p-4 text-sm text-slate-400">{text}</div>;
+}
+
+export function Empty({ text }) {
+  return <CardEmpty text={text} />;
+}
+
+export function CardSkeleton({ rows = 3 }) {
+  return (
+    <div className="grid gap-2" aria-label="Wird geladen">
+      <div className="h-8 animate-pulse rounded-xl bg-white/[0.04]" />
+      {Array.from({ length: rows }, (_, i) => (
+        <div key={i} className="h-10 animate-pulse rounded-lg bg-white/[0.025]" />
+      ))}
+    </div>
+  );
 }
 
 export function Field({ label, children, className }) {

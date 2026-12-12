@@ -1,11 +1,11 @@
 import { NotebookPen } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { CardHeader } from "../../components/ui.jsx";
+import { CardHeader, CardEmpty } from "../../components/ui.jsx";
 
 export default function JournalWidget({ journal, streak }) {
   return (
-    <section className="rounded-3xl border border-white/10 bg-white/5 p-5 backdrop-blur transition hover:border-white/20">
+    <section className="rounded-3xl border border-white/10 bg-white/5 p-4 backdrop-blur sm:p-5 transition hover:border-white/20">
       <CardHeader icon={NotebookPen} title="Journal" accent="text-sky-300">
         <span className="rounded-full border border-white/10 bg-slate-950/60 px-3 py-1 text-xs uppercase tracking-[0.18em] text-slate-400">
           streak {streak}d
@@ -15,7 +15,7 @@ export default function JournalWidget({ journal, streak }) {
         {journal ? (
           <ReactMarkdown remarkPlugins={[remarkGfm]}>{journal}</ReactMarkdown>
         ) : (
-          <p>Kein Journaleintrag geladen.</p>
+          <CardEmpty text="Kein Journaleintrag für heute." />
         )}
       </div>
     </section>

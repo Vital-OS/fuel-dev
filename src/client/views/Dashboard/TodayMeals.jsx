@@ -1,9 +1,9 @@
 import { Leaf } from "lucide-react";
-import { MealRow, Empty, CardHeader } from "../../components/ui.jsx";
+import { MealRow, CardEmpty, CardHeader } from "../../components/ui.jsx";
 
 export default function TodayMeals({ meals, setActiveTab }) {
   return (
-    <section className="rounded-3xl border border-white/10 bg-white/5 p-5 backdrop-blur flex flex-col transition hover:border-white/20">
+    <section className="rounded-3xl border border-white/10 bg-white/5 p-4 backdrop-blur sm:p-5 flex flex-col transition hover:border-white/20">
       <CardHeader icon={Leaf} title="Today" accent="text-emerald-300">
         <button
           onClick={() => setActiveTab("log")}
@@ -16,7 +16,7 @@ export default function TodayMeals({ meals, setActiveTab }) {
         {meals?.length ? (
           meals.map((meal) => <MealRow key={meal.id} meal={meal} />)
         ) : (
-          <Empty text="Keine Mahlzeiten geloggt" />
+          <CardEmpty text="Keine Mahlzeiten geloggt — starte oben mit dem Quick Log." />
         )}
       </div>
     </section>

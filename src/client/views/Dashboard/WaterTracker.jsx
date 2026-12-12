@@ -47,7 +47,7 @@ export default function WaterTracker({ date, waterMl, onInteracted }) {
   const pct = water_goal > 0 ? Math.min(100, Math.round((waterMl / water_goal) * 100)) : 0;
 
   return (
-    <section id={WATER_TRACKER_ID} className="scroll-mt-6 rounded-3xl border border-sky-400/20 bg-sky-400/5 p-5 transition hover:border-sky-400/40" aria-label="Wasser erfassen">
+    <section id={WATER_TRACKER_ID} className="scroll-mt-6 rounded-3xl border border-sky-400/20 bg-sky-400/5 p-4 transition sm:p-5 hover:border-sky-400/40" aria-label="Wasser erfassen">
       <CardHeader icon={Waves} title="Wasser erfassen" accent="text-sky-300">
         <span className="text-sm text-sky-200">Ziel: {formatMetric(water_goal)} ml</span>
       </CardHeader>

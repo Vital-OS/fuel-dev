@@ -38,8 +38,8 @@ export default function DashboardView({ nutrition, sup, journal, macroTrend, set
   };
 
   return (
-    <div className="grid gap-6 xl:grid-cols-[1.4fr_0.9fr]">
-      <div className="grid gap-6">
+    <div className="grid gap-4 sm:gap-6 xl:grid-cols-[1.4fr_0.9fr]">
+      <div className="grid gap-4 sm:gap-6">
         <DaySummary activeDate={activeDate} isToday={isToday} nutrition={nutrition} />
         {AI_ENABLED && <QuickAiLog date={activeDate} />}
         {missing.kcal === 0 && <IncompleteDayHint totalKcal={totalKcal} isToday={isToday} />}
@@ -59,7 +59,7 @@ export default function DashboardView({ nutrition, sup, journal, macroTrend, set
         <MacroTrendChart macroTrend={macroTrend} />
       </div>
 
-      <aside className="grid gap-6">
+      <aside className="grid gap-4 sm:gap-6">
         <MealStreakWidget activeDate={activeDate} />
         <TodayMeals meals={meals} setActiveTab={setActiveTab} />
         <JournalWidget journal={journal} streak={streak} />
