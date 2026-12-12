@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-12T16:17:03+00:00",
+  "generated_at": "2026-12-12T16:17:59+00:00",
   "repo": "Vital-OS/fuel-dev",
   "meta": {
    "name": "fuel-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fuel-dev",
-   "pushed_at": "2026-12-12T16:16:45Z",
+   "pushed_at": "2026-12-12T16:17:38Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fuel-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 49,
+   "dev_behind": 50,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "6234bb4 2026-11-29T18:20:23+01:00",
-   "master_head": "b1741ec 2026-12-12T17:16:42+01:00"
+   "master_head": "992e11b 2026-12-12T17:17:35+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "b1741ecca2ee5a93d87a9c9c17da9a94114e1e42"
+   "sha": "992e11b7a407c130c777e06038084271bae4bb68"
   },
   "commits": [
+   {
+    "sha": "992e11b",
+    "date": "2026-12-12T17:17:35+01:00",
+    "author": "nimmsel23",
+    "subject": "fix(micros): Ballaststoffe (fiber_g) nicht mehr als Mikro-Zeile — bleibt geschätzt, Makro-Tracking; Grid nutzt GRID_NUTRIENTS"
+   },
    {
     "sha": "b1741ec",
     "date": "2026-12-12T17:16:42+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-09T16:03:14+01:00",
     "author": "nimmsel23",
     "subject": "fuel: log-dashboard/log-timeline Tabs entfernt — ein Log-Tab, Layout oben umschaltbar (persistiert als log_view_mode = Frontdoor des Users)"
-   },
-   {
-    "sha": "d3738ff",
-    "date": "2026-12-09T15:54:45+01:00",
-    "author": "nimmsel23",
-    "subject": "AGENTS.md: fuel-dev = Frontend der Fuel-App; Backend-SOT bleibt coach-dev/backend/fuel; Einbettung in vitalos-Shell"
    }
   ],
   "activity": [
@@ -233,39 +233,39 @@
    },
    {
     "day": "2026-12-12",
-    "n": 7
+    "n": 8
    }
   ],
   "workflows": [
-   {
-    "name": "Check (Fuel)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-12T16:16:48Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48996528948",
-    "sha": "b1741ec"
-   },
-   {
-    "name": "Live Deploy (Fuel Mini-Apps je Tab)",
-    "branch": "master",
-    "event": "push",
-    "status": "queued",
-    "conclusion": null,
-    "created_at": "2026-12-12T16:16:47Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48996528899",
-    "sha": "b1741ec"
-   },
    {
     "name": "Live Deploy (Fuel master)",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-12T16:16:47Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48996528855",
-    "sha": "b1741ec"
+    "created_at": "2026-12-12T16:17:40Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48996618606",
+    "sha": "992e11b"
+   },
+   {
+    "name": "Check (Fuel)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-12T16:17:40Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48996618584",
+    "sha": "992e11b"
+   },
+   {
+    "name": "Live Deploy (Fuel Mini-Apps je Tab)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-12T16:17:40Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48996618563",
+    "sha": "992e11b"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -273,9 +273,9 @@
     "event": "workflow_run",
     "status": "completed",
     "conclusion": "skipped",
-    "created_at": "2026-12-12T15:31:02Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48991879793",
-    "sha": "31b4ccb"
+    "created_at": "2026-12-12T16:17:36Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48996611126",
+    "sha": "b1741ec"
    },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
