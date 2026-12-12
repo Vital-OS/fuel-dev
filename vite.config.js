@@ -80,6 +80,8 @@ export default defineConfig(async () => {
     build: {
       outDir,
       emptyOutDir: true,
+      // Firebase/Icons-Chunks sind bewusst groß (vendor, manuell gesplittet) — Warnung ab 1200 kB stumm.
+      chunkSizeWarningLimit: 1200,
       rollupOptions: {
         output: {
           // Vite 8/Rolldown: manualChunks must be a function (object form throws).
