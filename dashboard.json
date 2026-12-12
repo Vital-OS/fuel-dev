@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-12T10:12:27+00:00",
+  "generated_at": "2026-12-12T11:01:55+00:00",
   "repo": "Vital-OS/fuel-dev",
   "meta": {
    "name": "fuel-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fuel-dev",
-   "pushed_at": "2026-12-12T10:12:10Z",
+   "pushed_at": "2026-12-12T11:01:35Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fuel-dev/"
@@ -18,17 +18,29 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 45,
+   "dev_behind": 47,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "6234bb4 2026-11-29T18:20:23+01:00",
-   "master_head": "8b8624a 2026-12-12T11:12:05+01:00"
+   "master_head": "77da12b 2026-12-12T12:01:32+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "8b8624ad263e66a04f9c68278cf9b1328ed29839"
+   "sha": "77da12b008e4b0da7718f441d495b224f948a74b"
   },
   "commits": [
+   {
+    "sha": "77da12b",
+    "date": "2026-12-12T12:01:32+01:00",
+    "author": "nimmsel23",
+    "subject": "merge vibe/product-guides-80-81: Anleitungen #80/#81"
+   },
+   {
+    "sha": "dbd487a",
+    "date": "2026-12-12T12:01:32+01:00",
+    "author": "nimmsel23",
+    "subject": "product: konkrete Anleitungen für #80 Klicktest und #81 Free/Premium"
+   },
    {
     "sha": "8b8624a",
     "date": "2026-12-12T11:12:05+01:00",
@@ -136,18 +148,6 @@
     "date": "2026-12-09T00:47:09+01:00",
     "author": "nimmsel23",
     "subject": "dev: vite proxy auf coach-api :9150 mit /api/fuel-Rewrite (v4 statt Node-v3 :9000)"
-   },
-   {
-    "sha": "aae50fd",
-    "date": "2026-12-08T23:16:08+01:00",
-    "author": "nimmsel23",
-    "subject": "Merge origin/master (CI tot, manueller Merge)"
-   },
-   {
-    "sha": "d057da3",
-    "date": "2026-12-08T23:15:48+01:00",
-    "author": "nimmsel23",
-    "subject": "Merge vibe/fuel-supplements-onboarding-20261208 (CI tot, manueller Merge)"
    }
   ],
   "activity": [
@@ -233,7 +233,7 @@
    },
    {
     "day": "2026-12-12",
-    "n": 3
+    "n": 5
    }
   ],
   "workflows": [
@@ -243,9 +243,9 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-12T10:12:11Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48961828536",
-    "sha": "8b8624a"
+    "created_at": "2026-12-12T11:01:38Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48966310812",
+    "sha": "77da12b"
    },
    {
     "name": "Live Deploy (Fuel master)",
@@ -253,9 +253,9 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-12T10:12:11Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48961828528",
-    "sha": "8b8624a"
+    "created_at": "2026-12-12T11:01:38Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48966310657",
+    "sha": "77da12b"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -263,9 +263,9 @@
     "event": "workflow_run",
     "status": "completed",
     "conclusion": "skipped",
-    "created_at": "2026-12-12T10:05:20Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48961204742",
-    "sha": "7b55e9f"
+    "created_at": "2026-12-12T10:12:54Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48961893146",
+    "sha": "8b8624a"
    },
    {
     "name": "Live Deploy (Fuel Mini-Apps je Tab)",
@@ -383,7 +383,7 @@
     "number": 81,
     "title": "FUEL · Free vs. Premium — manuellen Kern und KI-Mehrwert abgrenzen",
     "created_at": "2026-12-10T10:14:31Z",
-    "updated_at": "2026-12-10T10:14:31Z",
+    "updated_at": "2026-12-12T11:01:51Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/fuel-dev/issues/81",
     "author": "nimmsel23"
@@ -392,7 +392,7 @@
     "number": 80,
     "title": "FUEL · Mobile Usability — 30-Sekunden-Klicktest",
     "created_at": "2026-12-10T10:14:29Z",
-    "updated_at": "2026-12-10T10:14:29Z",
+    "updated_at": "2026-12-12T11:01:50Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/fuel-dev/issues/80",
     "author": "nimmsel23"
@@ -419,7 +419,7 @@
     "number": 77,
     "title": "FUEL · Product Page — öffentliche Produktpräsenz auf GitHub Pages",
     "created_at": "2026-12-10T10:14:24Z",
-    "updated_at": "2026-12-10T10:14:24Z",
+    "updated_at": "2026-12-12T10:12:33Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/fuel-dev/issues/77",
     "author": "nimmsel23"
