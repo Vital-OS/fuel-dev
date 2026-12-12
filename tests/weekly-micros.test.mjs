@@ -45,8 +45,11 @@ test('weekly omega profiles distinguish an unknown split from known EPA+DHA', as
   const result = await getWeeklyMicros(2026, 42);
   assert.equal(result.week_totals.omega3_epa_dha_mg, 300);
   assert.equal(result.rda_comparison.omega3_epa_dha_mg.coverage, 'partial');
-  assert.equal(result.rda_comparison.omega3_epa_dha_mg.percent_of_dach, null);
+  // Partial Coverage bleibt relativ + bunt: percent_of_dach bleibt erhalten
+  // (300 mg EPA+DHA / 7 Tage vs. 250 mg Referenz = 17 %), nur 'unknown' nullt.
+  assert.equal(result.rda_comparison.omega3_epa_dha_mg.percent_of_dach, 17);
   assert.equal(result.rda_comparison.omega3_ala_mg.avg_daily, null);
+  assert.equal(result.rda_comparison.omega3_ala_mg.percent_of_dach, null);
   assert.equal(result.meal_breakdown[date][1].micros.omega3_epa_mg, undefined);
 });
 

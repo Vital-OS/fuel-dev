@@ -49,6 +49,25 @@ export function Card({ icon: Icon, title, value, hint, className }) {
   );
 }
 
+// Einheitlicher Card-Header fürs Dashboard: Icon-Chip + Titel + rechter Slot
+// (Badges/Aktionen). Accent tönt den Chip passend zum Icon.
+export function CardHeader({ icon: Icon, title, sub, accent = "text-orange-300", children }) {
+  return (
+    <div className="mb-4 flex items-center justify-between gap-2">
+      <div className="flex items-center gap-2.5">
+        <span className={`rounded-xl border border-white/10 bg-slate-950/70 p-2 ${accent}`}>
+          <Icon className="h-4 w-4" />
+        </span>
+        <div>
+          <h2 className="text-lg font-semibold leading-tight">{title}</h2>
+          {sub && <p className="text-sm text-slate-400">{sub}</p>}
+        </div>
+      </div>
+      {children}
+    </div>
+  );
+}
+
 export function GoalBar({ label, value, goal, unit, color = "bg-orange-400", incomplete = false }) {
   const pct = goal > 0 ? Math.min(100, Math.round((value / goal) * 100)) : 0;
   return (

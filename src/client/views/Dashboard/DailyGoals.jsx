@@ -1,12 +1,13 @@
-import { GoalBar } from "../../components/ui.jsx";
+import { GoalBar, CardHeader } from "../../components/ui.jsx";
 import { useSettings } from "../../store.js";
+import { Target } from "lucide-react";
 
 export default function DailyGoals({ totalKcal, totalProtein, waterMl, missing = {} }) {
   const { kcal_goal, protein_goal, water_goal } = useSettings();
 
   return (
-    <section className="rounded-3xl border border-white/10 bg-white/5 p-5 backdrop-blur">
-      <h2 className="mb-4 text-lg font-semibold">Tagesziele</h2>
+    <section className="rounded-3xl border border-white/10 bg-white/5 p-5 backdrop-blur transition hover:border-white/20">
+      <CardHeader icon={Target} title="Tagesziele" accent="text-orange-300" />
       <div className="grid gap-3">
         <GoalBar label="Kalorien" value={totalKcal} goal={kcal_goal} unit=" kcal" color="bg-orange-400" incomplete={missing.kcal > 0} />
         <GoalBar label="Protein" value={totalProtein} goal={protein_goal} unit="g" color="bg-emerald-400" incomplete={missing.protein > 0} />

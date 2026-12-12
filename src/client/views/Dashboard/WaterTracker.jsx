@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { postJson } from "@api";
+import { Waves } from "lucide-react";
+import { CardHeader } from "../../components/ui.jsx";
 
 export default function WaterTracker({ date, waterMl }) {
   const qc = useQueryClient();
@@ -20,11 +22,10 @@ export default function WaterTracker({ date, waterMl }) {
 
   const add = (ml) => save.mutate(Math.max(0, waterMl + ml));
   return (
-    <section className="rounded-3xl border border-sky-400/20 bg-sky-400/5 p-5" aria-label="Wasser erfassen">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-lg font-semibold">Wasser erfassen</h2>
+    <section className="rounded-3xl border border-sky-400/20 bg-sky-400/5 p-5 transition hover:border-sky-400/40" aria-label="Wasser erfassen">
+      <CardHeader icon={Waves} title="Wasser erfassen" accent="text-sky-300">
         <span className="text-sm text-sky-200">{waterMl} ml heute</span>
-      </div>
+      </CardHeader>
       <div className="mt-4 flex flex-wrap gap-2">
         {[250, 500].map((ml) => (
           <button key={ml} type="button" disabled={save.isPending} onClick={() => add(ml)}

@@ -1,6 +1,7 @@
 import { TrendingUp } from "lucide-react";
 import { ComposedChart, Bar, Line, ResponsiveContainer, XAxis, YAxis, Tooltip, CartesianGrid, Legend, ReferenceLine } from "recharts";
 import { useSettings } from "../../store.js";
+import { CardHeader } from "../../components/ui.jsx";
 import { computeMacroGoals } from "../Settings/GoalsSection.jsx";
 
 // kcal (Balken) und Makros (Linien, Gramm) laufen auf zwei getrennten
@@ -13,14 +14,8 @@ export default function MacroTrendChart({ macroTrend }) {
   const { carbs_goal, fat_goal } = computeMacroGoals({ kcal_goal, protein_goal, carb_ratio });
 
   return (
-    <section className="rounded-3xl border border-white/10 bg-white/5 p-5 backdrop-blur">
-      <div className="mb-4 flex items-center justify-between">
-        <div>
-          <h2 className="text-lg font-semibold">Makro-Verlauf</h2>
-          <p className="text-sm text-slate-400">Letzte 10 Tage · kcal (Balken) vs. Makros in g (Linien)</p>
-        </div>
-        <TrendingUp className="h-5 w-5 text-orange-300" />
-      </div>
+    <section className="rounded-3xl border border-white/10 bg-white/5 p-5 backdrop-blur transition hover:border-white/20">
+      <CardHeader icon={TrendingUp} title="Makro-Verlauf" sub="Letzte 10 Tage · kcal (Balken) vs. Makros in g (Linien)" accent="text-orange-300" />
       <div className="h-64">
         <ResponsiveContainer width="100%" height="100%">
           <ComposedChart data={macroTrend || []}>
