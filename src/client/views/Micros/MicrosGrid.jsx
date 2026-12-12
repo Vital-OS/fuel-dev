@@ -41,7 +41,9 @@ export default function MicrosGrid({ weeks, results, onCellClick }) {
           </div>
         ))}
 
-        {NUTRIENTS.map(({ key, label, unit }) => (
+        {/* EPA+DHA-Summenzeile entfällt: EPA und DHA werden einzeln geführt.
+            (Hinweis: nur diese Zeile hatte einen DACH-Referenzwert, EFSA 250 mg.) */}
+        {NUTRIENTS.filter(({ key }) => key !== "omega3_epa_dha_mg").map(({ key, label, unit }) => (
           <React.Fragment key={key}>
             <div className="sticky left-0 z-[1] flex items-center rounded-l-lg bg-slate-900/95 pr-2 text-xs font-medium text-slate-200 sm:text-sm">
               {label}
