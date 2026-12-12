@@ -1,5 +1,5 @@
 import React from "react";
-import { NUTRIENTS, pctColor } from "./utils.js";
+import { GRID_NUTRIENTS, pctColor } from "./utils.js";
 
 function Cell({ pct, dach, unit, avg, coverage, onClick }) {
   // Relativen Bereich kennen, auch wenn nur die Menge vorliegt:
@@ -41,9 +41,8 @@ export default function MicrosGrid({ weeks, results, onCellClick }) {
           </div>
         ))}
 
-        {/* EPA+DHA-Summenzeile entfällt: EPA und DHA werden einzeln geführt.
-            (Hinweis: nur diese Zeile hatte einen DACH-Referenzwert, EFSA 250 mg.) */}
-        {NUTRIENTS.filter(({ key }) => key !== "omega3_epa_dha_mg").map(({ key, label, unit }) => (
+        {/* GRID_NUTRIENTS ohne Makro-Keys (Ballaststoffe) und EPA+DHA-Summenzeile */}
+        {GRID_NUTRIENTS.map(({ key, label, unit }) => (
           <React.Fragment key={key}>
             <div className="sticky left-0 z-[1] flex items-center rounded-l-lg bg-slate-900/95 pr-2 text-xs font-medium text-slate-200 sm:text-sm">
               {label}

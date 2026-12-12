@@ -6,6 +6,13 @@ import { calendarDay, isoWeekOf, shiftCalendarDay } from "../../lib/calendarDay.
 // nachgetragen werden muss.
 export const NUTRIENTS = Object.entries(DACH).map(([key, { label, unit }]) => ({ key, label, unit }));
 
+// Zeilen fürs Mikro-Grid: Makro-/optionale Keys (z.B. Ballaststoffe — gehören
+// zum Makro-Tracking wie Wasser, werden aber weiterhin geschätzt) und die
+// abgeleitete EPA+DHA-Summe (EPA/DHA werden einzeln geführt) fallen weg.
+export const GRID_NUTRIENTS = NUTRIENTS.filter(
+  ({ key }) => DACH[key]?.category !== "macro" && key !== "omega3_epa_dha_mg",
+);
+
 export function getISOWeek(date) {
   const iso = date instanceof Date ? calendarDay(date) : String(date || "");
   return isoWeekOf(iso);
