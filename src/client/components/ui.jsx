@@ -35,7 +35,7 @@ export function Modal({ open, onOpenChange, title, description, children }) {
 // Stat-Tile (nur StatsGrid): bewusst kompakt, aber im selben Card-System wie
 // die Section-Cards — Icon-Chip + Titel oben (wie CardHeader), großer Wert
 // darunter, Akzentfarbe pro Kachel (Issue #87).
-export function Card({ icon: Icon, title, value, hint, className, accent = "text-orange-300", style, badge, onClick, children }) {
+export function Card({ icon: Icon, title, value, hint, className, accent = "text-orange-300", style, badge, onClick, iconClassName = "", children }) {
   return (
     <section
       className={twMerge("rounded-3xl border border-white/10 bg-white/5 p-4 backdrop-blur sm:p-5", onClick && "cursor-pointer transition hover:border-white/25", className)}
@@ -48,7 +48,7 @@ export function Card({ icon: Icon, title, value, hint, className, accent = "text
       <div className="flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2">
           <span className={`shrink-0 rounded-xl border border-white/10 bg-slate-950/70 p-2 ${accent}`}>
-            <Icon className="h-4 w-4" />
+            <Icon className={`h-4 w-4 ${iconClassName}`} />
           </span>
           <p className="truncate text-xs uppercase tracking-[0.25em] text-slate-400">{title}</p>
         </div>

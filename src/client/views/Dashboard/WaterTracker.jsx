@@ -15,6 +15,8 @@ export default function WaterTracker({ date, waterMl, onInteracted }) {
   const [lastDelta, setLastDelta] = useState(0);
   const [showCustom, setShowCustom] = useState(false);
   const [error, setError] = useState("");
+  // „+250 ml“-Flug-Animation Richtung Water Card (Issue #89, Punkt 4).
+  const [floatLabel, setFloatLabel] = useState(null);
   // Debounce gegen doppeltes Erfassen per schnellem Doppeltipp (Issue #92).
   const lastTapRef = useRef(0);
   const save = useMutation({
@@ -26,6 +28,14 @@ export default function WaterTracker({ date, waterMl, onInteracted }) {
       qc.invalidateQueries({ queryKey: ["week-logs"] });
       qc.invalidateQueries({ queryKey: ["goal-streaks"] });
       setError("");
+      // „letztes Glas vor X h“-Badge in der Water Card + Flug-Animation.
+      if ((result?.data?.water_delta ?? next - waterMl) > 0) {
+        try {
+          localStorage.setItem(`fuel-last-water:${date}`, new Date().toISOString());
+        } catch { /* privat mode */ }
+        setFloatLabel(`+${next - waterMl} ml`);
+        window.setTimeout(() => setFloatLabel(null), 1100);
+      }
     },
     onError: () => setError("Wasser konnte nicht gespeichert werden."),
   });
@@ -47,7 +57,12 @@ export default function WaterTracker({ date, waterMl, onInteracted }) {
   const pct = water_goal > 0 ? Math.min(100, Math.round((waterMl / water_goal) * 100)) : 0;
 
   return (
-    <section id={WATER_TRACKER_ID} className="scroll-mt-6 rounded-3xl border border-sky-400/20 bg-sky-400/5 p-4 transition sm:p-5 hover:border-sky-400/40" aria-label="Wasser erfassen">
+    <section id={WATER_TRACKER_ID} className="relative scroll-mt-6 overflow-hidden rounded-3xl border border-sky-400/20 bg-sky-400/5 p-4 transition sm:p-5 hover:border-sky-400/40" aria-label="Wasser erfassen">
+      {floatLabel && (
+        <span aria-hidden="true" className="fuel-float-up pointer-events-none absolute right-5 top-4 z-10 rounded-full bg-sky-400/20 px-3 py-1 text-sm font-semibold text-sky-200">
+          {floatLabel}
+        </span>
+      )}
       <CardHeader icon={Waves} title="Wasser erfassen" accent="text-sky-300">
         <span className="text-sm text-sky-200">Ziel: {formatMetric(water_goal)} ml</span>
       </CardHeader>
@@ -57,12 +72,12 @@ export default function WaterTracker({ date, waterMl, onInteracted }) {
       <div className="flex flex-wrap items-center gap-2">
         {[250, 500].map((ml) => (
           <button key={ml} type="button" disabled={save.isPending} onClick={() => apply(ml)}
-            className="min-h-11 rounded-full bg-sky-500 px-4 py-2 font-medium text-white transition hover:bg-sky-400 disabled:opacity-50">
+            className="min-h-11 rounded-full bg-sky-500 px-4 py-2 font-medium text-white transition hover:bg-sky-400 active:scale-95 disabled:opacity-50">
             +{ml} ml
           </button>
         ))}
         <button type="button" disabled={save.isPending || lastDelta === 0 || waterMl === 0} onClick={undo}
-          className="flex min-h-11 items-center gap-1.5 rounded-full border border-white/20 px-4 py-2 transition hover:border-white/40 disabled:opacity-50">
+          className="flex min-h-11 items-center gap-1.5 rounded-full border border-white/20 px-4 py-2 transition hover:border-white/40 active:scale-95 disabled:opacity-50">
           <Undo2 className="h-4 w-4" /> Rückgängig
         </button>
         <button type="button" onClick={() => setShowCustom((v) => !v)} aria-expanded={showCustom}

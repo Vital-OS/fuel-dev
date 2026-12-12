@@ -53,6 +53,7 @@ export default function DashboardView({ nutrition, sup, journal, macroTrend, set
           streaks={goalStreaks}
           onWaterCardTap={scrollToWaterTracker}
           isToday={isToday}
+          activeDate={activeDate}
         />
         <WaterTracker date={activeDate} waterMl={waterMl} onInteracted={() => markInteracted("water")} />
         <DailyGoals totalKcal={totalKcal} totalProtein={totalProtein} waterMl={waterMl} missing={missing} />
