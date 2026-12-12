@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-12T16:22:29+00:00",
+  "generated_at": "2026-12-12T16:32:58+00:00",
   "repo": "Vital-OS/fuel-dev",
   "meta": {
    "name": "fuel-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fuel-dev",
-   "pushed_at": "2026-12-12T16:22:08Z",
+   "pushed_at": "2026-12-12T16:32:39Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fuel-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 51,
+   "dev_behind": 52,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "6234bb4 2026-11-29T18:20:23+01:00",
-   "master_head": "13d4346 2026-12-12T17:22:05+01:00"
+   "master_head": "1df15ee 2026-12-12T17:32:36+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "13d4346f391ad8d8cf5d7fcd9bbfd58df57ec782"
+   "sha": "1df15eec5781e2bd3ef6b8d414672e5aaa068b9a"
   },
   "commits": [
+   {
+    "sha": "1df15ee",
+    "date": "2026-12-12T17:32:36+01:00",
+    "author": "nimmsel23",
+    "subject": "feat(dashboard): State-Signale in StatsGrid (Meals-Dots+Fortschritt, Protein-Zielbalken mit State-Farbe, Water-Tendenz+Tint) + kompakter WaterTracker (Undo, +Beliebig einklappbar, Ziel-Kontext); meals_goal als Setting"
+   },
    {
     "sha": "13d4346",
     "date": "2026-12-12T17:22:05+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-09T21:29:27Z",
     "author": "Daniel Nimmrichter",
     "subject": "kitchen: Rezept-Vorschlag \"Als Topf kochen\" — Brücke Küche → Töpfe (#71)"
-   },
-   {
-    "sha": "ca36cab",
-    "date": "2026-12-09T18:44:59+01:00",
-    "author": "nimmsel23",
-    "subject": "log-tab: critique-fixes — Delete mit Undo-Toast, Aktions-Buttons immer sichtbar + aria-label + 44px-Targets (alle 3 Listen), Makro-Grid einklappbar, Layout-Switcher an fester Stelle, Dashboard-Totals-Duplikat raus, Kontrast Labels/Pills erhöht, Notiz-Textarea kürzer"
    }
   ],
   "activity": [
@@ -233,19 +233,29 @@
    },
    {
     "day": "2026-12-12",
-    "n": 9
+    "n": 10
    }
   ],
   "workflows": [
+   {
+    "name": "Check (Fuel)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-12T16:32:42Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48998183998",
+    "sha": "1df15ee"
+   },
    {
     "name": "Live Deploy (Fuel master)",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-12T16:22:11Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48997089856",
-    "sha": "13d4346"
+    "created_at": "2026-12-12T16:32:42Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48998183991",
+    "sha": "1df15ee"
    },
    {
     "name": "Live Deploy (Fuel Mini-Apps je Tab)",
@@ -253,19 +263,9 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-12T16:22:11Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48997089851",
-    "sha": "13d4346"
-   },
-   {
-    "name": "Check (Fuel)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-12T16:22:11Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48997089844",
-    "sha": "13d4346"
+    "created_at": "2026-12-12T16:32:42Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48998183978",
+    "sha": "1df15ee"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -273,9 +273,9 @@
     "event": "workflow_run",
     "status": "completed",
     "conclusion": "skipped",
-    "created_at": "2026-12-12T16:18:18Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48996682922",
-    "sha": "992e11b"
+    "created_at": "2026-12-12T16:22:58Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48997172261",
+    "sha": "13d4346"
    },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
@@ -369,6 +369,97 @@
    }
   ],
   "issues": [
+   {
+    "number": 91,
+    "title": "FUEL · Dashboard: Water Card — Füllstand und Tendenz wie bei Ballaststoffen",
+    "created_at": "2026-12-12T16:30:01Z",
+    "updated_at": "2026-12-12T16:32:56Z",
+    "labels": [
+     "enhancement"
+    ],
+    "url": "https://github.com/Vital-OS/fuel-dev/issues/91",
+    "author": "nimmdaniel"
+   },
+   {
+    "number": 90,
+    "title": "FUEL · Dashboard: Protein Card — Zielfortschritt mit State-Farbe und Kontexttext",
+    "created_at": "2026-12-12T16:30:00Z",
+    "updated_at": "2026-12-12T16:32:53Z",
+    "labels": [
+     "enhancement"
+    ],
+    "url": "https://github.com/Vital-OS/fuel-dev/issues/90",
+    "author": "nimmdaniel"
+   },
+   {
+    "number": 89,
+    "title": "FUEL · Dashboard: Wasser-Erfassung — Quick-Actions kompakter, Undo statt −250 ml",
+    "created_at": "2026-12-12T16:30:00Z",
+    "updated_at": "2026-12-12T16:32:52Z",
+    "labels": [
+     "enhancement"
+    ],
+    "url": "https://github.com/Vital-OS/fuel-dev/issues/89",
+    "author": "nimmdaniel"
+   },
+   {
+    "number": 88,
+    "title": "FUEL · Dashboard: Meals Card — Tagesfortschritt und Empty-State zeigen",
+    "created_at": "2026-12-12T16:30:00Z",
+    "updated_at": "2026-12-12T16:32:50Z",
+    "labels": [
+     "enhancement"
+    ],
+    "url": "https://github.com/Vital-OS/fuel-dev/issues/88",
+    "author": "nimmdaniel"
+   },
+   {
+    "number": 87,
+    "title": "FUEL · Dashboard: StatsGrid-Tiles an CardHeader/Card-System angleichen",
+    "created_at": "2026-12-12T16:23:47Z",
+    "updated_at": "2026-12-12T16:23:47Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/fuel-dev/issues/87",
+    "author": "nimmdaniel"
+   },
+   {
+    "number": 86,
+    "title": "FUEL · Dashboard: Mobile Layout der Karten prüfen (30-Sekunden-Klicktest)",
+    "created_at": "2026-12-12T16:23:47Z",
+    "updated_at": "2026-12-12T16:23:47Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/fuel-dev/issues/86",
+    "author": "nimmdaniel"
+   },
+   {
+    "number": 85,
+    "title": "FUEL · Dashboard: Empty- & Loading-States vereinheitlichen",
+    "created_at": "2026-12-12T16:23:47Z",
+    "updated_at": "2026-12-12T16:23:47Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/fuel-dev/issues/85",
+    "author": "nimmdaniel"
+   },
+   {
+    "number": 84,
+    "title": "FUEL · Dashboard: MacroTrendChart & WaterTracker polieren",
+    "created_at": "2026-12-12T16:23:47Z",
+    "updated_at": "2026-12-12T16:23:47Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/fuel-dev/issues/84",
+    "author": "nimmdaniel"
+   },
+   {
+    "number": 83,
+    "title": "FUEL · Epic: Dashboard-Tab — Karten-Design & Konsistenz",
+    "created_at": "2026-12-12T16:23:32Z",
+    "updated_at": "2026-12-12T16:23:32Z",
+    "labels": [
+     "epic"
+    ],
+    "url": "https://github.com/Vital-OS/fuel-dev/issues/83",
+    "author": "nimmdaniel"
+   },
    {
     "number": 81,
     "title": "FUEL · Free vs. Premium — manuellen Kern und KI-Mehrwert abgrenzen",
