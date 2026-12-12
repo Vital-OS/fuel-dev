@@ -4,11 +4,11 @@ Epic #76. Phasen sind Prioritäten, keine Release-Zusagen.
 
 | Phase | Ergebnis | Issue |
 | --- | --- | --- |
-| P0 | Produktstruktur und Pages-Entwurf reviewen | #77 |
+| P0 | ✅ Produktstruktur + Pages-Produktseite/Demo gemerged (`8b8624a`) | #77 |
 | P0 | Privater synthetischer Klicktest, Hypothese prüfen | #80 |
 | P0 | Free/Premium und Entitlements entscheiden | #81 |
-| P1 | Ist-Stand prüfen, Meal Reuse im bestehenden UI ergänzen | #78 |
-| P1 | Portionsskalierung und Regressionstests | #79 |
+| P1 | ✅ Meal Reuse im bestehenden UI (master `7b55e9f`) | #78 |
+| P1 | ✅ Portionsskalierung + Tests (217/217 grün) | #79 |
 | P1 | Standalone und integrierte Shell separat abnehmen | #80 |
 | P2 | Küche und Töpfe als vorhandene Loops weiterentwickeln | #74, #75 |
 | Separat | Reminder | #55 |
