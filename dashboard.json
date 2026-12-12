@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-12T15:30:41+00:00",
+  "generated_at": "2026-12-12T16:17:03+00:00",
   "repo": "Vital-OS/fuel-dev",
   "meta": {
    "name": "fuel-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fuel-dev",
-   "pushed_at": "2026-12-12T15:30:19Z",
+   "pushed_at": "2026-12-12T16:16:45Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fuel-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 48,
+   "dev_behind": 49,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "6234bb4 2026-11-29T18:20:23+01:00",
-   "master_head": "31b4ccb 2026-12-12T16:30:16+01:00"
+   "master_head": "b1741ec 2026-12-12T17:16:42+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "31b4ccb27ce4d55efa2311b67ea91192e14c7426"
+   "sha": "b1741ecca2ee5a93d87a9c9c17da9a94114e1e42"
   },
   "commits": [
+   {
+    "sha": "b1741ec",
+    "date": "2026-12-12T17:16:42+01:00",
+    "author": "nimmsel23",
+    "subject": "fix(micros): EPA+DHA-Summenzeile aus dem Grid nehmen (EPA/DHA werden einzeln geführt)"
+   },
    {
     "sha": "31b4ccb",
     "date": "2026-12-12T16:30:16+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-09T15:54:45+01:00",
     "author": "nimmsel23",
     "subject": "AGENTS.md: fuel-dev = Frontend der Fuel-App; Backend-SOT bleibt coach-dev/backend/fuel; Einbettung in vitalos-Shell"
-   },
-   {
-    "sha": "202e43b",
-    "date": "2026-12-09T01:14:30+01:00",
-    "author": "nimmsel23",
-    "subject": "dev: npm run dev startet direkt vite auf :9001 (Proxy zu coach-api :9150); Node-v3-Loop als dev:legacy erhalten"
    }
   ],
   "activity": [
@@ -233,29 +233,29 @@
    },
    {
     "day": "2026-12-12",
-    "n": 6
+    "n": 7
    }
   ],
   "workflows": [
-   {
-    "name": "Live Deploy (Fuel Mini-Apps je Tab)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-12T15:30:21Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48991803504",
-    "sha": "31b4ccb"
-   },
    {
     "name": "Check (Fuel)",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-12T15:30:21Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48991803461",
-    "sha": "31b4ccb"
+    "created_at": "2026-12-12T16:16:48Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48996528948",
+    "sha": "b1741ec"
+   },
+   {
+    "name": "Live Deploy (Fuel Mini-Apps je Tab)",
+    "branch": "master",
+    "event": "push",
+    "status": "queued",
+    "conclusion": null,
+    "created_at": "2026-12-12T16:16:47Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48996528899",
+    "sha": "b1741ec"
    },
    {
     "name": "Live Deploy (Fuel master)",
@@ -263,8 +263,18 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-12T15:30:21Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48991803406",
+    "created_at": "2026-12-12T16:16:47Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48996528855",
+    "sha": "b1741ec"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-12T15:31:02Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48991879793",
     "sha": "31b4ccb"
    },
    {
@@ -275,16 +285,6 @@
     "conclusion": "success",
     "created_at": "2026-12-12T11:49:59Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48970719375",
-    "sha": "77da12b"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-12T11:02:32Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48966396842",
     "sha": "77da12b"
    },
    {
