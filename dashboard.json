@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-11T21:19:43+00:00",
+  "generated_at": "2026-12-12T10:04:45+00:00",
   "repo": "Vital-OS/fuel-dev",
   "meta": {
    "name": "fuel-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fuel-dev",
-   "pushed_at": "2026-12-10T20:05:18Z",
+   "pushed_at": "2026-12-12T10:04:23Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fuel-dev/"
@@ -18,17 +18,29 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 35,
+   "dev_behind": 37,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "6234bb4 2026-11-29T18:20:23+01:00",
-   "master_head": "f31bdd6 2026-12-09T22:14:11Z"
+   "master_head": "7b55e9f 2026-12-12T11:04:20+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "f31bdd64a67f441174b947f1d6e990ea92ab609d"
+   "sha": "7b55e9fd55dd5e784100167880a3095a8e3c5416"
   },
   "commits": [
+   {
+    "sha": "7b55e9f",
+    "date": "2026-12-12T11:04:20+01:00",
+    "author": "nimmsel23",
+    "subject": "merge vibe/meal-reuse-78: Meal Reuse #78 + Portion Scaling #79"
+   },
+   {
+    "sha": "f84a9c1",
+    "date": "2026-12-12T11:04:14+01:00",
+    "author": "nimmsel23",
+    "subject": "fuel: Meal Reuse (#78) + Portion Scaling (#79) — Entwurf vom Vortag, Zutaten-Mengen skalieren"
+   },
    {
     "sha": "f31bdd6",
     "date": "2026-12-09T22:14:11Z",
@@ -136,25 +148,9 @@
     "date": "2026-12-05T16:59:55+01:00",
     "author": "nimmsel23",
     "subject": "chore(dependabot): monatlich, Sammel-PR, keine Major-Vorschläge, Cooldown 14 Tage (#69)"
-   },
-   {
-    "sha": "905588e",
-    "date": "2026-12-05T16:52:16+01:00",
-    "author": "dependabot[bot]",
-    "subject": "ci: bump the actions group across 1 directory with 4 updates (#42)"
-   },
-   {
-    "sha": "9bc3b61",
-    "date": "2026-12-05T16:52:09+01:00",
-    "author": "dependabot[bot]",
-    "subject": "deps: bump the minor-and-patch group across 1 directory with 20 updates (#47)"
    }
   ],
   "activity": [
-   {
-    "day": "2026-11-21",
-    "n": 0
-   },
    {
     "day": "2026-11-22",
     "n": 2
@@ -234,17 +230,51 @@
    {
     "day": "2026-12-11",
     "n": 0
+   },
+   {
+    "day": "2026-12-12",
+    "n": 2
    }
   ],
   "workflows": [
+   {
+    "name": "Check (Fuel)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-12T10:04:26Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48961120537",
+    "sha": "7b55e9f"
+   },
+   {
+    "name": "Live Deploy (Fuel master)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-12T10:04:25Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48961120472",
+    "sha": "7b55e9f"
+   },
+   {
+    "name": "Live Deploy (Fuel Mini-Apps je Tab)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-12T10:04:25Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48961120445",
+    "sha": "7b55e9f"
+   },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-11T18:15:39Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48845311822",
+    "created_at": "2026-12-12T09:45:58Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48959467557",
     "sha": "f31bdd6"
    },
    {
@@ -253,8 +283,8 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-11T04:45:10Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48715571421",
+    "created_at": "2026-12-11T21:54:31Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48883870706",
     "sha": "f31bdd6"
    },
    {
@@ -286,36 +316,6 @@
     "created_at": "2026-12-09T22:14:20Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48417979946",
     "sha": "8538474"
-   },
-   {
-    "name": "Live Deploy (Fuel master)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-09T22:14:14Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48417958974",
-    "sha": "f31bdd6"
-   },
-   {
-    "name": "Check (Fuel)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-09T22:14:14Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48417958968",
-    "sha": "f31bdd6"
-   },
-   {
-    "name": "Live Deploy (Fuel Mini-Apps je Tab)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-09T22:14:14Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48417958834",
-    "sha": "f31bdd6"
    },
    {
     "name": "Preview (Fuel)",
