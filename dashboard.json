@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-12T18:53:31+00:00",
+  "generated_at": "2026-12-12T20:00:37+00:00",
   "repo": "Vital-OS/fuel-dev",
   "meta": {
    "name": "fuel-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fuel-dev",
-   "pushed_at": "2026-12-12T18:53:11Z",
+   "pushed_at": "2026-12-12T18:53:36Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fuel-dev/"
@@ -238,11 +238,21 @@
   ],
   "workflows": [
    {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-12T18:54:01Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49012784517",
+    "sha": "0b47f72"
+   },
+   {
     "name": "Live Deploy (Fuel master)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "failure",
     "created_at": "2026-12-12T18:53:13Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49012707212",
     "sha": "0b47f72"
@@ -251,8 +261,8 @@
     "name": "Check (Fuel)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "failure",
     "created_at": "2026-12-12T18:53:13Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49012707147",
     "sha": "0b47f72"
@@ -261,21 +271,11 @@
     "name": "Live Deploy (Fuel Mini-Apps je Tab)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "failure",
     "created_at": "2026-12-12T18:53:13Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49012707129",
     "sha": "0b47f72"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-12T16:55:43Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49000545022",
-    "sha": "eea649f"
    },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
@@ -369,17 +369,6 @@
    }
   ],
   "issues": [
-   {
-    "number": 83,
-    "title": "FUEL · Epic: Dashboard-Tab — Karten-Design & Konsistenz",
-    "created_at": "2026-12-12T16:23:32Z",
-    "updated_at": "2026-12-12T18:53:30Z",
-    "labels": [
-     "epic"
-    ],
-    "url": "https://github.com/Vital-OS/fuel-dev/issues/83",
-    "author": "nimmdaniel"
-   },
    {
     "number": 81,
     "title": "FUEL · Free vs. Premium — manuellen Kern und KI-Mehrwert abgrenzen",
@@ -545,8 +534,27 @@
   }
  },
  "assessment": {
-  "status": "green",
-  "signals": [],
+  "status": "red",
+  "signals": [
+   {
+    "level": "red",
+    "key": "ci:Live Deploy (Fuel master):master",
+    "text": "„Live Deploy (Fuel master)“ auf master ist rot (failure, 0b47f72)",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49012707212"
+   },
+   {
+    "level": "red",
+    "key": "ci:Check (Fuel):master",
+    "text": "„Check (Fuel)“ auf master ist rot (failure, 0b47f72)",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49012707147"
+   },
+   {
+    "level": "red",
+    "key": "ci:Live Deploy (Fuel Mini-Apps je Tab):master",
+    "text": "„Live Deploy (Fuel Mini-Apps je Tab)“ auf master ist rot (failure, 0b47f72)",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49012707129"
+   }
+  ],
   "ai": null,
   "ai_at": null
  },
