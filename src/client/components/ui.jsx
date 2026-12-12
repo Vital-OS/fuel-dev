@@ -32,12 +32,22 @@ export function Modal({ open, onOpenChange, title, description, children }) {
   );
 }
 
-export function Card({ icon: Icon, title, value, hint, className, accent = "text-orange-300", style, children }) {
+export function Card({ icon: Icon, title, value, hint, className, accent = "text-orange-300", style, badge, onClick, children }) {
   return (
-    <section className={twMerge("rounded-3xl border border-white/10 bg-white/5 p-5 backdrop-blur", className)} style={style}>
+    <section
+      className={twMerge("rounded-3xl border border-white/10 bg-white/5 p-5 backdrop-blur", onClick && "cursor-pointer transition hover:border-white/25", className)}
+      style={style}
+      onClick={onClick}
+      role={onClick ? "button" : undefined}
+      tabIndex={onClick ? 0 : undefined}
+      onKeyDown={onClick ? (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onClick(e); } } : undefined}
+    >
       <div className="flex items-center justify-between">
         <div className="min-w-0">
-          <p className="text-xs uppercase tracking-[0.25em] text-slate-400">{title}</p>
+          <div className="flex items-center gap-2">
+            <p className="text-xs uppercase tracking-[0.25em] text-slate-400">{title}</p>
+            {badge}
+          </div>
           <div className="mt-3 text-3xl font-semibold">{value}</div>
           <p className="mt-2 text-sm text-slate-400">{hint}</p>
           {children}

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { postJson } from "@api";
 import { Undo2, Waves } from "lucide-react";
@@ -6,13 +6,17 @@ import { CardHeader } from "../../components/ui.jsx";
 import { useSettings } from "../../store.js";
 import { formatMetric } from "../../../shared/utils/utils.js";
 
-export default function WaterTracker({ date, waterMl }) {
+export const WATER_TRACKER_ID = "water-tracker";
+
+export default function WaterTracker({ date, waterMl, onInteracted }) {
   const qc = useQueryClient();
   const { water_goal } = useSettings();
   const [amount, setAmount] = useState(250);
   const [lastDelta, setLastDelta] = useState(0);
   const [showCustom, setShowCustom] = useState(false);
   const [error, setError] = useState("");
+  // Debounce gegen doppeltes Erfassen per schnellem Doppeltipp (Issue #92).
+  const lastTapRef = useRef(0);
   const save = useMutation({
     mutationFn: (next) => postJson("/nutrition/log", { date, water_ml: next, water_delta: next - waterMl }),
     onSuccess: (result, next) => {
@@ -20,6 +24,7 @@ export default function WaterTracker({ date, waterMl }) {
       qc.invalidateQueries({ queryKey: ["nutrition", date] });
       qc.invalidateQueries({ queryKey: ["nutrition-history"] });
       qc.invalidateQueries({ queryKey: ["week-logs"] });
+      qc.invalidateQueries({ queryKey: ["goal-streaks"] });
       setError("");
     },
     onError: () => setError("Wasser konnte nicht gespeichert werden."),
@@ -27,8 +32,14 @@ export default function WaterTracker({ date, waterMl }) {
 
   // Nie negativ: Mengen landen bei mindestens 0 ml.
   const apply = (delta) => {
+    const now = Date.now();
+    if (save.isPending || now - lastTapRef.current < 400) return; // Debounce
+    lastTapRef.current = now;
     const next = Math.max(0, waterMl + delta);
-    if (delta > 0) setLastDelta(delta);
+    if (delta > 0) {
+      setLastDelta(delta);
+      onInteracted?.(); // Nudge-Cooldown (2 h) für die Water Card
+    }
     save.mutate(next);
   };
   const undo = () => apply(-lastDelta);
@@ -36,7 +47,7 @@ export default function WaterTracker({ date, waterMl }) {
   const pct = water_goal > 0 ? Math.min(100, Math.round((waterMl / water_goal) * 100)) : 0;
 
   return (
-    <section className="rounded-3xl border border-sky-400/20 bg-sky-400/5 p-5 transition hover:border-sky-400/40" aria-label="Wasser erfassen">
+    <section id={WATER_TRACKER_ID} className="scroll-mt-6 rounded-3xl border border-sky-400/20 bg-sky-400/5 p-5 transition hover:border-sky-400/40" aria-label="Wasser erfassen">
       <CardHeader icon={Waves} title="Wasser erfassen" accent="text-sky-300">
         <span className="text-sm text-sky-200">Ziel: {formatMetric(water_goal)} ml</span>
       </CardHeader>

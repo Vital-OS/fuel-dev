@@ -9,7 +9,10 @@ import FirstMealTrend from "./Dashboard/FirstMealTrend.jsx";
 import QuickAiLog from "../components/QuickAiLog.jsx";
 import IncompleteDayHint from "./Dashboard/IncompleteDayHint.jsx";
 import FastingWindowBadge from "../components/FastingWindowBadge.jsx";
-import WaterTracker from "./Dashboard/WaterTracker.jsx";
+import WaterTracker, { WATER_TRACKER_ID } from "./Dashboard/WaterTracker.jsx";
+import DaySummary from "./Dashboard/DaySummary.jsx";
+import { useGoalStreaks } from "../hooks/useGoalStreaks.js";
+import { markInteracted } from "../lib/nudges.js";
 import { AI_ENABLED } from "../lib/aiAvailability.js";
 import { useViennaDate } from "../hooks/useViennaToday.js";
 
@@ -20,17 +23,38 @@ export default function DashboardView({ nutrition, sup, journal, macroTrend, set
   const totalKcal = sumKnownMealMacro(meals, "kcal");
   const totalProtein = sumKnownMealMacro(meals, "protein");
   const waterMl = nutrition?.water_ml || 0;
-  const isToday = activeDate === useViennaDate();
+  const today = useViennaDate();
+  const isToday = activeDate === today;
+  const { data: goalStreaks } = useGoalStreaks(activeDate);
+
+  // Card-Shortcut (Issue #92): Tap auf die Water Card scrollt smooth zur
+  // Erfassungs-Card und hebt sie kurz hervor.
+  const scrollToWaterTracker = () => {
+    const el = document.getElementById(WATER_TRACKER_ID);
+    if (!el) return;
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    el.classList.add("ring-2", "ring-sky-400/60");
+    window.setTimeout(() => el.classList.remove("ring-2", "ring-sky-400/60"), 1200);
+  };
 
   return (
     <div className="grid gap-6 xl:grid-cols-[1.4fr_0.9fr]">
       <div className="grid gap-6">
+        <DaySummary activeDate={activeDate} isToday={isToday} nutrition={nutrition} />
         {AI_ENABLED && <QuickAiLog date={activeDate} />}
         {missing.kcal === 0 && <IncompleteDayHint totalKcal={totalKcal} isToday={isToday} />}
         <FastingWindowBadge />
         <FirstMealTrend activeDate={activeDate} />
-        <StatsGrid mealsCount={meals.length} totalProtein={totalProtein} waterMl={waterMl} meals={meals} />
-        <WaterTracker date={activeDate} waterMl={waterMl} />
+        <StatsGrid
+          mealsCount={meals.length}
+          totalProtein={totalProtein}
+          waterMl={waterMl}
+          meals={meals}
+          streaks={goalStreaks}
+          onWaterCardTap={scrollToWaterTracker}
+          isToday={isToday}
+        />
+        <WaterTracker date={activeDate} waterMl={waterMl} onInteracted={() => markInteracted("water")} />
         <DailyGoals totalKcal={totalKcal} totalProtein={totalProtein} waterMl={waterMl} missing={missing} />
         <MacroTrendChart macroTrend={macroTrend} />
       </div>
