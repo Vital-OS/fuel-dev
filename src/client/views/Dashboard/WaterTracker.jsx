@@ -1,12 +1,17 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { postJson } from "@api";
-import { Waves } from "lucide-react";
+import { Undo2, Waves } from "lucide-react";
 import { CardHeader } from "../../components/ui.jsx";
+import { useSettings } from "../../store.js";
+import { formatMetric } from "../../../shared/utils/utils.js";
 
 export default function WaterTracker({ date, waterMl }) {
   const qc = useQueryClient();
+  const { water_goal } = useSettings();
   const [amount, setAmount] = useState(250);
+  const [lastDelta, setLastDelta] = useState(0);
+  const [showCustom, setShowCustom] = useState(false);
   const [error, setError] = useState("");
   const save = useMutation({
     mutationFn: (next) => postJson("/nutrition/log", { date, water_ml: next, water_delta: next - waterMl }),
@@ -20,33 +25,54 @@ export default function WaterTracker({ date, waterMl }) {
     onError: () => setError("Wasser konnte nicht gespeichert werden."),
   });
 
-  const add = (ml) => save.mutate(Math.max(0, waterMl + ml));
+  // Nie negativ: Mengen landen bei mindestens 0 ml.
+  const apply = (delta) => {
+    const next = Math.max(0, waterMl + delta);
+    if (delta > 0) setLastDelta(delta);
+    save.mutate(next);
+  };
+  const undo = () => apply(-lastDelta);
+
+  const pct = water_goal > 0 ? Math.min(100, Math.round((waterMl / water_goal) * 100)) : 0;
+
   return (
     <section className="rounded-3xl border border-sky-400/20 bg-sky-400/5 p-5 transition hover:border-sky-400/40" aria-label="Wasser erfassen">
       <CardHeader icon={Waves} title="Wasser erfassen" accent="text-sky-300">
-        <span className="text-sm text-sky-200">{waterMl} ml heute</span>
+        <span className="text-sm text-sky-200">Ziel: {formatMetric(water_goal)} ml</span>
       </CardHeader>
-      <div className="mt-4 flex flex-wrap gap-2">
+      <div className="mb-3 h-1.5 w-full rounded-full bg-white/10" aria-hidden="true">
+        <div className="h-1.5 rounded-full bg-sky-400 transition-all" style={{ width: `${pct}%` }} />
+      </div>
+      <div className="flex flex-wrap items-center gap-2">
         {[250, 500].map((ml) => (
-          <button key={ml} type="button" disabled={save.isPending} onClick={() => add(ml)}
-            className="min-h-11 rounded-xl bg-sky-500 px-4 py-2 font-medium text-white disabled:opacity-50">
+          <button key={ml} type="button" disabled={save.isPending} onClick={() => apply(ml)}
+            className="min-h-11 rounded-full bg-sky-500 px-4 py-2 font-medium text-white transition hover:bg-sky-400 disabled:opacity-50">
             +{ml} ml
           </button>
         ))}
-        <button type="button" disabled={save.isPending || waterMl === 0} onClick={() => add(-250)}
-          className="min-h-11 rounded-xl border border-white/20 px-4 py-2 disabled:opacity-50">−250 ml</button>
+        <button type="button" disabled={save.isPending || lastDelta === 0 || waterMl === 0} onClick={undo}
+          className="flex min-h-11 items-center gap-1.5 rounded-full border border-white/20 px-4 py-2 transition hover:border-white/40 disabled:opacity-50">
+          <Undo2 className="h-4 w-4" /> Rückgängig
+        </button>
+        <button type="button" onClick={() => setShowCustom((v) => !v)} aria-expanded={showCustom}
+          className="min-h-11 rounded-full border border-sky-400/50 px-4 py-2 text-sky-200 transition hover:bg-sky-400/10">
+          + Beliebig
+        </button>
       </div>
-      <form className="mt-3 flex flex-wrap items-end gap-2" onSubmit={(event) => {
-        event.preventDefault();
-        save.mutate(waterMl + Number(amount));
-      }}>
-        <label className="text-sm">Andere Menge (ml)
-          <input type="number" min="1" max="5000" step="1" required value={amount}
-            onChange={(event) => setAmount(event.target.value)}
-            className="mt-1 block w-28 rounded-lg border border-white/20 bg-transparent px-3 py-2 text-base" />
-        </label>
-        <button type="submit" disabled={save.isPending} className="rounded-xl border border-sky-400/50 px-4 py-2 disabled:opacity-50">Hinzufügen</button>
-      </form>
+      {showCustom && (
+        <form className="mt-3 flex flex-wrap items-end gap-2" onSubmit={(event) => {
+          event.preventDefault();
+          apply(Number(amount));
+          setShowCustom(false);
+        }}>
+          <label className="text-sm">Andere Menge (ml)
+            <input type="number" min="1" max="5000" step="1" required value={amount}
+              onChange={(event) => setAmount(event.target.value)}
+              className="mt-1 block w-28 rounded-lg border border-white/20 bg-transparent px-3 py-2 text-base" />
+          </label>
+          <button type="submit" disabled={save.isPending} className="rounded-xl border border-sky-400/50 px-4 py-2 disabled:opacity-50">Hinzufügen</button>
+        </form>
+      )}
       {error && <p role="alert" className="mt-2 text-sm text-red-300">{error}</p>}
     </section>
   );

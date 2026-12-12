@@ -67,7 +67,7 @@ export default function GoalsSection({
   inputCls = defaultInputCls,
 }) {
   const {
-    kcal_goal, protein_goal, water_goal, carb_ratio,
+    kcal_goal, protein_goal, water_goal, meals_goal, carb_ratio,
     age, gender, height_cm, weight_kg, activity_level, protein_per_kg,
     setSetting,
   } = useSettings();
@@ -179,6 +179,14 @@ export default function GoalsSection({
           <input
             type="number" value={water_goal} min={500} max={6000} step={250}
             onChange={e => setSetting("water_goal", Number(e.target.value))}
+            className={inputCls}
+          />
+        </div>
+        <div>
+          <label className={labelCls}>Mahlzeiten pro Tag</label>
+          <input
+            type="number" value={meals_goal} min={1} max={10} step={1}
+            onChange={e => setSetting("meals_goal", Number(e.target.value))}
             className={inputCls}
           />
         </div>

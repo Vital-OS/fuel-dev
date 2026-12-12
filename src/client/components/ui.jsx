@@ -32,16 +32,17 @@ export function Modal({ open, onOpenChange, title, description, children }) {
   );
 }
 
-export function Card({ icon: Icon, title, value, hint, className }) {
+export function Card({ icon: Icon, title, value, hint, className, accent = "text-orange-300", style, children }) {
   return (
-    <section className={twMerge("rounded-3xl border border-white/10 bg-white/5 p-5 backdrop-blur", className)}>
+    <section className={twMerge("rounded-3xl border border-white/10 bg-white/5 p-5 backdrop-blur", className)} style={style}>
       <div className="flex items-center justify-between">
-        <div>
+        <div className="min-w-0">
           <p className="text-xs uppercase tracking-[0.25em] text-slate-400">{title}</p>
           <div className="mt-3 text-3xl font-semibold">{value}</div>
           <p className="mt-2 text-sm text-slate-400">{hint}</p>
+          {children}
         </div>
-        <div className="rounded-2xl border border-white/10 bg-slate-950/70 p-3 text-orange-300">
+        <div className={`rounded-2xl border border-white/10 bg-slate-950/70 p-3 ${accent}`}>
           <Icon className="h-6 w-6" />
         </div>
       </div>
