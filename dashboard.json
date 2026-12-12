@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-12T10:04:45+00:00",
+  "generated_at": "2026-12-12T10:12:27+00:00",
   "repo": "Vital-OS/fuel-dev",
   "meta": {
    "name": "fuel-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fuel-dev",
-   "pushed_at": "2026-12-12T10:04:23Z",
+   "pushed_at": "2026-12-12T10:12:10Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fuel-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 37,
+   "dev_behind": 45,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "6234bb4 2026-11-29T18:20:23+01:00",
-   "master_head": "7b55e9f 2026-12-12T11:04:20+01:00"
+   "master_head": "8b8624a 2026-12-12T11:12:05+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "7b55e9fd55dd5e784100167880a3095a8e3c5416"
+   "sha": "8b8624ad263e66a04f9c68278cf9b1328ed29839"
   },
   "commits": [
+   {
+    "sha": "8b8624a",
+    "date": "2026-12-12T11:12:05+01:00",
+    "author": "nimmsel23",
+    "subject": "merge product/structure (#82): Fuel Produktdokumentation, Pages-Produktseite + Meal-Reuse-Demo"
+   },
    {
     "sha": "7b55e9f",
     "date": "2026-12-12T11:04:20+01:00",
@@ -40,6 +46,48 @@
     "date": "2026-12-12T11:04:14+01:00",
     "author": "nimmsel23",
     "subject": "fuel: Meal Reuse (#78) + Portion Scaling (#79) — Entwurf vom Vortag, Zutaten-Mengen skalieren"
+   },
+   {
+    "sha": "53685e5",
+    "date": "2026-12-10T11:16:45+01:00",
+    "author": "nimmsel23",
+    "subject": "docs: link Fuel product page and demo from existing Pages entry"
+   },
+   {
+    "sha": "852ce84",
+    "date": "2026-12-10T11:16:34+01:00",
+    "author": "nimmsel23",
+    "subject": "product: add docs/demo/index.html"
+   },
+   {
+    "sha": "5de6df4",
+    "date": "2026-12-10T11:16:31+01:00",
+    "author": "nimmsel23",
+    "subject": "product: add docs/product/index.html"
+   },
+   {
+    "sha": "f078f1e",
+    "date": "2026-12-10T11:16:28+01:00",
+    "author": "nimmsel23",
+    "subject": "product: add product/experiments/meal-reuse.md"
+   },
+   {
+    "sha": "a799d27",
+    "date": "2026-12-10T11:16:26+01:00",
+    "author": "nimmsel23",
+    "subject": "product: add product/FREE-PREMIUM.md"
+   },
+   {
+    "sha": "1fd786e",
+    "date": "2026-12-10T11:16:23+01:00",
+    "author": "nimmsel23",
+    "subject": "product: add product/ROADMAP.md"
+   },
+   {
+    "sha": "9176b8f",
+    "date": "2026-12-10T11:16:21+01:00",
+    "author": "nimmsel23",
+    "subject": "product: add product/PRODUCT.md"
    },
    {
     "sha": "f31bdd6",
@@ -100,54 +148,6 @@
     "date": "2026-12-08T23:15:48+01:00",
     "author": "nimmsel23",
     "subject": "Merge vibe/fuel-supplements-onboarding-20261208 (CI tot, manueller Merge)"
-   },
-   {
-    "sha": "2570175",
-    "date": "2026-12-08T23:15:38+01:00",
-    "author": "nimmsel23",
-    "subject": "fuel: supplements onboarding + lean create flow, per-tab onboarding hints"
-   },
-   {
-    "sha": "ab525ad",
-    "date": "2026-12-08T07:48:12Z",
-    "author": "vitalos-org-bot[bot]",
-    "subject": "fix(org-bot): cursor/ als Agenten-Branch erkennen (#70)"
-   },
-   {
-    "sha": "901b1b6",
-    "date": "2026-12-07T13:56:36+01:00",
-    "author": "nimmsel23",
-    "subject": "Host Fuel Shutter as an embedded entry"
-   },
-   {
-    "sha": "015855f",
-    "date": "2026-12-06T00:16:01+01:00",
-    "author": "nimmsel23",
-    "subject": "feat(twa): npm-Aliase auf zentrales twa-apk.sh im Meta-Repo"
-   },
-   {
-    "sha": "df87645",
-    "date": "2026-12-06T00:09:21+01:00",
-    "author": "nimmsel23",
-    "subject": "refactor(twa): TWA-Werkzeug zentral ins Meta-Repo — scripts/twa-apk.sh raus"
-   },
-   {
-    "sha": "e9419d7",
-    "date": "2026-12-06T00:04:14+01:00",
-    "author": "nimmsel23",
-    "subject": "feat(twa): universelles twa-apk.sh — pnpm twa:build + twa:send <empfänger> via wacli"
-   },
-   {
-    "sha": "d5867cd",
-    "date": "2026-12-05T19:00:00+01:00",
-    "author": "nimmsel23",
-    "subject": "feat(twa): Fuel Centre als Android-TWA-APK (vos-fuel.web.app)"
-   },
-   {
-    "sha": "84f61c0",
-    "date": "2026-12-05T16:59:55+01:00",
-    "author": "nimmsel23",
-    "subject": "chore(dependabot): monatlich, Sammel-PR, keine Major-Vorschläge, Cooldown 14 Tage (#69)"
    }
   ],
   "activity": [
@@ -225,7 +225,7 @@
    },
    {
     "day": "2026-12-10",
-    "n": 0
+    "n": 7
    },
    {
     "day": "2026-12-11",
@@ -233,7 +233,7 @@
    },
    {
     "day": "2026-12-12",
-    "n": 2
+    "n": 3
    }
   ],
   "workflows": [
@@ -243,9 +243,9 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-12T10:04:26Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48961120537",
-    "sha": "7b55e9f"
+    "created_at": "2026-12-12T10:12:11Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48961828536",
+    "sha": "8b8624a"
    },
    {
     "name": "Live Deploy (Fuel master)",
@@ -253,29 +253,29 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-12T10:04:25Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48961120472",
+    "created_at": "2026-12-12T10:12:11Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48961828528",
+    "sha": "8b8624a"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-12T10:05:20Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48961204742",
     "sha": "7b55e9f"
    },
    {
     "name": "Live Deploy (Fuel Mini-Apps je Tab)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-12T10:04:25Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48961120445",
     "sha": "7b55e9f"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-12T09:45:58Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48959467557",
-    "sha": "f31bdd6"
    },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
@@ -376,16 +376,6 @@
     "created_at": "2026-12-08T07:48:19Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48013800079",
     "sha": "ab868f0"
-   },
-   {
-    "name": "Check (Fuel)",
-    "branch": "codex/org-bot-cursor-prefix",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-08T07:47:17Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48013653041",
-    "sha": "ab868f0"
    }
   ],
   "issues": [
@@ -411,7 +401,7 @@
     "number": 79,
     "title": "FUEL · Portion Scaling — Mengen und Nährwerte konsistent ändern",
     "created_at": "2026-12-10T10:14:28Z",
-    "updated_at": "2026-12-10T10:14:28Z",
+    "updated_at": "2026-12-12T10:06:40Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/fuel-dev/issues/79",
     "author": "nimmsel23"
@@ -420,7 +410,7 @@
     "number": 78,
     "title": "FUEL · Meal Reuse — Mahlzeit vom Vortag übernehmen",
     "created_at": "2026-12-10T10:14:26Z",
-    "updated_at": "2026-12-10T10:14:26Z",
+    "updated_at": "2026-12-12T10:06:38Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/fuel-dev/issues/78",
     "author": "nimmsel23"
@@ -438,7 +428,7 @@
     "number": 76,
     "title": "Epic: Fuel Product Structure — Produktpage, Free-Einstieg und Meal Reuse",
     "created_at": "2026-12-10T10:13:59Z",
-    "updated_at": "2026-12-10T10:17:12Z",
+    "updated_at": "2026-12-12T10:06:41Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/fuel-dev/issues/76",
     "author": "nimmsel23"
@@ -536,20 +526,7 @@
     "author": "nimmsel23"
    }
   ],
-  "pulls": [
-   {
-    "number": 82,
-    "title": "product: Fuel product structure, Pages landing and meal-reuse demo",
-    "created_at": "2026-12-10T10:16:57Z",
-    "updated_at": "2026-12-10T10:16:57Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/fuel-dev/pull/82",
-    "author": "nimmsel23",
-    "head": "product/structure",
-    "base": "master",
-    "draft": true
-   }
-  ],
+  "pulls": [],
   "live_sites": [
    "https://fuel-os.web.app",
    "https://fuel-vos.web.app",
