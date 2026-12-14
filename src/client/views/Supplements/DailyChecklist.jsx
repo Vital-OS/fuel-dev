@@ -93,13 +93,10 @@ export default function DailyChecklist({ date, catalog, intakes }) {
 
   return (
     <section className="rounded-3xl border border-white/10 bg-white/5 p-5 backdrop-blur">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <div className="mb-2 flex items-center gap-2">
-            <Check className="h-5 w-5 text-emerald-400" />
-            <h3 className="text-lg font-semibold">Tagesroutine</h3>
-          </div>
-          <p className="text-sm text-slate-400">Deine geplante Supplement-Routine für diesen Tag.</p>
+      <div className="mb-3 flex items-center justify-between gap-3">
+        <div className="flex items-center gap-2">
+          <Check className="h-5 w-5 text-emerald-400" />
+          <h3 className="text-lg font-semibold">Heute</h3>
         </div>
         <div className="flex items-center gap-2">
           {pushStatus !== "granted" && pushStatus !== "unsupported" && (
@@ -107,7 +104,6 @@ export default function DailyChecklist({ date, catalog, intakes }) {
               <Bell className="h-4 w-4" />
             </button>
           )}
-          <span className="rounded-full border border-white/10 bg-slate-950/60 px-3 py-1 text-xs uppercase tracking-[0.18em] text-slate-400">{date}</span>
         </div>
       </div>
       <div className="grid gap-6">
