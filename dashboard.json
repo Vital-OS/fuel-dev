@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-14T06:08:56+00:00",
+  "generated_at": "2026-12-14T06:20:04+00:00",
   "repo": "Vital-OS/fuel-dev",
   "meta": {
    "name": "fuel-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fuel-dev",
-   "pushed_at": "2026-12-14T06:08:28Z",
+   "pushed_at": "2026-12-14T06:19:42Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fuel-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 58,
+   "dev_behind": 59,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "6234bb4 2026-11-29T18:20:23+01:00",
-   "master_head": "cb6f589 2026-12-14T06:08:26Z"
+   "master_head": "c952393 2026-12-14T06:19:39Z"
   },
   "work": {
    "branch": "master",
-   "sha": "cb6f589b043ccc93aafd39971ca6945ae3940e61"
+   "sha": "c952393b3b4c517808a11a25fd24dd2d665668fb"
   },
   "commits": [
+   {
+    "sha": "c952393",
+    "date": "2026-12-14T06:19:39Z",
+    "author": "vitalos-org-bot[bot]",
+    "subject": "fix(supplements): Tagescheck auf Mobilgeräten schneller erreichbar machen (#100)"
+   },
    {
     "sha": "cb6f589",
     "date": "2026-12-14T06:08:26Z",
@@ -142,12 +148,6 @@
     "date": "2026-12-10T11:16:31+01:00",
     "author": "nimmsel23",
     "subject": "product: add docs/product/index.html"
-   },
-   {
-    "sha": "f078f1e",
-    "date": "2026-12-10T11:16:28+01:00",
-    "author": "nimmsel23",
-    "subject": "product: add product/experiments/meal-reuse.md"
    }
   ],
   "activity": [
@@ -233,10 +233,100 @@
    },
    {
     "day": "2026-12-14",
-    "n": 1
+    "n": 2
    }
   ],
   "workflows": [
+   {
+    "name": "Check (Fuel)",
+    "branch": "codex/ci-fix-fuel-dev-protobufjs-runtime",
+    "event": "pull_request",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-14T06:19:47Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49226115305",
+    "sha": "4c2763e"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/supplements-mobile-tracker",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-14T06:19:46Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49226112234",
+    "sha": "d490ad2"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/ci-fix-fuel-dev-protobufjs-runtime",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-14T06:19:46Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49226111510",
+    "sha": "4c2763e"
+   },
+   {
+    "name": "Live Deploy (Fuel master)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-14T06:19:43Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49226106737",
+    "sha": "c952393"
+   },
+   {
+    "name": "Check (Fuel)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-14T06:19:43Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49226106705",
+    "sha": "c952393"
+   },
+   {
+    "name": "Live Deploy (Fuel Mini-Apps je Tab)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-14T06:19:43Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49226106640",
+    "sha": "c952393"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-14T06:19:25Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49226070121",
+    "sha": "cb6f589"
+   },
+   {
+    "name": "Check (Fuel)",
+    "branch": "codex/supplements-mobile-tracker",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-14T06:18:23Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49225940611",
+    "sha": "d490ad2"
+   },
+   {
+    "name": "Preview (Fuel)",
+    "branch": "codex/supplements-mobile-tracker",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-14T06:18:23Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49225940569",
+    "sha": "d490ad2"
+   },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "codex/ci-fix-fuel-dev-backend-main",
@@ -246,46 +336,6 @@
     "created_at": "2026-12-14T06:08:32Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49224695091",
     "sha": "81529f8"
-   },
-   {
-    "name": "Live Deploy (Fuel master)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-14T06:08:30Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49224689101",
-    "sha": "cb6f589"
-   },
-   {
-    "name": "Live Deploy (Fuel Mini-Apps je Tab)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-14T06:08:29Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49224689018",
-    "sha": "cb6f589"
-   },
-   {
-    "name": "Check (Fuel)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-14T06:08:29Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49224689004",
-    "sha": "cb6f589"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-14T06:08:13Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49224654364",
-    "sha": "e46c00a"
    },
    {
     "name": "Check (Fuel)",
@@ -329,17 +379,6 @@
    }
   ],
   "issues": [
-   {
-    "number": 98,
-    "title": "Dashboard-Lage: rot",
-    "created_at": "2026-12-13T19:27:32Z",
-    "updated_at": "2026-12-14T06:02:02Z",
-    "labels": [
-     "dashboard"
-    ],
-    "url": "https://github.com/Vital-OS/fuel-dev/issues/98",
-    "author": "github-actions[bot]"
-   },
    {
     "number": 81,
     "title": "FUEL · Free vs. Premium — manuellen Kern und KI-Mehrwert abgrenzen",
@@ -489,10 +528,22 @@
   ],
   "pulls": [
    {
+    "number": 101,
+    "title": "fix(ci): protobufjs ^7.6.6 im Runtime-Lockfile erzwingen",
+    "created_at": "2026-12-14T06:19:42Z",
+    "updated_at": "2026-12-14T06:19:42Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/fuel-dev/pull/101",
+    "author": "vitalos-org-bot[bot]",
+    "head": "codex/ci-fix-fuel-dev-protobufjs-runtime",
+    "base": "master",
+    "draft": false
+   },
+   {
     "number": 97,
     "title": "deps: bump protobufjs from 7.6.5 to 7.6.6 in /functions",
     "created_at": "2026-12-12T20:38:08Z",
-    "updated_at": "2026-12-12T20:38:09Z",
+    "updated_at": "2026-12-14T06:19:47Z",
     "labels": [
      "dependencies",
      "javascript"
