@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-14T06:21:05+00:00",
+  "generated_at": "2026-12-14T21:30:09+00:00",
   "repo": "Vital-OS/fuel-dev",
   "meta": {
    "name": "fuel-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fuel-dev",
-   "pushed_at": "2026-12-14T06:20:45Z",
+   "pushed_at": "2026-12-14T06:25:35Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fuel-dev/"
@@ -153,7 +153,7 @@
   "activity": [
    {
     "day": "2026-11-24",
-    "n": 13
+    "n": 0
    },
    {
     "day": "2026-11-25",
@@ -238,14 +238,54 @@
   ],
   "workflows": [
    {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-14T08:45:19Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49247173931",
+    "sha": "217c6a7"
+   },
+   {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "check_suite",
+    "event": "workflow_run",
     "status": "completed",
     "conclusion": "skipped",
-    "created_at": "2026-12-14T06:20:51Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49226263855",
+    "created_at": "2026-12-14T06:26:10Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49226965780",
     "sha": "217c6a7"
+   },
+   {
+    "name": "Preview (Fuel)",
+    "branch": "dependabot/npm_and_yarn/minor-and-patch-928174b8f2",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-14T06:25:42Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49226903915",
+    "sha": "7ffa38a"
+   },
+   {
+    "name": "Check (Fuel)",
+    "branch": "dependabot/npm_and_yarn/minor-and-patch-928174b8f2",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-14T06:25:41Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49226903670",
+    "sha": "7ffa38a"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "dependabot/npm_and_yarn/minor-and-patch-928174b8f2",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-14T06:25:40Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49226900879",
+    "sha": "7ffa38a"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -261,8 +301,8 @@
     "name": "Live Deploy (Fuel master)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-14T06:20:47Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49226254648",
     "sha": "217c6a7"
@@ -271,8 +311,8 @@
     "name": "Check (Fuel)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-14T06:20:47Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49226254644",
     "sha": "217c6a7"
@@ -348,16 +388,6 @@
     "sha": "81529f8"
    },
    {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-13T19:29:24Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49153509407",
-    "sha": "4bc5388"
-   },
-   {
     "name": "Check (Fuel)",
     "branch": "dependabot/npm_and_yarn/functions/protobufjs-7.6.6",
     "event": "pull_request",
@@ -379,6 +409,15 @@
    }
   ],
   "issues": [
+   {
+    "number": 103,
+    "title": "Nach PR #100: mobilen Supplement-Tagescheck mit Nutzer*innen validieren",
+    "created_at": "2026-12-14T13:23:11Z",
+    "updated_at": "2026-12-14T13:23:11Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/fuel-dev/issues/103",
+    "author": "nimmdaniel"
+   },
    {
     "number": 81,
     "title": "FUEL · Free vs. Premium — manuellen Kern und KI-Mehrwert abgrenzen",
@@ -528,6 +567,21 @@
   ],
   "pulls": [
    {
+    "number": 102,
+    "title": "deps: bump the minor-and-patch group across 1 directory with 3 updates",
+    "created_at": "2026-12-14T06:25:36Z",
+    "updated_at": "2026-12-14T06:25:38Z",
+    "labels": [
+     "dependencies",
+     "javascript"
+    ],
+    "url": "https://github.com/Vital-OS/fuel-dev/pull/102",
+    "author": "dependabot[bot]",
+    "head": "dependabot/npm_and_yarn/minor-and-patch-928174b8f2",
+    "base": "master",
+    "draft": false
+   },
+   {
     "number": 97,
     "title": "deps: bump protobufjs from 7.6.5 to 7.6.6 in /functions",
     "created_at": "2026-12-12T20:38:08Z",
@@ -567,8 +621,8 @@
  },
  "inventory": {
   "status": "failed",
-  "attempted_at": "2026-12-07T16:08:03Z",
-  "source_sha": "015855f"
+  "attempted_at": "2026-12-14T21:30:14Z",
+  "source_sha": "217c6a7"
  },
  "product": [
   {
