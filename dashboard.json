@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-14T06:01:55+00:00",
+  "generated_at": "2026-12-14T06:08:56+00:00",
   "repo": "Vital-OS/fuel-dev",
   "meta": {
    "name": "fuel-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fuel-dev",
-   "pushed_at": "2026-12-14T06:01:32Z",
+   "pushed_at": "2026-12-14T06:08:28Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fuel-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 57,
+   "dev_behind": 58,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "6234bb4 2026-11-29T18:20:23+01:00",
-   "master_head": "e46c00a 2026-12-13T17:01:30+01:00"
+   "master_head": "cb6f589 2026-12-14T06:08:26Z"
   },
   "work": {
    "branch": "master",
-   "sha": "e46c00adb638606afa61f381d871f1af25a54437"
+   "sha": "cb6f589b043ccc93aafd39971ca6945ae3940e61"
   },
   "commits": [
+   {
+    "sha": "cb6f589",
+    "date": "2026-12-14T06:08:26Z",
+    "author": "nimmsel23",
+    "subject": "fix(ci): nimmsel23/backend auf main auschecken (#99)"
+   },
    {
     "sha": "e46c00a",
     "date": "2026-12-13T17:01:30+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-10T11:16:28+01:00",
     "author": "nimmsel23",
     "subject": "product: add product/experiments/meal-reuse.md"
-   },
-   {
-    "sha": "a799d27",
-    "date": "2026-12-10T11:16:26+01:00",
-    "author": "nimmsel23",
-    "subject": "product: add product/FREE-PREMIUM.md"
    }
   ],
   "activity": [
@@ -233,19 +233,19 @@
    },
    {
     "day": "2026-12-14",
-    "n": 0
+    "n": 1
    }
   ],
   "workflows": [
    {
-    "name": "Check (Fuel)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-14T06:01:35Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49223815100",
-    "sha": "e46c00a"
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/ci-fix-fuel-dev-backend-main",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-14T06:08:32Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49224695091",
+    "sha": "81529f8"
    },
    {
     "name": "Live Deploy (Fuel master)",
@@ -253,39 +253,49 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-14T06:01:35Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49223814720",
-    "sha": "e46c00a"
+    "created_at": "2026-12-14T06:08:30Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49224689101",
+    "sha": "cb6f589"
+   },
+   {
+    "name": "Live Deploy (Fuel Mini-Apps je Tab)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-14T06:08:29Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49224689018",
+    "sha": "cb6f589"
+   },
+   {
+    "name": "Check (Fuel)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-14T06:08:29Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49224689004",
+    "sha": "cb6f589"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "schedule",
+    "event": "workflow_run",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-14T05:42:00Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49221375726",
-    "sha": "4bc5388"
+    "created_at": "2026-12-14T06:08:13Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49224654364",
+    "sha": "e46c00a"
    },
    {
     "name": "Check (Fuel)",
     "branch": "codex/ci-fix-fuel-dev-backend-main",
     "event": "pull_request",
     "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-13T19:39:40Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49154608611",
-    "sha": "4af24f0"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/ci-fix-fuel-dev-backend-main",
-    "event": "pull_request_target",
-    "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-13T19:39:40Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49154608593",
-    "sha": "4af24f0"
+    "created_at": "2026-12-14T06:07:33Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49224570652",
+    "sha": "81529f8"
    },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
@@ -316,36 +326,6 @@
     "created_at": "2026-12-12T20:38:12Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49023429532",
     "sha": "f6cca3b"
-   },
-   {
-    "name": "Live Deploy (Fuel Mini-Apps je Tab)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-12T20:37:01Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49023311213",
-    "sha": "4bc5388"
-   },
-   {
-    "name": "Check (Fuel)",
-    "branch": "product/structure",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-10T10:17:01Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48523363521",
-    "sha": "53685e5"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "product/structure",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-10T10:17:01Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/48523363519",
-    "sha": "53685e5"
    }
   ],
   "issues": [
@@ -353,7 +333,7 @@
     "number": 98,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-13T19:27:32Z",
-    "updated_at": "2026-12-13T19:27:32Z",
+    "updated_at": "2026-12-14T06:02:02Z",
     "labels": [
      "dashboard"
     ],
@@ -509,18 +489,6 @@
   ],
   "pulls": [
    {
-    "number": 99,
-    "title": "fix(ci): nimmsel23/backend auf main auschecken",
-    "created_at": "2026-12-13T19:39:37Z",
-    "updated_at": "2026-12-13T19:39:50Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/fuel-dev/pull/99",
-    "author": "nimmsel23",
-    "head": "codex/ci-fix-fuel-dev-backend-main",
-    "base": "master",
-    "draft": false
-   },
-   {
     "number": 97,
     "title": "deps: bump protobufjs from 7.6.5 to 7.6.6 in /functions",
     "created_at": "2026-12-12T20:38:08Z",
@@ -553,15 +521,8 @@
   }
  },
  "assessment": {
-  "status": "red",
-  "signals": [
-   {
-    "level": "red",
-    "key": "ci:Live Deploy (Fuel Mini-Apps je Tab):master",
-    "text": "„Live Deploy (Fuel Mini-Apps je Tab)“ auf master ist rot (failure, 4bc5388)",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49023311213"
-   }
-  ],
+  "status": "green",
+  "signals": [],
   "ai": null,
   "ai_at": null
  },
