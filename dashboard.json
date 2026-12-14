@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-14T06:20:04+00:00",
+  "generated_at": "2026-12-14T06:21:05+00:00",
   "repo": "Vital-OS/fuel-dev",
   "meta": {
    "name": "fuel-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fuel-dev",
-   "pushed_at": "2026-12-14T06:19:42Z",
+   "pushed_at": "2026-12-14T06:20:45Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fuel-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 59,
+   "dev_behind": 60,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "6234bb4 2026-11-29T18:20:23+01:00",
-   "master_head": "c952393 2026-12-14T06:19:39Z"
+   "master_head": "217c6a7 2026-12-14T06:20:43Z"
   },
   "work": {
    "branch": "master",
-   "sha": "c952393b3b4c517808a11a25fd24dd2d665668fb"
+   "sha": "217c6a7d305c619c64ae03d1f5412d4be5eb968e"
   },
   "commits": [
+   {
+    "sha": "217c6a7",
+    "date": "2026-12-14T06:20:43Z",
+    "author": "vitalos-org-bot[bot]",
+    "subject": "fix(ci): protobufjs ^7.6.6 im Runtime-Lockfile erzwingen (#101)"
+   },
    {
     "sha": "c952393",
     "date": "2026-12-14T06:19:39Z",
@@ -142,12 +148,6 @@
     "date": "2026-12-10T11:16:34+01:00",
     "author": "nimmsel23",
     "subject": "product: add docs/demo/index.html"
-   },
-   {
-    "sha": "5de6df4",
-    "date": "2026-12-10T11:16:31+01:00",
-    "author": "nimmsel23",
-    "subject": "product: add docs/product/index.html"
    }
   ],
   "activity": [
@@ -233,16 +233,56 @@
    },
    {
     "day": "2026-12-14",
-    "n": 2
+    "n": 3
    }
   ],
   "workflows": [
    {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "check_suite",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-14T06:20:51Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49226263855",
+    "sha": "217c6a7"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/ci-fix-fuel-dev-protobufjs-runtime",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-14T06:20:50Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49226261922",
+    "sha": "4c2763e"
+   },
+   {
+    "name": "Live Deploy (Fuel master)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-14T06:20:47Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49226254648",
+    "sha": "217c6a7"
+   },
+   {
+    "name": "Check (Fuel)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-14T06:20:47Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49226254644",
+    "sha": "217c6a7"
+   },
+   {
     "name": "Check (Fuel)",
     "branch": "codex/ci-fix-fuel-dev-protobufjs-runtime",
     "event": "pull_request",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-14T06:19:47Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49226115305",
     "sha": "4c2763e"
@@ -258,54 +298,14 @@
     "sha": "d490ad2"
    },
    {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/ci-fix-fuel-dev-protobufjs-runtime",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-14T06:19:46Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49226111510",
-    "sha": "4c2763e"
-   },
-   {
-    "name": "Live Deploy (Fuel master)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-14T06:19:43Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49226106737",
-    "sha": "c952393"
-   },
-   {
-    "name": "Check (Fuel)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-14T06:19:43Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49226106705",
-    "sha": "c952393"
-   },
-   {
     "name": "Live Deploy (Fuel Mini-Apps je Tab)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-14T06:19:43Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49226106640",
     "sha": "c952393"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-14T06:19:25Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49226070121",
-    "sha": "cb6f589"
    },
    {
     "name": "Check (Fuel)",
@@ -527,18 +527,6 @@
    }
   ],
   "pulls": [
-   {
-    "number": 101,
-    "title": "fix(ci): protobufjs ^7.6.6 im Runtime-Lockfile erzwingen",
-    "created_at": "2026-12-14T06:19:42Z",
-    "updated_at": "2026-12-14T06:19:42Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/fuel-dev/pull/101",
-    "author": "vitalos-org-bot[bot]",
-    "head": "codex/ci-fix-fuel-dev-protobufjs-runtime",
-    "base": "master",
-    "draft": false
-   },
    {
     "number": 97,
     "title": "deps: bump protobufjs from 7.6.5 to 7.6.6 in /functions",
