@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
-# deploy.sh — Fuel Deployment: fuel-dev (dev) → ~/.local/fuel (staging) → /opt (prod)
+# deploy.sh — stabiler Fuel-Node nur noch als Offline-Fallback nach /opt/fuel (:7000).
+# Lokales Preview (fuel-preview, :8700) ist eingestellt und darf hier nicht wieder entstehen.
+# Test: pnpm dev. Firebase: pnpm run deploy:cloud. Fallback: ./deploy.sh prod
 set -euo pipefail
 
-TARGET="${1:-staging}"
+TARGET="${1:-}"
 shift || true
 SCRIPT_DIR="$(cd "$(dirname "$(realpath "${BASH_SOURCE[0]}")")" && pwd)"
 DEV_SOURCE="$SCRIPT_DIR"
@@ -26,13 +28,6 @@ INSTALL_UNIT=false
 INSTALL_ONLY=false
 BUILD=false
 DRY_RUN=false
-# Staging-Service (user-scope, analog fitness-preview.service :8100)
-STAGE_SERVICE="fuel-preview.service"
-STAGE_PORT=8700
-STAGE_UNIT_TARGET="$USER_HOME/.config/systemd/user/$STAGE_SERVICE"
-# Firestore-Sync als eigener Dienst (scripts/sync-daemon.mjs, ohne Fastify)
-SYNC_SERVICE="fuel-sync.service"
-SYNC_UNIT_TARGET="$USER_HOME/.config/systemd/user/$SYNC_SERVICE"
 
 die() { printf '\033[1;31m%s\033[0m\n' "$*" >&2; exit 1; }
 
@@ -84,8 +79,8 @@ RSYNC_RUNTIME=(
 )
 
 # Node-Backend lebt im eigenen Repo ~/dev/backend/fuel (Layout wie im Deploy-Ziel:
-# server.mjs, src/server/, scripts/sync-daemon.mjs). Staging liest es von dort,
-# Prod kopiert aus dem Staging-Stand ($SOURCE = $STAGE, bereits flach).
+# server.mjs, src/server/, scripts/sync-daemon.mjs). Prod kopiert den flachen
+# Stand aus ~/.local/fuel ($SOURCE).
 RSYNC_BACKEND_OPTS=(-aL --exclude '*.bak*' --exclude '*.map' --exclude node_modules --exclude __pycache__)
 FUEL_BACKEND_DIR="${FUEL_BACKEND_DIR:-$(dirname "$DEV_SOURCE")/backend/fuel}"
 
@@ -183,16 +178,6 @@ print_systemd_failure_context() {
   sudo journalctl -u "$unit" -n 40 --no-pager || true
 }
 
-# systemctl --user auch dann, wenn das Skript unter sudo/pkexec läuft
-user_systemctl() {
-  if [[ "$(id -u)" == "0" && -n "${PKEXEC_UID:-}${SUDO_USER:-}" ]]; then
-    local uid="${PKEXEC_UID:-$(id -u "$SUDO_USER")}"
-    sudo -u "#$uid" XDG_RUNTIME_DIR="/run/user/$uid" systemctl --user "$@"
-  else
-    systemctl --user "$@"
-  fi
-}
-
 read -r -d '' UNIT_CONTENT <<'EOF' || true
 [Unit]
 Description=Fuel Centre (Desktop Prod)
@@ -215,71 +200,6 @@ RestartSec=10
 WantedBy=multi-user.target
 EOF
 
-# Staging-Unit: user-scope, wie fitness-preview.service. Der Firestore-Sync läuft
-# NICHT hier, sondern im eigenen Dienst fuel-sync.service (sonst zwei Instanzen auf
-# demselben Datenordner). Keine Push-Reminder: der Datenordner wird mit Prod geteilt.
-read -r -d '' STAGE_UNIT_CONTENT <<UNIT || true
-[Unit]
-Description=Fuel Centre Staging Service (Node :$STAGE_PORT)
-After=network.target
-
-[Service]
-Type=simple
-WorkingDirectory=$STAGE
-Environment=NODE_ENV=production
-Environment=PORT=$STAGE_PORT
-Environment=HOST=127.0.0.1
-Environment=FUEL_STATIC_DIR=$STAGE/dist
-Environment=FUEL_BUILD_DIR=$STAGE/dist
-Environment=PATH=$STAGE/.venv/bin:/usr/local/bin:/usr/bin:/bin
-Environment=FUEL_ENABLE_FIRESTORE_SYNC=0
-Environment=FUEL_DISABLE_PUSH_SCHEDULER=1
-ExecStart=/usr/bin/node server.mjs
-Restart=always
-RestartSec=5
-
-[Install]
-WantedBy=default.target
-UNIT
-
-# Sync-Daemon: einziger Besitzer des Firestore-Syncs (stündlicher Multi-UID-Pull
-# + Realtime-Katalog-Listener). Dev und Prod synchronisieren nie.
-read -r -d '' SYNC_UNIT_CONTENT <<UNIT || true
-[Unit]
-Description=Fuel Firestore Sync (Cloud -> ~/.aos/fuel, ohne Fastify)
-After=network-online.target
-
-[Service]
-Type=simple
-WorkingDirectory=$STAGE
-Environment=NODE_ENV=production
-ExecStart=/usr/bin/node scripts/sync-daemon.mjs
-Restart=on-failure
-RestartSec=30
-
-[Install]
-WantedBy=default.target
-UNIT
-
-# install_user_unit <Name> <Ziel> <Inhalt> — schreibt die Unit nur bei Änderung
-install_user_unit() {
-  local name="$1" target="$2" content="$3" current
-  current="$(cat "$target" 2>/dev/null || true)"
-  if [[ "$current" == "$content" ]]; then
-    msg "🧩 Unit $name bereits aktuell"
-    return
-  fi
-  msg "🧩 Schreibe/aktualisiere systemd Unit $name"
-  mkdir -p "$(dirname "$target")"
-  printf '%s\n' "$content" > "$target"
-  user_systemctl daemon-reload
-}
-
-install_stage_unit() {
-  install_user_unit "$STAGE_SERVICE" "$STAGE_UNIT_TARGET" "$STAGE_UNIT_CONTENT"
-  install_user_unit "$SYNC_SERVICE" "$SYNC_UNIT_TARGET" "$SYNC_UNIT_CONTENT"
-}
-
 install_prod_unit() {
   local current
   current="$(sudo cat "$UNIT_TARGET" 2>/dev/null || true)"
@@ -294,81 +214,27 @@ install_prod_unit() {
   msg "✅ Installed Fuel Node prod unit and reloaded systemd."
 }
 
-if [[ "$TARGET" == "staging" ]]; then
-  SOURCE="$DEV_SOURCE"
-elif [[ "$TARGET" == "prod" ]]; then
-  SOURCE="$STAGE"
-else
-  die "Invalid target '$TARGET'. Use: staging | prod"
+if [[ -z "$TARGET" || "$TARGET" == "staging" ]]; then
+  die "Lokales Fuel-Preview ist eingestellt. Kein Service auf :8700 und kein Deploy dorthin. Vite: pnpm dev. Firebase: pnpm run deploy:cloud. Offline-Fallback: ./deploy.sh prod"
 fi
+if [[ "$TARGET" != "prod" ]]; then
+  die "Invalid target '$TARGET'. Use: prod"
+fi
+if [[ "$BUILD" == true ]]; then
+  die "--build gehörte zum eingestellten lokalen Preview. Prod kopiert den vorhandenen Stand aus ~/.local/fuel."
+fi
+SOURCE="$STAGE"
 
 [[ -f "$SOURCE/package.json" ]] || die "Deployment source '$SOURCE' is not a Fuel checkout"
 
-msg "🚀 Starting Fuel Deployment to $TARGET"
+msg "🚀 Starting Fuel prod deploy to $NODE_DEST"
 msg "📍 Using source checkout $SOURCE"
 
-if [[ "$TARGET" == "staging" && ( "$INSTALL_UNIT" == true || "$INSTALL_ONLY" == true ) ]]; then
-  die "--install and --install-only are only supported for target 'prod'"
-fi
-if [[ "$TARGET" == "prod" && "$BUILD" == true ]]; then
-  die "--build gilt nur für target 'staging'"
-fi
-
 if $DRY_RUN; then
-  require_file "$SOURCE/dist/index.html" "built local frontend"
-  require_file "$SOURCE/deploy/runtime/package.json" "locked runtime manifest (deploy staging first)"
-  dest="$STAGE"
-  [[ "$TARGET" != prod ]] || dest="$NODE_DEST"
-  rsync -ani --delete --delete-excluded "${RSYNC_RUNTIME[@]}" "$SOURCE/" "$dest/"
-  sync_backend "$dest" dry
-  exit 0
-fi
-
-if [[ "$TARGET" == "staging" ]]; then
-  # Cross-Repo-Aliase (@habits, @journal, @fitness/constants) lösen nur relativ
-  # zu $SOURCE auf (Sibling-Repos liegen neben fuel-dev). Nach dem Build ist
-  # dist/ standalone gebündelt — Stage/Prod brauchen die Sibling-Repos danach
-  # nicht mehr.
-  if [[ "$BUILD" == true ]]; then
-    msg "🔨 Building Node UI in $SOURCE"
-    (cd "$SOURCE" && pnpm run build:local > /dev/null)
-
-  else
-    msg "♻️  Kein frischer Build — bestehende dist/ wird übernommen (--build für neuen Build)"
-    [[ -f "$SOURCE/dist/index.html" ]] || die "❌ $SOURCE/dist/index.html fehlt — einmalig mit --build bauen"
-  fi
-
-  msg "📦 Staging: $SOURCE → $STAGE"
-  mkdir -p "$STAGE"
-  sync_runtime "$STAGE"
-  link_catalogs "$STAGE"
-  require_file "$STAGE/dist/index.html" "installed frontend"
-  install_runtime "$STAGE"
-
-  install_stage_unit
-  msg "🔄 Restarting user-scope $STAGE_SERVICE"
-  user_systemctl enable "$STAGE_SERVICE" > /dev/null 2>&1 || true
-  user_systemctl restart "$STAGE_SERVICE"
-
-  msg "🩺 Verifying staging runtime on :$STAGE_PORT"
-  if ! user_systemctl is-active --quiet "$STAGE_SERVICE"; then
-    user_systemctl status "$STAGE_SERVICE" --no-pager || true
-    die "❌ $STAGE_SERVICE is not active after deploy"
-  fi
-  wait_for_http "http://127.0.0.1:$STAGE_PORT/health" "Staging Node health" > /dev/null
-
-  # Erst NACH dem Neustart des Staging-Servers (der den Sync nicht mehr startet),
-  # damit nie zwei Sync-Instanzen gleichzeitig laufen.
-  msg "🔄 Restarting user-scope $SYNC_SERVICE"
-  user_systemctl enable "$SYNC_SERVICE" > /dev/null 2>&1 || true
-  user_systemctl restart "$SYNC_SERVICE"
-  sleep 2
-  user_systemctl is-active --quiet "$SYNC_SERVICE" || {
-    user_systemctl status "$SYNC_SERVICE" --no-pager || true
-    die "❌ $SYNC_SERVICE is not active after deploy"
-  }
-
-  msg "✅ Deployment to $STAGE complete (staging, $STAGE_SERVICE :$STAGE_PORT)."
+  require_file "$SOURCE/dist/index.html" "built frontend in ~/.local/fuel"
+  require_file "$SOURCE/deploy/runtime/package.json" "locked runtime manifest in ~/.local/fuel"
+  rsync -ani --delete --delete-excluded "${RSYNC_RUNTIME[@]}" "$SOURCE/" "$NODE_DEST/"
+  sync_backend "$NODE_DEST" dry
   exit 0
 fi
 
@@ -389,7 +255,7 @@ if [[ ! -d "$NODE_DEST" ]]; then
 fi
 
 require_file "$SOURCE/dist/index.html" "staged frontend"
-require_file "$SOURCE/deploy/runtime/package.json" "locked runtime manifest (deploy staging first)"
+require_file "$SOURCE/deploy/runtime/package.json" "locked runtime manifest in ~/.local/fuel"
 msg "📦 Syncing runtime $SOURCE → $NODE_DEST"
 sync_runtime "$NODE_DEST" sudo
 sudo chown -R "$(id -u):$(id -g)" "$NODE_DEST"
