@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-16T15:36:12+00:00",
+  "generated_at": "2026-12-16T23:41:36+00:00",
   "repo": "Vital-OS/fuel-dev",
   "meta": {
    "name": "fuel-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fuel-dev",
-   "pushed_at": "2026-12-16T00:41:15Z",
+   "pushed_at": "2026-12-16T23:41:16Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fuel-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 60,
+   "dev_behind": 61,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "6234bb4 2026-11-29T18:20:23+01:00",
-   "master_head": "217c6a7 2026-12-14T06:20:43Z"
+   "master_head": "24e1749 2026-12-15T14:52:51+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "217c6a7d305c619c64ae03d1f5412d4be5eb968e"
+   "sha": "24e1749d55ca62d7ea62dd39e4a6d73812289cf3"
   },
   "commits": [
+   {
+    "sha": "24e1749",
+    "date": "2026-12-15T14:52:51+01:00",
+    "author": "nimmsel23",
+    "subject": "chore(dev): Vite auf 5173 und Fuel-Preview aus deploy.sh"
+   },
    {
     "sha": "217c6a7",
     "date": "2026-12-14T06:20:43Z",
@@ -142,12 +148,6 @@
     "date": "2026-12-10T11:16:45+01:00",
     "author": "nimmsel23",
     "subject": "docs: link Fuel product page and demo from existing Pages entry"
-   },
-   {
-    "sha": "852ce84",
-    "date": "2026-12-10T11:16:34+01:00",
-    "author": "nimmsel23",
-    "subject": "product: add docs/demo/index.html"
    }
   ],
   "activity": [
@@ -229,7 +229,7 @@
    },
    {
     "day": "2026-12-15",
-    "n": 0
+    "n": 1
    },
    {
     "day": "2026-12-16",
@@ -238,13 +238,43 @@
   ],
   "workflows": [
    {
+    "name": "Live Deploy (Fuel master)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-16T23:41:18Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49934005334",
+    "sha": "24e1749"
+   },
+   {
+    "name": "Live Deploy (Fuel Mini-Apps je Tab)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-16T23:41:18Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49934005115",
+    "sha": "24e1749"
+   },
+   {
+    "name": "Check (Fuel)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-16T23:41:18Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49934005048",
+    "sha": "24e1749"
+   },
+   {
     "name": "CI-Heilung (rote Läufe wiederholen)",
     "branch": "master",
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-16T14:13:47Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49816863631",
+    "created_at": "2026-12-16T22:20:22Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49919492986",
     "sha": "217c6a7"
    },
    {
@@ -253,8 +283,8 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-16T08:04:43Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49749660055",
+    "created_at": "2026-12-16T18:57:44Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49878308359",
     "sha": "217c6a7"
    },
    {
@@ -298,26 +328,6 @@
     "sha": "4c2763e"
    },
    {
-    "name": "Live Deploy (Fuel master)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-14T06:20:47Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49226254648",
-    "sha": "217c6a7"
-   },
-   {
-    "name": "Check (Fuel)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-14T06:20:47Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49226254644",
-    "sha": "217c6a7"
-   },
-   {
     "name": "Check (Fuel)",
     "branch": "codex/ci-fix-fuel-dev-protobufjs-runtime",
     "event": "pull_request",
@@ -336,16 +346,6 @@
     "created_at": "2026-12-14T06:19:46Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49226112234",
     "sha": "d490ad2"
-   },
-   {
-    "name": "Live Deploy (Fuel Mini-Apps je Tab)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-14T06:19:43Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49226106640",
-    "sha": "c952393"
    },
    {
     "name": "Check (Fuel)",
