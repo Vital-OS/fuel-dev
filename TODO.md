@@ -31,13 +31,15 @@
 
 - **v3 → v4 Rollout:** Es ist nicht entschieden, welcher Endpoint zuerst von v3 auf v4 wechselt.
 - **Datenmigration:** Der v3-Store (File + SQLite) → Postgres fehlt. Vor der Migration Datenbesitzer, Tabellen/Felder und Rückweg inventarisieren; Laufzeitdaten erst nach gesonderter Freigabe verändern.
-- **Postgres:** `backend/docker-compose.yml` definiert Postgres, aber `deploy.sh` setzt für `fuel-python.service` die bestehende SQLite-Datei als `DATABASE_URL`. Ob ein Postgres-Container läuft, ist nicht verifiziert.
-- **Deploy-Ziel v4:** `/opt/fuel-python` ist im `deploy.sh` implementiert, aber kein Ziel mit Produkt-Einstieg.
-- **v4-Produkt-Einstieg:** v4 hat einen eigenen Backend-Service, aber keinen öffentlichen Einstieg. Vor einem Wechsel Frontend und API im Zielpfad Ende zu Ende prüfen.
+- **Postgres** (in den Backend-Repos zu klären): ob ein Postgres-Container läuft, ist nicht verifiziert; `deploy.sh` setzt für `fuel-python.service` noch die SQLite-Datei als `DATABASE_URL`.
+- **Deploy-Ziel v4:** `/opt/fuel-python` ist im `deploy.sh` implementiert; ob es ein Produkt-Einstieg wird, ist offen.
+- **v4-Produkt-Einstieg:** kein öffentlicher Einstieg. Vor einem Wechsel Frontend und API im Zielpfad Ende zu Ende prüfen.
 
 ## Architektur-Kurzreferenz
 
-- **v3** = `src/` (Node/Fastify + React), live: dev `:9000`, Desktop-Prod `fuel.service` `:7000`, Firebase `vos-fuel.web.app`.
-- **v4** = `backend/` (FastAPI) + `frontend/` (`package.json` v4.0.0). Läuft in VitalOS unter `/api/fuel/*` auf `:8000`; `fuel-python.service` (:4000) ist deaktiviert.
-- Cross-Reachability: `src/server/routes/v4-proxy.mjs` (`/v4/*` → v3), `backend/api/endpoints/v3_proxy.py` (`/v3/*` → v4).
+- **Dieses Repo (fuel-dev)** = nur Frontend-App (React/Vite) inkl. Kataloge, Deploy-Skripte und Mini-Apps. Kein Backend-Code mehr im Repo.
+- **Node-Backend** (Fastify, früher `src/server/`): ausgelagert nach `~/dev/backend/fuel`. Dev-Scripts rufen `../backend/fuel/server.mjs` auf.
+- **Frontend-Zweig v4** (früher `frontend/`): `~/dev/fuel-frontend`, pausiert.
+- **FastAPI v4** (früher `backend/`): läuft in VitalOS unter `/api/fuel/*` auf `:8000`; `fuel-python.service` (:4000) ist deaktiviert.
+- Offene Punkte zu Postgres und `docker-compose` gehören in die Backend-Repos, nicht hierher.
 - Historie der Migration und Stände: `RESULTS.md`, `docs/archive/TODO-2026.md`.
