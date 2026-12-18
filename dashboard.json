@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-18T10:45:36+00:00",
+  "generated_at": "2026-12-18T11:04:07+00:00",
   "repo": "Vital-OS/fuel-dev",
   "meta": {
    "name": "fuel-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fuel-dev",
-   "pushed_at": "2026-12-18T09:41:00Z",
+   "pushed_at": "2026-12-18T11:03:38Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fuel-dev/"
@@ -18,17 +18,107 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 64,
+   "dev_behind": 79,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "6234bb4 2026-11-29T18:20:23+01:00",
-   "master_head": "1a2511a 2026-12-18T10:38:12+01:00"
+   "master_head": "b62beb8 2026-12-18T12:02:26+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "1a2511af50d481cb2cd68913c93901b6f2f08256"
+   "sha": "b62beb877114d7d99debfccf4d3a0c9a696d574a"
   },
   "commits": [
+   {
+    "sha": "b62beb8",
+    "date": "2026-12-18T12:02:26+01:00",
+    "author": "nimmsel23",
+    "subject": "fix(sw): Build-Stempel wieder ins Manifest schreiben (wie zuvor)"
+   },
+   {
+    "sha": "10a679a",
+    "date": "2026-12-18T11:39:28+01:00",
+    "author": "nimmsel23",
+    "subject": "fix: Review-Funde — Scanner ohne Firebase im Coach-Build, kein Endlos-Retry, Outbox-Handler nach Neustart, Update-Reload, Bon-Text ohne Queue"
+   },
+   {
+    "sha": "27d37ef",
+    "date": "2026-12-18T11:14:01+01:00",
+    "author": "nimmsel23",
+    "subject": "refactor(sw): Fuel-SW gehört zu fuel (scripts/sw), nicht mehr aus mini-app-shell erzeugt; Update nach Tipp"
+   },
+   {
+    "sha": "1466935",
+    "date": "2026-12-18T11:13:26+01:00",
+    "author": "nimmsel23",
+    "subject": "feat(push): Ja/Später aus Supplement-Benachrichtigung ohne App/Login via signiertem Token"
+   },
+   {
+    "sha": "001a812",
+    "date": "2026-12-18T11:13:05+01:00",
+    "author": "nimmsel23",
+    "subject": "Revert \"fix(sw): Update nicht mehr automatisch übernehmen; Update-Button entscheidet (skipWaiting aus für fuel)\""
+   },
+   {
+    "sha": "7daa4f0",
+    "date": "2026-12-18T11:11:46+01:00",
+    "author": "nimmsel23",
+    "subject": "fix(sw): Update nicht mehr automatisch übernehmen; Update-Button entscheidet (skipWaiting aus für fuel)"
+   },
+   {
+    "sha": "9c6e58c",
+    "date": "2026-12-18T11:06:22+01:00",
+    "author": "nimmsel23",
+    "subject": "refactor(barcode): Barcode-Suche als Outbox-Aufgabe task:barcode, eigene Queue entfernt"
+   },
+   {
+    "sha": "052a621",
+    "date": "2026-12-18T11:03:44+01:00",
+    "author": "nimmsel23",
+    "subject": "refactor(ai): Offline-KI als Outbox-Art ai:<name>, separate AI-Queue entfernt; Vorrat-Schnelleingabe angebunden"
+   },
+   {
+    "sha": "9f18d67",
+    "date": "2026-12-18T11:01:29+01:00",
+    "author": "nimmsel23",
+    "subject": "feat(kitchen): Vorrat-Schnellerfassung offline in Warteschlange, bei Netz direkt übernehmen"
+   },
+   {
+    "sha": "83b7efa",
+    "date": "2026-12-18T10:57:15+01:00",
+    "author": "nimmsel23",
+    "subject": "feat(scanner): Nachholen ohne manuellen Klick, Buttons durch Status ersetzt"
+   },
+   {
+    "sha": "fdcdeb8",
+    "date": "2026-12-18T10:56:00+01:00",
+    "author": "nimmsel23",
+    "subject": "feat(scanner): wartende KI-Fotos bei Netz automatisch analysieren"
+   },
+   {
+    "sha": "8db078b",
+    "date": "2026-12-18T10:55:36+01:00",
+    "author": "nimmsel23",
+    "subject": "feat(scanner): Barcode-Suche offline in Warteschlange, Nachholen mit Bestätigung"
+   },
+   {
+    "sha": "fc3fe95",
+    "date": "2026-12-18T10:50:12+01:00",
+    "author": "nimmsel23",
+    "subject": "fix(pots): Tageslog-Abfrage offline begrenzen, Warteschlange blockiert nicht mehr"
+   },
+   {
+    "sha": "074c38e",
+    "date": "2026-12-18T10:49:43+01:00",
+    "author": "nimmsel23",
+    "subject": "fix(pots): Offline-Hinweis an Firestore-Cache angleichen"
+   },
+   {
+    "sha": "53a0e0c",
+    "date": "2026-12-18T10:49:13+01:00",
+    "author": "nimmsel23",
+    "subject": "fix(pots): Warteschlange aufräumen, Offline-Hinweis präzisieren; TODO-Stand korrigiert"
+   },
    {
     "sha": "1a2511a",
     "date": "2026-12-18T10:38:12+01:00",
@@ -58,96 +148,6 @@
     "date": "2026-12-14T06:20:43Z",
     "author": "vitalos-org-bot[bot]",
     "subject": "fix(ci): protobufjs ^7.6.6 im Runtime-Lockfile erzwingen (#101)"
-   },
-   {
-    "sha": "c952393",
-    "date": "2026-12-14T06:19:39Z",
-    "author": "vitalos-org-bot[bot]",
-    "subject": "fix(supplements): Tagescheck auf Mobilgeräten schneller erreichbar machen (#100)"
-   },
-   {
-    "sha": "cb6f589",
-    "date": "2026-12-14T06:08:26Z",
-    "author": "nimmsel23",
-    "subject": "fix(ci): nimmsel23/backend auf main auschecken (#99)"
-   },
-   {
-    "sha": "e46c00a",
-    "date": "2026-12-13T17:01:30+01:00",
-    "author": "nimmsel23",
-    "subject": "docs: write user-facing commit titles for the VOS changelog"
-   },
-   {
-    "sha": "4bc5388",
-    "date": "2026-12-12T21:36:55+01:00",
-    "author": "nimmsel23",
-    "subject": "build: Mini-Apps nicht mehr automatisch bauen (build:cloud -> eigenes build:miniapps), parallel wenn explizit, chunkSizeWarningLimit 1200"
-   },
-   {
-    "sha": "0b47f72",
-    "date": "2026-12-12T19:53:07+01:00",
-    "author": "nimmsel23",
-    "subject": "feat(dashboard): volle State-Signale aus den Issue-Beschreibungen (#88-#91)"
-   },
-   {
-    "sha": "eea649f",
-    "date": "2026-12-12T17:54:55+01:00",
-    "author": "nimmsel23",
-    "subject": "feat(dashboard): Epic #83 Polish — Card-System angleichen (#87), einheitliche Empty/Loading-States (#85), MacroTrendChart-Tooltips (#84), Mobile-Layout (#86)"
-   },
-   {
-    "sha": "9614106",
-    "date": "2026-12-12T17:50:25+01:00",
-    "author": "nimmsel23",
-    "subject": "feat(dashboard): Streak-Badges mit Freeze+Bestwert (#93), zeitbewusste Nudges (#95), Card-Shortcut Wasser (#92), Tagesabschluss-Card (#94)"
-   },
-   {
-    "sha": "1df15ee",
-    "date": "2026-12-12T17:32:36+01:00",
-    "author": "nimmsel23",
-    "subject": "feat(dashboard): State-Signale in StatsGrid (Meals-Dots+Fortschritt, Protein-Zielbalken mit State-Farbe, Water-Tendenz+Tint) + kompakter WaterTracker (Undo, +Beliebig einklappbar, Ziel-Kontext); meals_goal als Setting"
-   },
-   {
-    "sha": "13d4346",
-    "date": "2026-12-12T17:22:05+01:00",
-    "author": "nimmsel23",
-    "subject": "ui(dashboard): einheitlicher CardHeader für alle Dashboard-Karten + Hover-Feinschliff; weekly-micros Test an partial-keeps-pct angepasst"
-   },
-   {
-    "sha": "992e11b",
-    "date": "2026-12-12T17:17:35+01:00",
-    "author": "nimmsel23",
-    "subject": "fix(micros): Ballaststoffe (fiber_g) nicht mehr als Mikro-Zeile — bleibt geschätzt, Makro-Tracking; Grid nutzt GRID_NUTRIENTS"
-   },
-   {
-    "sha": "b1741ec",
-    "date": "2026-12-12T17:16:42+01:00",
-    "author": "nimmsel23",
-    "subject": "fix(micros): EPA+DHA-Summenzeile aus dem Grid nehmen (EPA/DHA werden einzeln geführt)"
-   },
-   {
-    "sha": "31b4ccb",
-    "date": "2026-12-12T16:30:16+01:00",
-    "author": "nimmsel23",
-    "subject": "fix(micros): Tabellenzellen wieder relativ + bunt — Farbe aus Menge/DACH ableiten, partial Coverage behält percent_of_dach"
-   },
-   {
-    "sha": "77da12b",
-    "date": "2026-12-12T12:01:32+01:00",
-    "author": "nimmsel23",
-    "subject": "merge vibe/product-guides-80-81: Anleitungen #80/#81"
-   },
-   {
-    "sha": "dbd487a",
-    "date": "2026-12-12T12:01:32+01:00",
-    "author": "nimmsel23",
-    "subject": "product: konkrete Anleitungen für #80 Klicktest und #81 Free/Premium"
-   },
-   {
-    "sha": "8b8624a",
-    "date": "2026-12-12T11:12:05+01:00",
-    "author": "nimmsel23",
-    "subject": "merge product/structure (#82): Fuel Produktdokumentation, Pages-Produktseite + Meal-Reuse-Demo"
    }
   ],
   "activity": [
@@ -233,10 +233,40 @@
    },
    {
     "day": "2026-12-18",
-    "n": 3
+    "n": 18
    }
   ],
   "workflows": [
+   {
+    "name": "Live Deploy (Fuel master)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-18T11:03:41Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50281880608",
+    "sha": "b62beb8"
+   },
+   {
+    "name": "Live Deploy (Fuel Mini-Apps je Tab)",
+    "branch": "master",
+    "event": "push",
+    "status": "queued",
+    "conclusion": null,
+    "created_at": "2026-12-18T11:03:41Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50281880599",
+    "sha": "b62beb8"
+   },
+   {
+    "name": "Check (Fuel)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-18T11:03:41Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50281880561",
+    "sha": "b62beb8"
+   },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
@@ -245,36 +275,6 @@
     "conclusion": "skipped",
     "created_at": "2026-12-18T09:40:59Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50268522155",
-    "sha": "1a2511a"
-   },
-   {
-    "name": "Live Deploy (Fuel master)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-18T09:40:27Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50268435414",
-    "sha": "1a2511a"
-   },
-   {
-    "name": "Check (Fuel)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-18T09:40:27Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50268435413",
-    "sha": "1a2511a"
-   },
-   {
-    "name": "Live Deploy (Fuel Mini-Apps je Tab)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-18T09:40:27Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50268435194",
     "sha": "1a2511a"
    },
    {
@@ -395,16 +395,6 @@
     "conclusion": "success",
     "created_at": "2026-12-14T06:08:32Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49224695091",
-    "sha": "81529f8"
-   },
-   {
-    "name": "Check (Fuel)",
-    "branch": "codex/ci-fix-fuel-dev-backend-main",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-14T06:07:33Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49224570652",
     "sha": "81529f8"
    }
   ],
