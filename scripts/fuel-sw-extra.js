@@ -283,9 +283,28 @@ async function logSupplementIntake(item, dateStr, uid, authToken) {
   return 200
 }
 
+// Token-Aktion ohne Login: Token kommt aus der Push-Nachricht (meta.action_token), siehe functions/action-token.js.
+async function postActionToken(fn, token) {
+  const response = await fetch(`${CLOUD_FN_BASE}/${fn}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ token }),
+  })
+  return response.ok
+}
+
 async function handleQuickYes(data) {
   const items = Array.isArray(data.due_items) ? data.due_items : []
   const dateStr = data.date || new Date().toISOString().slice(0, 10)
+  if (IS_CLOUD && data.action_token && (await postActionToken('quickLogByToken', data.action_token).catch(() => false))) {
+    const names = items.map((item) => item.name).join(', ') || 'Supplements'
+    return self.registration.showNotification('Erledigt ✓', {
+      body: `${names} eingetragen.`,
+      icon: '/favicon-192x192.png',
+      badge: '/favicon-192x192.png',
+      tag: 'fuel-supplements-ack',
+    })
+  }
   const authToken = IS_CLOUD ? await resolveCloudAuthToken() : null
   if (IS_CLOUD && !authToken) {
     const url = await openSupplementAction('quick-yes', items, dateStr)
@@ -313,6 +332,14 @@ async function handleSnooze(data) {
   const items = Array.isArray(data.due_items) ? data.due_items : []
   const dateStr = data.date || new Date().toISOString().slice(0, 10)
   const itemIds = items.map((i) => i.id)
+  if (IS_CLOUD && data.action_token && (await postActionToken('snoozeByToken', data.action_token).catch(() => false))) {
+    return self.registration.showNotification('Später erinnert', {
+      body: '30 Minuten, dann erneut.',
+      icon: '/favicon-192x192.png',
+      badge: '/favicon-192x192.png',
+      tag: 'fuel-supplements-ack',
+    })
+  }
   try {
     if (IS_CLOUD) {
       const authToken = await resolveCloudAuthToken()

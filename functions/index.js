@@ -5,6 +5,7 @@ const { getFirestore, FieldValue } = require("firebase-admin/firestore");
 const { getMessaging } = require("firebase-admin/messaging");
 const { createSupplementActions } = require("./supplement-actions");
 const reminders = require("./supplement-reminders");
+const { signActionToken } = require("./action-token");
 
 adminSdk.initializeApp();
 
@@ -78,9 +79,13 @@ async function getSupplementReminderPayloads(db, uid, settings, dateParts) {
   const logSnap = await db.collection("supplements").doc(uid).collection("logs").doc(dateParts.date).get();
   const due = reminders.selectDueSupplements({ ...base, intakes: logSnap.data()?.intakes || [] });
   const url = buildIntentUrl({ tab: "supplements", date: "today", intent: "supplements.daily-checklist", focus: "supplements-checklist" });
-  return due.map(({ item, reason }) =>
-    reminders.buildSingleSupplementPayload({ uid, item, dateStr: dateParts.date, reason, url })
-  );
+  return due.map(({ item, reason }) => {
+    const payload = reminders.buildSingleSupplementPayload({ uid, item, dateStr: dateParts.date, reason, url });
+    // Signierter Token für "Ja"/"Später" direkt aus der Benachrichtigung (ohne App, ohne Login).
+    const token = signActionToken({ uid, date: dateParts.date, items: payload.meta.due_items }, process.env.SUPPLEMENT_ACTION_SECRET);
+    if (token) payload.meta.action_token = token;
+    return payload;
+  });
 }
 
 function buildIntentUrl({ tab, date = "today", intent, focus }) {
@@ -286,3 +291,12 @@ exports.quickLogSupplement = functions
 exports.snoozeSupplement = functions
   .region("europe-west1")
   .https.onRequest(withCors(supplementActions.snoozeSupplement));
+
+// Token-Varianten für Benachrichtigungen (kein Login nötig, siehe action-token.js).
+exports.quickLogByToken = functions
+  .region("europe-west1")
+  .https.onRequest(withCors(supplementActions.quickLogByToken));
+
+exports.snoozeByToken = functions
+  .region("europe-west1")
+  .https.onRequest(withCors(supplementActions.snoozeByToken));
