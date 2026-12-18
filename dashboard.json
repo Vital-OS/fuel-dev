@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-18T09:33:34+00:00",
+  "generated_at": "2026-12-18T09:40:54+00:00",
   "repo": "Vital-OS/fuel-dev",
   "meta": {
    "name": "fuel-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fuel-dev",
-   "pushed_at": "2026-12-18T09:32:24Z",
+   "pushed_at": "2026-12-18T09:40:25Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fuel-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 63,
+   "dev_behind": 64,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "6234bb4 2026-11-29T18:20:23+01:00",
-   "master_head": "5bade27 2026-12-18T10:32:09+01:00"
+   "master_head": "1a2511a 2026-12-18T10:38:12+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "5bade273a0527a7cb7cc995811558797352b5a9d"
+   "sha": "1a2511af50d481cb2cd68913c93901b6f2f08256"
   },
   "commits": [
+   {
+    "sha": "1a2511a",
+    "date": "2026-12-18T10:38:12+01:00",
+    "author": "nimmsel23",
+    "subject": "feat(pots): Topf nochmal kochen mit Mengen-Regler; shared-Dateien ins Repo"
+   },
    {
     "sha": "5bade27",
     "date": "2026-12-18T10:32:09+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-12T11:12:05+01:00",
     "author": "nimmsel23",
     "subject": "merge product/structure (#82): Fuel Produktdokumentation, Pages-Produktseite + Meal-Reuse-Demo"
-   },
-   {
-    "sha": "7b55e9f",
-    "date": "2026-12-12T11:04:20+01:00",
-    "author": "nimmsel23",
-    "subject": "merge vibe/meal-reuse-78: Meal Reuse #78 + Portion Scaling #79"
    }
   ],
   "activity": [
@@ -233,10 +233,40 @@
    },
    {
     "day": "2026-12-18",
-    "n": 2
+    "n": 3
    }
   ],
   "workflows": [
+   {
+    "name": "Live Deploy (Fuel master)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-18T09:40:27Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50268435414",
+    "sha": "1a2511a"
+   },
+   {
+    "name": "Check (Fuel)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-18T09:40:27Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50268435413",
+    "sha": "1a2511a"
+   },
+   {
+    "name": "Live Deploy (Fuel Mini-Apps je Tab)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-18T09:40:27Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50268435194",
+    "sha": "1a2511a"
+   },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
@@ -245,26 +275,6 @@
     "conclusion": "skipped",
     "created_at": "2026-12-18T09:32:52Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50267213766",
-    "sha": "5bade27"
-   },
-   {
-    "name": "Live Deploy (Fuel master)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-18T09:32:15Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50267113991",
-    "sha": "5bade27"
-   },
-   {
-    "name": "Check (Fuel)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-18T09:32:15Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50267113661",
     "sha": "5bade27"
    },
    {
@@ -296,16 +306,6 @@
     "created_at": "2026-12-16T23:42:38Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49934226399",
     "sha": "77ef63c"
-   },
-   {
-    "name": "Live Deploy (Fuel Mini-Apps je Tab)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-16T23:41:18Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49934005115",
-    "sha": "24e1749"
    },
    {
     "name": "Preview (Fuel)",
