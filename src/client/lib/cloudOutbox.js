@@ -14,6 +14,12 @@ const transient = e => ["unavailable", "deadline-exceeded", "aborted"].includes(
 // Aufgaben (kind "task:<name>"), z. B. KI oder Barcode: run() erzeugt das Ergebnis online, apply() übernimmt es direkt.
 const aiHandlers = new Map();
 export function registerOutboxTask(name, handler) { aiHandlers.set(name, handler); }
+// Handler-Module werden erst beim Bedarf geladen, damit offline gemerkte Aufgaben nach einem App-Neustart laufen,
+// auch wenn der zugehörige Tab (Scanner, Küche) noch nicht geöffnet wurde.
+const TASK_LOADERS = {
+  barcode: () => import("./barcodeTask.js").then(m => m.registerBarcodeTask()),
+  "pantry-text": () => import("./kitchenAi.js"),
+};
 
 export class TaskQueuedError extends Error {
   constructor(name) {
@@ -58,8 +64,10 @@ async function run(entry) {
     return saveMicrosCatalog(mergeMicros(await getMicrosCatalog(), entry.command.items));
   }
   if (entry.kind.startsWith("task:")) {
-    const handler = aiHandlers.get(entry.kind.slice(5));
-    if (!handler) throw new Error(`Unbekannte Outbox-Aufgabe: ${entry.kind}`);
+    const name = entry.kind.slice(5);
+    if (!aiHandlers.has(name)) await TASK_LOADERS[name]?.();
+    const handler = aiHandlers.get(name);
+    if (!handler) throw Object.assign(new Error(`Outbox-Aufgabe ohne Handler: ${entry.kind}`), { code: "unavailable" }); // bleibt offen statt blockiert
     await handler.apply(await handler.run(entry.command), entry.command);
     return;
   }

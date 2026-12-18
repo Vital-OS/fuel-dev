@@ -46,9 +46,12 @@ const depsFor = (qc) => ({
   onPot: (pot) => replacePot(qc, pot),
   // Offline/langsam: nach kurzem Limit „unbekannt“ (null) statt zu hängen — die Warteschlange je Topf würde sonst stehen.
   dayMeals: async (date) => {
-    const timeout = new Promise((resolve) => setTimeout(() => resolve(null), 3000));
-    const load = fetchJson(`/nutrition/log?date=${date}`).then((r) => r?.data?.meals || []).catch(() => null);
-    return Promise.race([load, timeout]);
+    let timer;
+    const timeout = new Promise((resolve) => { timer = setTimeout(() => resolve(null), 3000); });
+    // Echte Fehler (z. B. Berechtigung) weiterreichen; nur offline gilt der Tag als „unbekannt“.
+    const load = fetchJson(`/nutrition/log?date=${date}`).then((r) => r?.data?.meals || [])
+      .catch((e) => { if (!navigator.onLine) return null; throw e; });
+    try { return await Promise.race([load, timeout]); } finally { clearTimeout(timer); }
   },
   addMeal: async (date, meal) => {
     await patchNutritionDay(qc, date, { meal });

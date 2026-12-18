@@ -24,7 +24,7 @@ function QuickAdd({ pantry, ready }) {
       const parsed = await parsePantryText(text.trim());
       if (!parsed.length) throw new Error("Keine Lebensmittel erkannt. Bitte anders formulieren.");
       setItems(parsed);
-    } catch (e) { setError(e); }
+    } catch (e) { if (e?.name === "TaskQueuedError") setText(""); setError(e); }
     finally { setParsing(false); }
   };
   const confirm = () => {

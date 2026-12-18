@@ -119,12 +119,13 @@ function App() {
     return () => window.removeEventListener('sw-update-available', onUpdate);
   }, []);
   const updateServiceWorker = () => {
-    if (window.__swRegistration?.waiting) {
-      window.__swRegistration.waiting.postMessage({ type: 'SKIP_WAITING' });
-    }
-    // Der neue Worker ist bereits aktiv (skipWaiting beim Install); die neue Shell erscheint erst nach dem Neuladen —
-    // das passiert nur auf Tipp, nie von selbst.
-    window.location.reload();
+    const waiting = window.__swRegistration?.waiting;
+    if (!waiting) { window.location.reload(); return; }
+    // Die neue Version wartet, bis sie hier freigegeben wird. Neu laden erst, wenn sie aktiv ist
+    // (sonst käme noch die alte Shell); nach 3 s sicherheitshalber trotzdem.
+    navigator.serviceWorker.addEventListener('controllerchange', () => window.location.reload(), { once: true });
+    waiting.postMessage({ type: 'SKIP_WAITING' });
+    setTimeout(() => window.location.reload(), 3000);
   };
 
   const previousUid = React.useRef(null);

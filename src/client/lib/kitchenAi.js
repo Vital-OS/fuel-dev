@@ -100,6 +100,12 @@ export async function parsePantryText(text) {
   return runOrQueueTask("pantry-text", { text }, () => parsePantryTextNow(text));
 }
 
+// Ohne Warteschlange: der Bon-Text braucht Händler/Datum/Preis im Review, daher nur online.
+export async function parsePantryTextDirect(text) {
+  requireOnline();
+  return parsePantryTextNow(text);
+}
+
 export async function suggestRecipes(args) {
   return normalizeRecipes(await generateJson("recipes", [buildRecipePrompt(args)]), args.pantry);
 }

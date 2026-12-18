@@ -8,8 +8,7 @@ import { fetchJson } from "@api";
 import { catalogToMeal } from "../../../lib/mealDetails.js";
 import { useScanQueue } from "../../../hooks/useScanQueue.js";
 import { AI_ENABLED } from "../../../lib/aiAvailability.js";
-import { lookupBarcodeTask, pendingBarcodes as listPendingBarcodes, readyBarcodes, takeReadyBarcode } from "../../../lib/barcodeTask.js";
-import { flushCloudOutbox, OUTBOX_EVENT, TaskQueuedError } from "../../../lib/cloudOutbox.js";
+import { lookupBarcodeTask, flushBarcodes, isQueuedError, pendingBarcodes as listPendingBarcodes, readyBarcodes, takeReadyBarcode, OUTBOX_CHANGED } from "../../../lib/barcodeTask.js";
 
 export default function ScannerModal({ onClose, onResult, date, initialFile = null }) {
   // Store-Build ohne KI: nur Barcode (Dekodierung lokal, Nachschlagen bei Open Food Facts ohne Nutzerdaten).
@@ -65,23 +64,25 @@ export default function ScannerModal({ onClose, onResult, date, initialFile = nu
   };
   useEffect(() => {
     if (!online) return;
-    flushCloudOutbox().catch(() => {}).finally(() => { if (!closedRef.current) refreshBarcodes(); });
+    flushBarcodes().catch(() => {}).finally(() => { if (!closedRef.current) refreshBarcodes(); });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [online, date]);
   useEffect(() => {
     const onChange = () => refreshBarcodes();
-    window.addEventListener(OUTBOX_EVENT, onChange);
-    return () => window.removeEventListener(OUTBOX_EVENT, onChange);
+    window.addEventListener(OUTBOX_CHANGED, onChange);
+    return () => window.removeEventListener(OUTBOX_CHANGED, onChange);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [date]);
 
   // Wartende KI-Fotos werden automatisch analysiert, sobald Netz da ist — kein manuelles „Analysieren“ nötig.
   // Das Ergebnis landet wie sonst im Log-Formular (dort bestätigt der Nutzer die Mahlzeit).
   const autoRunRef = useRef(false);
+  const autoTriedRef = useRef(new Set()); // je Eintrag nur ein automatischer Versuch pro Dialog (kein Endlos-Retry bei Fehlern)
   useEffect(() => {
     if (!online || loading || autoRunRef.current || !AI_ENABLED) return;
-    const next = queue.entries.find(e => e.date === date && e.scanType !== "barcode");
+    const next = queue.entries.find(e => e.date === date && e.scanType !== "barcode" && !autoTriedRef.current.has(e.id));
     if (!next) return;
+    autoTriedRef.current.add(next.id);
     autoRunRef.current = true;
     setMode(next.scanType);
     Promise.resolve(processImage(next.file, next)).finally(() => { autoRunRef.current = false; });
@@ -97,7 +98,7 @@ export default function ScannerModal({ onClose, onResult, date, initialFile = nu
       if (queue.isOwner(owner)) acceptResult(result);
     }
     catch (e) {
-      if (e instanceof TaskQueuedError) { queueBarcodeOffline(); setBarcode(""); }
+      if (isQueuedError(e)) { queueBarcodeOffline(); setBarcode(""); }
       else if (!closedRef.current) setError(e.message || "Produktabfrage fehlgeschlagen.");
     }
     finally { if (!closedRef.current) setLoading(false); }
@@ -123,7 +124,7 @@ export default function ScannerModal({ onClose, onResult, date, initialFile = nu
         let res;
         try { res = await lookupBarcodeTask(code, date); }
         catch (e) {
-          if (e instanceof TaskQueuedError) { queueBarcodeOffline(); return; }
+          if (isQueuedError(e)) { queueBarcodeOffline(); return; }
           throw e;
         } finally { if (!closedRef.current) setLoading(false); }
         if (closedRef.current || !queue.isOwner(owner)) return;
