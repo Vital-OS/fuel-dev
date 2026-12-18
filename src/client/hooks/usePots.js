@@ -14,7 +14,7 @@ export function potErrorMessage(e) {
   const msg = e?.message || String(e || "");
   if (/not authenticated/i.test(msg)) return "Bitte zuerst anmelden (Cloud Login oben rechts).";
   if (/permission|insufficient/i.test(msg)) return "Keine Berechtigung für die Töpfe — bitte neu anmelden.";
-  if (/offline|unavailable|network/i.test(msg)) return "Keine Verbindung zur Cloud. Bitte prüfen und die Änderung danach erneut versuchen.";
+  if (/offline|unavailable|network/i.test(msg)) return "Keine Verbindung zur Cloud. Offline gespeicherte Änderungen werden synchronisiert, sobald du online bist.";
   return msg;
 }
 
