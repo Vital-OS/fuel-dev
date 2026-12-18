@@ -25,7 +25,7 @@
 
 ### Töpfe
 
-- [ ] „Nochmal kochen“ mit Mengen-Regler (25–200 %) im Pots-Tab: Umsetzung in Arbeit, Tests laufen wegen Modulpfad noch nicht (siehe unten).
+- [ ] „Nochmal kochen“ mit Mengen-Regler (25–200 %) im Pots-Tab: umgesetzt und deployt (Commit `1a2511a`); im Browser noch nicht geprüft.
 
 ## Offene Entscheidungen
 

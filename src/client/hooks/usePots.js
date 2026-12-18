@@ -14,7 +14,7 @@ export function potErrorMessage(e) {
   const msg = e?.message || String(e || "");
   if (/not authenticated/i.test(msg)) return "Bitte zuerst anmelden (Cloud Login oben rechts).";
   if (/permission|insufficient/i.test(msg)) return "Keine Berechtigung für die Töpfe — bitte neu anmelden.";
-  if (/offline|unavailable|network/i.test(msg)) return "Keine Verbindung zur Cloud — Änderungen werden nachgeholt, sobald du wieder online bist.";
+  if (/offline|unavailable|network/i.test(msg)) return "Keine Verbindung zur Cloud. Bitte prüfen und die Änderung danach erneut versuchen.";
   return msg;
 }
 
@@ -27,6 +27,8 @@ const queues = new Map();
 function enqueue(potId, work) {
   const run = (queues.get(potId) || Promise.resolve()).catch(() => {}).then(work);
   queues.set(potId, run);
+  // Nur die letzte Kette aufräumen: wer inzwischen angehängt hat, behält seinen Eintrag.
+  run.finally(() => { if (queues.get(potId) === run) queues.delete(potId); }).catch(() => {});
   return run;
 }
 
