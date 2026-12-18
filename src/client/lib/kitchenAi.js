@@ -9,7 +9,10 @@ import { compressToBase64 } from "./visionScan.js";
 import {
   CATEGORIES, RECEIPT_PROMPT, FLYER_PROMPT, buildPantryParsePrompt, buildDealsTextPrompt, buildRecipePrompt, buildShoppingPrompt,
   normalizeReceiptResult, normalizeParsedItems, normalizeDeals, normalizeRecipes, normalizeCategory, filterSuggestions,
+  mergeIntoPantry, reviewToIncoming,
 } from "./kitchenLogic.js";
+import { runOrQueueAi, registerAiRunner, registerAiApplier } from "./aiQueue.js";
+import { listPantry, savePantryItems } from "./db/firestore/pantry.js";
 
 const S = SchemaType;
 const str = (description) => ({ type: S.STRING, ...(description ? { description } : {}) });
@@ -80,8 +83,19 @@ export async function parseDealsText(text, { fallbackStore = "" } = {}) {
   return normalizeDeals(await generateJson("deals", [buildDealsTextPrompt(text)]), { fallbackStore });
 }
 
-export async function parsePantryText(text) {
+async function parsePantryTextNow(text) {
   return normalizeParsedItems(await generateJson("items", [buildPantryParsePrompt(text)]));
+}
+
+// Offline gemerkt; online nachgeholt und direkt in den Vorrat übernommen (siehe lib/aiQueue.js).
+registerAiRunner("pantry-text", ({ text }) => parsePantryTextNow(text));
+registerAiApplier("pantry-text", async (items) => {
+  const { changed } = mergeIntoPantry(await listPantry(), reviewToIncoming(items, { source: "ai" }));
+  if (changed.length) await savePantryItems(changed);
+});
+
+export async function parsePantryText(text) {
+  return runOrQueueAi("pantry-text", { text }, () => parsePantryTextNow(text));
 }
 
 export async function suggestRecipes(args) {
