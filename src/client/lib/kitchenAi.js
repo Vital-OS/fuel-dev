@@ -11,7 +11,7 @@ import {
   normalizeReceiptResult, normalizeParsedItems, normalizeDeals, normalizeRecipes, normalizeCategory, filterSuggestions,
   mergeIntoPantry, reviewToIncoming,
 } from "./kitchenLogic.js";
-import { runOrQueueAi, registerAiRunner, registerAiApplier } from "./aiQueue.js";
+import { runOrQueueAi, registerOutboxAi } from "./cloudOutbox.js";
 import { listPantry, savePantryItems } from "./db/firestore/pantry.js";
 
 const S = SchemaType;
@@ -87,11 +87,13 @@ async function parsePantryTextNow(text) {
   return normalizeParsedItems(await generateJson("items", [buildPantryParsePrompt(text)]));
 }
 
-// Offline gemerkt; online nachgeholt und direkt in den Vorrat übernommen (siehe lib/aiQueue.js).
-registerAiRunner("pantry-text", ({ text }) => parsePantryTextNow(text));
-registerAiApplier("pantry-text", async (items) => {
-  const { changed } = mergeIntoPantry(await listPantry(), reviewToIncoming(items, { source: "ai" }));
-  if (changed.length) await savePantryItems(changed);
+// Offline in der Outbox gemerkt; bei Netz ausgeführt und direkt in den Vorrat übernommen (lib/cloudOutbox.js).
+registerOutboxAi("pantry-text", {
+  run: ({ text }) => parsePantryTextNow(text),
+  apply: async (items) => {
+    const { changed } = mergeIntoPantry(await listPantry(), reviewToIncoming(items, { source: "ai" }));
+    if (changed.length) await savePantryItems(changed);
+  },
 });
 
 export async function parsePantryText(text) {

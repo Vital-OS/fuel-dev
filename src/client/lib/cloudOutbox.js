@@ -11,6 +11,26 @@ const notify = entry => window.dispatchEvent(Object.assign(new Event(OUTBOX_EVEN
 const keyFor = (uid, id) => `${PREFIX}${uid}:${id}`;
 const transient = e => ["unavailable", "deadline-exceeded", "aborted"].includes(String(e.code || "").replace("firestore/", ""));
 
+// KI-Aufgaben (kind "ai:<name>"): run() erzeugt das Ergebnis online, apply() übernimmt es direkt.
+const aiHandlers = new Map();
+export function registerOutboxAi(name, handler) { aiHandlers.set(name, handler); }
+
+export class AiQueuedError extends Error {
+  constructor(name) {
+    super("Offline: KI-Anfrage gemerkt. Sie läuft automatisch, sobald du wieder online bist.");
+    this.name = "AiQueuedError";
+    this.queued = name;
+  }
+}
+
+/** Online direkt ausführen; offline als Outbox-Eintrag merken (läuft beim Netz-Flush) und AiQueuedError werfen. */
+export async function runOrQueueAi(name, args, run) {
+  if (navigator.onLine) return run();
+  save({ uid: getUid(), id: crypto.randomUUID(), kind: `ai:${name}`, date: null, command: args,
+    createdAt: performance.timeOrigin + performance.now() });
+  throw new AiQueuedError(name);
+}
+
 export function outboxEntries(uid) {
   if (!uid) return [];
   const prefix = `${PREFIX}${uid}:`;
@@ -36,6 +56,12 @@ async function run(entry) {
   }
   if (entry.kind === "micros") {
     return saveMicrosCatalog(mergeMicros(await getMicrosCatalog(), entry.command.items));
+  }
+  if (entry.kind.startsWith("ai:")) {
+    const handler = aiHandlers.get(entry.kind.slice(3));
+    if (!handler) throw new Error(`Unbekannte KI-Aufgabe: ${entry.kind}`);
+    await handler.apply(await handler.run(entry.command), entry.command);
+    return;
   }
   throw new Error(`Unbekannte Outbox-Art: ${entry.kind}`);
 }
