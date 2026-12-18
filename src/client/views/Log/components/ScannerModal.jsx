@@ -86,6 +86,19 @@ export default function ScannerModal({ onClose, onResult, date, initialFile = nu
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [online, date]);
 
+  // Wartende KI-Fotos werden automatisch analysiert, sobald Netz da ist — kein manuelles „Analysieren“ nötig.
+  // Das Ergebnis landet wie sonst im Log-Formular (dort bestätigt der Nutzer die Mahlzeit).
+  const autoRunRef = useRef(false);
+  useEffect(() => {
+    if (!online || loading || autoRunRef.current || !AI_ENABLED) return;
+    const next = queue.entries.find(e => e.date === date && e.scanType !== "barcode");
+    if (!next) return;
+    autoRunRef.current = true;
+    setMode(next.scanType);
+    Promise.resolve(processImage(next.file, next)).finally(() => { autoRunRef.current = false; });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [online, queue.entries, loading, date]);
+
   const findProduct = async () => {
     setLoading(true); setError("");
     const owner = queue.owner;
