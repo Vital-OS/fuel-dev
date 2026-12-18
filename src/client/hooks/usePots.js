@@ -44,7 +44,12 @@ const refreshDay = (qc, date) => {
 const depsFor = (qc) => ({
   savePot,
   onPot: (pot) => replacePot(qc, pot),
-  dayMeals: async (date) => (await fetchJson(`/nutrition/log?date=${date}`))?.data?.meals || [],
+  // Offline/langsam: nach kurzem Limit „unbekannt“ (null) statt zu hängen — die Warteschlange je Topf würde sonst stehen.
+  dayMeals: async (date) => {
+    const timeout = new Promise((resolve) => setTimeout(() => resolve(null), 3000));
+    const load = fetchJson(`/nutrition/log?date=${date}`).then((r) => r?.data?.meals || []).catch(() => null);
+    return Promise.race([load, timeout]);
+  },
   addMeal: async (date, meal) => {
     await patchNutritionDay(qc, date, { meal });
     await postJson("/nutrition/log", { date, meal });
