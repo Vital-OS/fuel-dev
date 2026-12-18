@@ -8,6 +8,7 @@ import { fetchJson } from "@api";
 import { catalogToMeal } from "../../../lib/mealDetails.js";
 import { useScanQueue } from "../../../hooks/useScanQueue.js";
 import { AI_ENABLED } from "../../../lib/aiAvailability.js";
+import { listBarcodeQueue, enqueueBarcode, removeBarcodeQueued } from "../../../lib/barcodeQueue.js";
 
 export default function ScannerModal({ onClose, onResult, date, initialFile = null }) {
   // Store-Build ohne KI: nur Barcode (Dekodierung lokal, Nachschlagen bei Open Food Facts ohne Nutzerdaten).
@@ -52,6 +53,39 @@ export default function ScannerModal({ onClose, onResult, date, initialFile = nu
     if (closedRef.current) return;
     onResult(res); onClose();
   };
+  // Offline ohne Cache: Nummer merken, Suche wird nachgeholt, sobald wieder Netz da ist.
+  const [pendingBarcodes, setPendingBarcodes] = useState(() => listBarcodeQueue(date));
+  const [readyProducts, setReadyProducts] = useState([]); // gefundene Produkte, vom Nutzer noch zu bestätigen
+  const syncingRef = useRef(false);
+  const queueBarcodeOffline = (code) => {
+    setPendingBarcodes(enqueueBarcode(code, date).filter(e => e.date === date));
+    setNotice("Offline: Barcode gemerkt. Die Produktsuche läuft, sobald du online bist.");
+  };
+  const syncBarcodes = async () => {
+    if (syncingRef.current || !navigator.onLine) return;
+    syncingRef.current = true;
+    try {
+      for (const entry of listBarcodeQueue(date)) {
+        try {
+          const meal = await lookupBarcode(entry.barcode);
+          if (closedRef.current) return;
+          setReadyProducts(list => [...list, { id: entry.id, meal }]);
+          setPendingBarcodes(removeBarcodeQueued(entry.id).filter(e => e.date === date));
+        } catch (e) {
+          if (closedRef.current) return;
+          if (/^Offline:/.test(e.message || "")) break; // Netz weg: später erneut
+          // Endgültiger Fehler (z. B. 404): Eintrag entfernen, Grund anzeigen
+          setPendingBarcodes(removeBarcodeQueued(entry.id).filter(e2 => e2.date === date));
+          setError(`${entry.barcode}: ${e.message || "Produktabfrage fehlgeschlagen."}`);
+        }
+      }
+    } finally { syncingRef.current = false; }
+  };
+  useEffect(() => {
+    if (online) syncBarcodes();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [online, date]);
+
   const findProduct = async () => {
     setLoading(true); setError("");
     const owner = queue.owner;
@@ -60,7 +94,10 @@ export default function ScannerModal({ onClose, onResult, date, initialFile = nu
       const result = await lookupBarcode(barcode, { signal: requestRef.current.signal });
       if (queue.isOwner(owner)) acceptResult(result);
     }
-    catch (e) { if (!closedRef.current) setError(e.message || "Produktabfrage fehlgeschlagen."); }
+    catch (e) {
+      if (/^Offline:/.test(e.message || "")) { queueBarcodeOffline(barcode.replace(/\s/g, "")); setBarcode(""); }
+      else if (!closedRef.current) setError(e.message || "Produktabfrage fehlgeschlagen.");
+    }
     finally { if (!closedRef.current) setLoading(false); }
   };
 
@@ -79,9 +116,19 @@ export default function ScannerModal({ onClose, onResult, date, initialFile = nu
       // Gemeinsame Vision-Pipeline (lib/visionScan.js) — identisch mit dem
       // Shutter-Frontdoor, damit es nur eine Implementierung gibt.
       requestRef.current = new AbortController();
-      const res = scanType === "barcode"
-        ? await lookupBarcode(await decodeBarcode(file), { signal: requestRef.current.signal })
-        : await analyzeMealImage(file, { scanType });
+      if (scanType === "barcode") {
+        const code = await decodeBarcode(file); // lokal, auch offline
+        let res;
+        try { res = await lookupBarcode(code, { signal: requestRef.current.signal }); }
+        catch (e) {
+          if (/^Offline:/.test(e.message || "")) { queueBarcodeOffline(code); return; }
+          throw e;
+        } finally { if (!closedRef.current) setLoading(false); }
+        if (closedRef.current || !queue.isOwner(owner)) return;
+        acceptResult(res);
+        return;
+      }
+      const res = await analyzeMealImage(file, { scanType });
       if (closedRef.current || !queue.isOwner(owner)) return;
       if (queuedEntry) await queue.remove(queuedEntry);
       acceptResult(res);
@@ -140,6 +187,22 @@ export default function ScannerModal({ onClose, onResult, date, initialFile = nu
               ? <button type="button" disabled={loading || !online} onClick={() => { setMode(entry.scanType); processImage(entry.file, entry); }} className="rounded-lg border border-white/20 px-2 py-1 disabled:opacity-40">Analysieren</button>
               : <span className="text-xs text-slate-400">Zum Fortsetzen dieses Datum im Log wählen.</span>}
             <button type="button" disabled={loading} onClick={() => queue.remove(entry).catch(err => setError(err.message))} className="rounded-lg border border-white/20 px-2 py-1">Entfernen</button>
+          </div>)}
+        </div>}
+        {readyProducts.length > 0 && <div className="space-y-2 rounded-xl border border-sky-300/30 p-3 text-sm">
+          <p className="text-slate-300">Nachgeholte Produktsuche, bitte bestätigen:</p>
+          {readyProducts.map(r => <button key={r.id} type="button" disabled={loading}
+            onClick={() => { setReadyProducts(list => list.filter(x => x.id !== r.id)); acceptResult(r.meal); }}
+            className="block w-full rounded-lg border border-sky-300/30 p-2 text-left text-sky-200">
+            {r.meal.description} · {Math.round(r.meal.kcal)} kcal / 100 g · übernehmen
+          </button>)}
+        </div>}
+        {pendingBarcodes.length > 0 && <div className="space-y-2 rounded-xl border border-white/10 p-3 text-sm">
+          <p className="text-slate-300">Wartende Barcodes ({pendingBarcodes.length}):</p>
+          {pendingBarcodes.map(e => <div key={e.id} className="flex flex-wrap items-center gap-2">
+            <span className="break-all">{e.barcode}</span>
+            <button type="button" disabled={loading || !online} onClick={() => syncBarcodes()} className="rounded-lg border border-white/20 px-2 py-1 disabled:opacity-40">Jetzt suchen</button>
+            <button type="button" onClick={() => setPendingBarcodes(removeBarcodeQueued(e.id).filter(x => x.date === date))} className="rounded-lg border border-white/20 px-2 py-1">Entfernen</button>
           </div>)}
         </div>}
         {mode === "barcode" && <form onSubmit={e => { e.preventDefault(); findProduct(); }} className="grid gap-3">
