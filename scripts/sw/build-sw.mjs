@@ -41,4 +41,13 @@ const out = template
   .replace('/*__VOS_EXTRA__*/', () => extra)
 
 writeFileSync(resolve(outDir, 'sw.js'), out)
+
+// Build-Stempel auch ins Manifest (wie zuvor der gemeinsame Generator)
+for (const name of ['manifest.json', 'manifest.webmanifest']) {
+  const p = resolve(outDir, name)
+  if (!existsSync(p)) continue
+  const manifest = JSON.parse(readFileSync(p, 'utf8'))
+  manifest.version = version
+  writeFileSync(p, JSON.stringify(manifest, null, 2) + '\n')
+}
 console.log(`sw.js (${cfg.cache}, ${assets.length} Assets vorab)`)
