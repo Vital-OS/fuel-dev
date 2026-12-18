@@ -39,9 +39,7 @@ self.addEventListener('install', (e) => {
     caches
       .open(CACHE)
       .then((c) => c.addAll(SHELL.map(fresh)))
-      // skipWaiting: Standard an (andere Mini-Apps unverändert). Mit CFG.skipWaiting === false wartet die neue
-      // Version, bis der Nutzer per Update-Button SKIP_WAITING schickt — so bleiben alte Caches für die offene Seite.
-      .then(() => (CFG.skipWaiting === false ? null : self.skipWaiting())),
+      .then(() => self.skipWaiting()),
   )
 })
 

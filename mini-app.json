@@ -59,7 +59,6 @@
           ]
         },
         "notificationClick": false,
-        "skipWaiting": false,
         "extraFile": "scripts/fuel-sw-extra.js",
         "assetFallback": "none"
       },
