@@ -10,6 +10,7 @@ import PotForm from "./PotForm.jsx";
 export default function PotsView() {
   const { data: pots = [], isLoading, error: loadError } = usePots();
   const { setDay, createPot, updatePot, removePot, error } = usePotActions();
+  const cookAgain = (input) => createPot(input);
   const [showForm, setShowForm] = useState(false);
 
   const active = pots.filter((p) => !isFinished(p));
@@ -47,13 +48,13 @@ export default function PotsView() {
         </div>
       )}
 
-      {active.map((pot) => <PotCard key={pot.id} pot={pot} onSetDay={setDay} onUpdate={updatePot} onDelete={removePot} />)}
+      {active.map((pot) => <PotCard key={pot.id} pot={pot} onSetDay={setDay} onUpdate={updatePot} onDelete={removePot} onCookAgain={cookAgain} />)}
 
       {done.length > 0 && (
         <details className="group">
           <summary className="cursor-pointer select-none text-sm text-slate-500 hover:text-slate-300">Aufgegessen ({done.length})</summary>
           <div className="mt-3 space-y-4">
-            {done.map((pot) => <PotCard key={pot.id} pot={pot} onSetDay={setDay} onUpdate={updatePot} onDelete={removePot} />)}
+            {done.map((pot) => <PotCard key={pot.id} pot={pot} onSetDay={setDay} onUpdate={updatePot} onDelete={removePot} onCookAgain={cookAgain} />)}
           </div>
         </details>
       )}

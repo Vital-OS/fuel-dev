@@ -1,5 +1,38 @@
 import { scaleMeal } from "./mealDetails.js";
 
+// "Nochmal kochen": relative Menge eines bestehenden Topfs (1 = wie beim letzten Mal).
+export const COOK_AGAIN = { min: 25, max: 200, step: 5, default: 100 }; // Prozent
+
+// Eingabe für einen neuen Topf (createPot), skaliert aus einem bestehenden: Makros, Mikros, Komponenten.
+// Die Zutaten sind Freitext und lassen sich nicht sauber umrechnen: bei abweichender Menge wird der Prozentsatz vermerkt.
+export function cookAgainInput(pot, percent, today) {
+  const factor = Number(percent) / 100;
+  if (!Number.isFinite(factor) || factor <= 0) throw new Error("Ungültige Menge.");
+  const base = {
+    ...pot.macros,
+    ...(pot.micros ? { micros: pot.micros } : {}),
+    ...(pot.components ? { components: pot.components } : {}),
+  };
+  const scaled = scaleMeal(base, factor);
+  const pct = Math.round(Number(percent));
+  return {
+    name: pot.name,
+    ingredients: pct === 100 || !pot.ingredients ? (pot.ingredients || "") : `${pot.ingredients}\n(Menge: ${pct} % des ursprünglichen Topfs)`,
+    cooked_on: today,
+    macros: {
+      kcal: Math.round(scaled.kcal || 0),
+      protein: r1(scaled.protein || 0),
+      carbs: r1(scaled.carbs || 0),
+      fat: r1(scaled.fat || 0),
+    },
+    extras: {
+      ...(scaled.micros ? { micros: scaled.micros } : {}),
+      ...(pot.micros_meta ? { micros_meta: pot.micros_meta } : {}),
+      ...(scaled.components ? { components: scaled.components } : {}),
+    },
+  };
+}
+
 // Töpfe: ein gekochtes Gericht (ganzer Topf) + je Tag der gegessene Anteil.
 //   pot = { id, name, cooked_on: "YYYY-MM-DD", macros: {kcal,protein,carbs,fat}, micros?, micros_meta?, components?,
 //           days: { "YYYY-MM-DD": { fraction: 0..1, meal_id } } }
