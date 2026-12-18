@@ -197,8 +197,8 @@ export default function ScannerModal({ onClose, onResult, date, initialFile = nu
           {queue.entries.map(entry => <div key={entry.id} className="mt-2 flex flex-wrap items-center gap-2">
             <span className="min-w-0 break-all">{entry.date} · {entry.file.name || "Foto"}</span>
             {entry.date === date
-              ? <button type="button" disabled={loading || !online} onClick={() => { setMode(entry.scanType); processImage(entry.file, entry); }} className="rounded-lg border border-white/20 px-2 py-1 disabled:opacity-40">Analysieren</button>
-              : <span className="text-xs text-slate-400">Zum Fortsetzen dieses Datum im Log wählen.</span>}
+              ? <span className="text-xs text-slate-400">{online ? "wird automatisch analysiert …" : "analysiert, sobald du online bist"}</span>
+              : <span className="text-xs text-slate-400">Für dieses Datum im Log öffnen, dann wird es automatisch analysiert.</span>}
             <button type="button" disabled={loading} onClick={() => queue.remove(entry).catch(err => setError(err.message))} className="rounded-lg border border-white/20 px-2 py-1">Entfernen</button>
           </div>)}
         </div>}
@@ -214,7 +214,7 @@ export default function ScannerModal({ onClose, onResult, date, initialFile = nu
           <p className="text-slate-300">Wartende Barcodes ({pendingBarcodes.length}):</p>
           {pendingBarcodes.map(e => <div key={e.id} className="flex flex-wrap items-center gap-2">
             <span className="break-all">{e.barcode}</span>
-            <button type="button" disabled={loading || !online} onClick={() => syncBarcodes()} className="rounded-lg border border-white/20 px-2 py-1 disabled:opacity-40">Jetzt suchen</button>
+            <span className="text-xs text-slate-400">{online ? "wird automatisch gesucht" : "wartet auf Netz"}</span>
             <button type="button" onClick={() => setPendingBarcodes(removeBarcodeQueued(e.id).filter(x => x.date === date))} className="rounded-lg border border-white/20 px-2 py-1">Entfernen</button>
           </div>)}
         </div>}
