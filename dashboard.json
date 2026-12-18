@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-18T09:32:18+00:00",
+  "generated_at": "2026-12-18T09:33:34+00:00",
   "repo": "Vital-OS/fuel-dev",
   "meta": {
    "name": "fuel-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fuel-dev",
-   "pushed_at": "2026-12-18T09:32:12Z",
+   "pushed_at": "2026-12-18T09:32:24Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fuel-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 62,
+   "dev_behind": 63,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "6234bb4 2026-11-29T18:20:23+01:00",
-   "master_head": "a7251ba 2026-12-18T10:31:37+01:00"
+   "master_head": "5bade27 2026-12-18T10:32:09+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "a7251baf38e8b9c47a0d8bdf989f56ff680e9a15"
+   "sha": "5bade273a0527a7cb7cc995811558797352b5a9d"
   },
   "commits": [
+   {
+    "sha": "5bade27",
+    "date": "2026-12-18T10:32:09+01:00",
+    "author": "nimmsel23",
+    "subject": "docs(todo): Architektur-Abschnitt an ausgelagerte Backends angepasst"
+   },
    {
     "sha": "a7251ba",
     "date": "2026-12-18T10:31:37+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-12T11:04:20+01:00",
     "author": "nimmsel23",
     "subject": "merge vibe/meal-reuse-78: Meal Reuse #78 + Portion Scaling #79"
-   },
-   {
-    "sha": "f84a9c1",
-    "date": "2026-12-12T11:04:14+01:00",
-    "author": "nimmsel23",
-    "subject": "fuel: Meal Reuse (#78) + Portion Scaling (#79) — Entwurf vom Vortag, Zutaten-Mengen skalieren"
    }
   ],
   "activity": [
@@ -233,15 +233,25 @@
    },
    {
     "day": "2026-12-18",
-    "n": 1
+    "n": 2
    }
   ],
   "workflows": [
    {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-18T09:32:52Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50267213766",
+    "sha": "5bade27"
+   },
+   {
     "name": "Live Deploy (Fuel master)",
     "branch": "master",
     "event": "push",
-    "status": "pending",
+    "status": "in_progress",
     "conclusion": null,
     "created_at": "2026-12-18T09:32:15Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50267113991",
@@ -251,21 +261,11 @@
     "name": "Check (Fuel)",
     "branch": "master",
     "event": "push",
-    "status": "pending",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-18T09:32:15Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50267113661",
     "sha": "5bade27"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-18T08:51:02Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50260518999",
-    "sha": "24e1749"
    },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
