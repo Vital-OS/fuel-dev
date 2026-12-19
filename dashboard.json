@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-18T11:04:07+00:00",
+  "generated_at": "2026-12-19T10:16:14+00:00",
   "repo": "Vital-OS/fuel-dev",
   "meta": {
    "name": "fuel-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fuel-dev",
-   "pushed_at": "2026-12-18T11:03:38Z",
+   "pushed_at": "2026-12-18T11:04:13Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fuel-dev/"
@@ -152,10 +152,6 @@
   ],
   "activity": [
    {
-    "day": "2026-11-28",
-    "n": 0
-   },
-   {
     "day": "2026-11-29",
     "n": 4
    },
@@ -234,15 +230,39 @@
    {
     "day": "2026-12-18",
     "n": 18
+   },
+   {
+    "day": "2026-12-19",
+    "n": 0
    }
   ],
   "workflows": [
    {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-19T06:57:16Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50457089151",
+    "sha": "b62beb8"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-19T05:17:52Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50448040744",
+    "sha": "b62beb8"
+   },
+   {
     "name": "Live Deploy (Fuel master)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-18T11:03:41Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50281880608",
     "sha": "b62beb8"
@@ -251,8 +271,8 @@
     "name": "Live Deploy (Fuel Mini-Apps je Tab)",
     "branch": "master",
     "event": "push",
-    "status": "queued",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-18T11:03:41Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50281880599",
     "sha": "b62beb8"
@@ -261,31 +281,11 @@
     "name": "Check (Fuel)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "failure",
     "created_at": "2026-12-18T11:03:41Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50281880561",
     "sha": "b62beb8"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-18T09:40:59Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50268522155",
-    "sha": "1a2511a"
-   },
-   {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-18T05:53:32Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50235660972",
-    "sha": "24e1749"
    },
    {
     "name": "Check (Fuel)",
@@ -366,36 +366,6 @@
     "created_at": "2026-12-14T06:19:46Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49226112234",
     "sha": "d490ad2"
-   },
-   {
-    "name": "Check (Fuel)",
-    "branch": "codex/supplements-mobile-tracker",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-14T06:18:23Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49225940611",
-    "sha": "d490ad2"
-   },
-   {
-    "name": "Preview (Fuel)",
-    "branch": "codex/supplements-mobile-tracker",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-14T06:18:23Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49225940569",
-    "sha": "d490ad2"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/ci-fix-fuel-dev-backend-main",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-14T06:08:32Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49224695091",
-    "sha": "81529f8"
    }
   ],
   "issues": [
@@ -619,8 +589,15 @@
   }
  },
  "assessment": {
-  "status": "green",
-  "signals": [],
+  "status": "red",
+  "signals": [
+   {
+    "level": "red",
+    "key": "ci:Check (Fuel):master",
+    "text": "„Check (Fuel)“ auf master ist rot (failure, b62beb8)",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50281880561"
+   }
+  ],
   "ai": null,
   "ai_at": null
  },
