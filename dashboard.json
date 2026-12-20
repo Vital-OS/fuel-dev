@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-19T10:16:14+00:00",
+  "generated_at": "2026-12-20T10:22:10+00:00",
   "repo": "Vital-OS/fuel-dev",
   "meta": {
    "name": "fuel-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fuel-dev",
-   "pushed_at": "2026-12-18T11:04:13Z",
+   "pushed_at": "2026-12-19T10:16:20Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fuel-dev/"
@@ -152,10 +152,6 @@
   ],
   "activity": [
    {
-    "day": "2026-11-29",
-    "n": 4
-   },
-   {
     "day": "2026-11-30",
     "n": 0
    },
@@ -234,27 +230,31 @@
    {
     "day": "2026-12-19",
     "n": 0
+   },
+   {
+    "day": "2026-12-20",
+    "n": 0
    }
   ],
   "workflows": [
-   {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-19T06:57:16Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50457089151",
-    "sha": "b62beb8"
-   },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-19T05:17:52Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50448040744",
+    "created_at": "2026-12-20T08:15:04Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50600697514",
+    "sha": "b62beb8"
+   },
+   {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-20T04:51:12Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50582855814",
     "sha": "b62beb8"
    },
    {
@@ -346,29 +346,20 @@
     "created_at": "2026-12-14T06:20:50Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49226261922",
     "sha": "4c2763e"
-   },
-   {
-    "name": "Check (Fuel)",
-    "branch": "codex/ci-fix-fuel-dev-protobufjs-runtime",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-14T06:19:47Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49226115305",
-    "sha": "4c2763e"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/supplements-mobile-tracker",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-14T06:19:46Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49226112234",
-    "sha": "d490ad2"
    }
   ],
   "issues": [
+   {
+    "number": 105,
+    "title": "Dashboard-Lage: rot",
+    "created_at": "2026-12-19T10:16:19Z",
+    "updated_at": "2026-12-19T10:16:19Z",
+    "labels": [
+     "dashboard"
+    ],
+    "url": "https://github.com/Vital-OS/fuel-dev/issues/105",
+    "author": "github-actions[bot]"
+   },
    {
     "number": 103,
     "title": "Nach PR #100: mobilen Supplement-Tagescheck mit Nutzer*innen validieren",
@@ -596,6 +587,12 @@
     "key": "ci:Check (Fuel):master",
     "text": "„Check (Fuel)“ auf master ist rot (failure, b62beb8)",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50281880561"
+   },
+   {
+    "level": "yellow",
+    "key": "pr:97",
+    "text": "PR #97 seit 8 Tagen offen: deps: bump protobufjs from 7.6.5 to 7.6.6 in /functions",
+    "url": "https://github.com/Vital-OS/fuel-dev/pull/97"
    }
   ],
   "ai": null,
