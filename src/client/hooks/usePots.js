@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { fetchJson, postJson, patchJson } from "@api";
 import { listPots, savePot, deletePot } from "../lib/db/firestore/pots.js";
+import { listIngredients } from "../lib/db/firestore/ingredients.js";
 import { patchNutritionDay, reloadNutritionDay } from "../lib/optimisticMeal.js";
 import { planDay, applyPotEdit } from "../lib/potsLogic.js";
 import { persistPlan, planRescale, releaseDay } from "../lib/potsPersist.js";
@@ -16,6 +17,10 @@ export function potErrorMessage(e) {
   if (/permission|insufficient/i.test(msg)) return "Keine Berechtigung für die Töpfe — bitte neu anmelden.";
   if (/offline|unavailable|network/i.test(msg)) return "Keine Verbindung zur Cloud. Offline gespeicherte Änderungen werden synchronisiert, sobald du online bist.";
   return msg;
+}
+
+export function useIngredients() {
+  return useQuery({ queryKey: ["ingredients"], queryFn: listIngredients, staleTime: 3_600_000 });
 }
 
 export function usePots() {

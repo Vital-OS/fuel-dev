@@ -1,0 +1,43 @@
+{
+  "id": "erdaepfel_roh_mit_schale",
+  "kind": "ingredient",
+  "name": "Erdäpfel (Kartoffeln), roh, ungeschält gewogen",
+  "basis": "per_100g",
+  "grams_reference": 100,
+  "source": "matvaretabellen",
+  "source_refs": {
+    "mvt": "Matvaretabellen 06.004 Potatoes, storage, raw (Wert pro 100 g essbarer Anteil, essbar 82 %)"
+  },
+  "macros": {
+    "kcal": 65.6,
+    "protein": 1.558,
+    "carbs": 14.022,
+    "fat": 0.082,
+    "fiber": 1.64
+  },
+  "micros": {
+    "vitamin_a_ug": 0.0,
+    "vitamin_d_ug": 0.0,
+    "vitamin_e_mg": 0.082,
+    "vitamin_c_mg": 10.66,
+    "vitamin_b1_mg": 0.057,
+    "vitamin_b2_mg": 0.025,
+    "vitamin_b3_mg": 1.558,
+    "vitamin_b6_mg": 0.131,
+    "folate_ug": 18.04,
+    "vitamin_b12_ug": 0.0,
+    "calcium_mg": 7.38,
+    "phosphorus_mg": 48.38,
+    "magnesium_mg": 27.88,
+    "iron_mg": 0.574,
+    "zinc_mg": 0.246,
+    "selenium_ug": 0.0,
+    "iodine_ug": 0.82,
+    "potassium_mg": 428.04,
+    "sodium_mg": 1.64
+  },
+  "flagged_diffs": [],
+  "notes": "Pro 100 g ungeschält gewogene Erdäpfel: bereits mit essbarem Anteil 82 % umgerechnet (Schalen-/Schnittverlust). Für „500 g Erdäpfel vom Einkauf, dann schälen“.",
+  "created_at": "2026-12-20T17:52:47.012234Z",
+  "updated_at": "2026-12-20T17:52:47.012234Z"
+}

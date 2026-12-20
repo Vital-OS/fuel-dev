@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { Sparkles, Loader2 } from "lucide-react";
+import { Sparkles, Loader2, Plus, X } from "lucide-react";
 import { twMerge } from "tailwind-merge";
 import { analyzeMealText } from "../../lib/aiMealLogger.js";
 import { scanToMeal } from "../../lib/mealDetails.js";
-import { PRESETS } from "../../lib/potsLogic.js";
+import { PRESETS, potFromRows, rowFromIngredient, rowsFromComponents, ingredientsText } from "../../lib/potsLogic.js";
+import { useIngredients } from "../../hooks/usePots.js";
 import { todayISO } from "../../lib/db/firestore/utils.js";
 import { AI_ENABLED } from "../../lib/aiAvailability.js";
 
@@ -24,6 +25,12 @@ export default function PotForm({ initial = null, defaultDate = null, onSubmit, 
   const [estimating, setEstimating] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
+  const { data: catalog = [] } = useIngredients();
+  // Zutaten aus dem Katalog (Gramm): daraus entstehen Makros UND Mikros ohne KI. Bestehende Töpfe mit Profil werden vorbefüllt.
+  const [rows, setRows] = useState(() => rowsFromComponents(initial?.components));
+  const computed = potFromRows(rows);
+  const updateRow = (i, patch) => setRows((rs) => rs.map((r, j) => (j === i ? { ...r, ...patch } : r)));
+  const addRow = (id) => { const item = catalog.find((c) => c.id === id); if (item) setRows((rs) => [...rs, rowFromIngredient(item)]); };
 
   async function estimate() {
     setError("");
@@ -43,7 +50,7 @@ export default function PotForm({ initial = null, defaultDate = null, onSubmit, 
   }
 
   const num = (v) => Number(String(v).replace(",", ".")) || 0;
-  const valid = name.trim() && num(macros.kcal) > 0;
+  const valid = name.trim() && (computed ? computed.macros.kcal > 0 : num(macros.kcal) > 0);
 
   async function submit(e) {
     e.preventDefault();
@@ -52,9 +59,9 @@ export default function PotForm({ initial = null, defaultDate = null, onSubmit, 
     setError("");
     try {
       await onSubmit({
-        name, ingredients, cooked_on: cookedOn,
-        macros: { kcal: num(macros.kcal), protein: num(macros.protein), carbs: num(macros.carbs), fat: num(macros.fat) },
-        extras, // null, solange nicht neu geschätzt wurde
+        name, ingredients: computed && !ingredients.trim() ? ingredientsText(rows) : ingredients, cooked_on: cookedOn,
+        macros: computed ? computed.macros : { kcal: num(macros.kcal), protein: num(macros.protein), carbs: num(macros.carbs), fat: num(macros.fat) },
+        extras: computed ? computed.extras : extras, // Katalog-Berechnung vor KI-Schätzung; sonst null
       }, first);
     } catch (err) {
       setError(err?.message || "Speichern fehlgeschlagen.");
@@ -69,13 +76,31 @@ export default function PotForm({ initial = null, defaultDate = null, onSubmit, 
           <span className="mb-1 block text-xs text-slate-400">Name des Gerichts</span>
           <input className={FIELD} value={name} onChange={(e) => setName(e.target.value)} placeholder="z. B. Jasmins speckige Reiseier" />
         </label>
-        {!editing && (
-          <label className="block">
-            <span className="mb-1 block text-xs text-slate-400">Gekocht am</span>
-            <input type="date" className={FIELD} value={cookedOn} max={todayISO()} onChange={(e) => setCookedOn(e.target.value)} />
-          </label>
-        )}
+        <label className="block">
+          <span className="mb-1 block text-xs text-slate-400">Gekocht am</span>
+          <input type="date" className={FIELD} value={cookedOn} max={todayISO()} onChange={(e) => e.target.value && setCookedOn(e.target.value)} />
+        </label>
       </div>
+
+      {(catalog.length > 0 || rows.length > 0) && (
+        <div className="space-y-2">
+          <span className="block text-xs text-slate-400">Zutaten aus dem Katalog (Gramm, roh gewogen) — Makros und Mikros werden daraus berechnet</span>
+          {rows.map((r, i) => (
+            <div key={`${r.ingredient_id}-${i}`} className="flex items-center gap-2">
+              <span className="min-w-0 flex-1 truncate text-sm text-slate-100" title={r.name}>{r.name}</span>
+              <input type="number" inputMode="decimal" min={0} step={5} aria-label={`Gramm ${r.name}`} className={twMerge(FIELD, "w-24 shrink-0")}
+                value={r.amount} onChange={(e) => updateRow(i, { amount: e.target.value })} placeholder="g" />
+              <button type="button" aria-label={`${r.name} entfernen`} onClick={() => setRows((rs) => rs.filter((_, j) => j !== i))}
+                className="shrink-0 rounded-lg p-2 text-slate-500 transition hover:bg-white/10 hover:text-slate-200"><X className="h-4 w-4" /></button>
+            </div>
+          ))}
+          <select value="" onChange={(e) => { addRow(e.target.value); e.target.value = ""; }} className={FIELD} aria-label="Zutat hinzufügen">
+            <option value="">+ Zutat aus Katalog hinzufügen…</option>
+            {catalog.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+          </select>
+          {computed && <p className="text-xs text-emerald-300/80">Berechnet: {computed.macros.kcal} kcal · {Object.keys(computed.extras.micros).length} Mikros · aus {computed.extras.components.length} Zutaten</p>}
+        </div>
+      )}
 
       <label className="block">
         <span className="mb-1 block text-xs text-slate-400">Was ist alles drin? (Gesamtmenge des Topfs)</span>
@@ -86,7 +111,7 @@ export default function PotForm({ initial = null, defaultDate = null, onSubmit, 
       <div>
         <div className="mb-2 flex items-center justify-between gap-3">
           <span className="text-xs text-slate-400">Nährwerte für den ganzen Topf</span>
-          {AI_ENABLED && <button type="button" onClick={estimate} disabled={estimating || !ingredients.trim()}
+          {AI_ENABLED && !computed && <button type="button" onClick={estimate} disabled={estimating || !ingredients.trim()}
             className="flex items-center gap-1.5 rounded-lg border border-orange-400/30 bg-orange-400/10 px-2.5 py-1 text-xs font-semibold text-orange-200 transition hover:bg-orange-400/20 disabled:opacity-40">
             {estimating ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5" />}
             Per KI schätzen
@@ -96,7 +121,7 @@ export default function PotForm({ initial = null, defaultDate = null, onSubmit, 
           {[["kcal", "kcal"], ["protein", "Protein g"], ["carbs", "Carbs g"], ["fat", "Fett g"]].map(([k, label]) => (
             <label key={k} className="block">
               <span className="mb-1 block text-[11px] text-slate-500">{label}</span>
-              <input type="number" inputMode="decimal" min={0} className={FIELD} value={macros[k]} onChange={(e) => setMacros({ ...macros, [k]: e.target.value })} />
+              <input type="number" inputMode="decimal" min={0} className={FIELD} readOnly={!!computed} value={computed ? computed.macros[k] : macros[k]} onChange={(e) => setMacros({ ...macros, [k]: e.target.value })} />
             </label>
           ))}
         </div>

@@ -38,3 +38,19 @@ test('applyPotEdit übernimmt geänderten Kochtag', () => {
   assert.equal(next.cooked_on, '2026-12-19');
   assert.equal(applyPotEdit(pot, { name: 'Reis', ingredients: '', macros: pot.macros }).cooked_on, '2026-12-20');
 });
+
+test('potFromRows: Referenz-Topf aus Zutaten (Makros + Mikros, unbekannt bleibt unbekannt)', async () => {
+  const { potFromRows, ingredientProfile, rowFromIngredient } = await import('../src/client/lib/potsLogic.js');
+  const reis = rowFromIngredient({ id: 'reis', name: 'Reis', macros: { kcal: 351, protein: 7.4, carbs: 76, fat: 1.7, fiber: 1.4 }, micros: { magnesium_mg: 25, iron_mg: 0.7 } }, '500');
+  const ei = rowFromIngredient({ id: 'ei', name: 'Ei', macros: { kcal: 137, protein: 12.6, carbs: 0.7, fat: 9.9, fiber: 0 }, micros: { iron_mg: 1.8, vitamin_b12_ug: 1.9 } }, '250');
+  const pot = potFromRows([reis, ei], new Date('2026-12-20T12:00:00Z'));
+  assert.equal(pot.macros.kcal, Math.round(351 * 5 + 137 * 2.5));
+  assert.equal(pot.macros.protein, 68.5);
+  assert.ok(Math.abs(pot.extras.micros.iron_mg - (0.7 * 5 + 1.8 * 2.5)) < 1e-6);
+  assert.equal(pot.extras.micros.magnesium_mg, 125);
+  assert.ok(Math.abs(pot.extras.micros.vitamin_b12_ug - 4.75) < 1e-6);
+  assert.equal(pot.extras.micros.fiber_g, 7);
+  assert.equal(pot.extras.components[0].per_100g.iron_mg, 0.7);
+  assert.equal(potFromRows([{ ...reis, amount: '' }]), null);
+  assert.equal(ingredientProfile({ macros: { kcal: 1 } }).kcal, 1);
+});

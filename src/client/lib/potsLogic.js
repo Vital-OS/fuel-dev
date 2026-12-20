@@ -147,3 +147,61 @@ export function applyPotEdit(pot, { name, ingredients, macros, extras, cooked_on
   }
   return next;
 }
+
+// ── Topf aus Zutaten (Katalog pro 100 g) ─────────────────────────────────────
+// Gegenstück zu coach-dev backend/fuel/pot_zutaten.py: Σ(Gramm × Wert/100 g), Makros UND Mikros im selben Schritt.
+// Unbekannte Mikros bleiben unbekannt (kein 0-Auffüllen). Jede Komponente trägt ihr per_100g-Profil mit, damit
+// ein Topf auch ohne Katalog neu gerechnet werden kann.
+const MACRO_KEYS = ["kcal", "protein", "carbs", "fat"];
+
+// Katalogeintrag → flaches Profil pro 100 g (Makros + Mikros; fiber → fiber_g).
+export function ingredientProfile(item) {
+  const m = item?.macros || {};
+  const micros = { ...(item?.micros || {}) };
+  if (m.fiber != null && micros.fiber_g == null) micros.fiber_g = m.fiber;
+  const prof = {};
+  for (const k of MACRO_KEYS) prof[k] = Number(m[k]) || 0;
+  for (const [k, v] of Object.entries(micros)) if (v != null && Number.isFinite(Number(v))) prof[k] = Number(v);
+  return prof;
+}
+
+export function rowFromIngredient(item, amount = "") {
+  return { ingredient_id: item.id, name: item.name, amount, per_100g: ingredientProfile(item), source: item.source || "catalog" };
+}
+
+// Zeilen {ingredient_id, name, amount (Gramm), per_100g, source} → { macros, extras:{micros, micros_meta, components} }; null ohne gültige Zeile.
+export function potFromRows(rows, now = new Date()) {
+  const valid = (rows || []).filter((r) => r.per_100g && Number(r.amount) > 0);
+  if (!valid.length) return null;
+  const totals = {};
+  const components = valid.map((r) => {
+    const grams = Number(r.amount);
+    const f = grams / 100;
+    for (const [k, v] of Object.entries(r.per_100g)) totals[k] = (totals[k] || 0) + v * f;
+    return {
+      name: r.name, ingredient_id: r.ingredient_id, qty_text: `${grams} g`, amount_g: r1(grams),
+      ...Object.fromEntries(MACRO_KEYS.map((k) => [k, r1((r.per_100g[k] || 0) * f)])),
+      per_100g: r.per_100g, micros_source: r.source || "catalog",
+    };
+  });
+  const micros = Object.fromEntries(Object.entries(totals).filter(([k]) => !MACRO_KEYS.includes(k)).map(([k, v]) => [k, Math.round(v * 1e4) / 1e4]));
+  return {
+    macros: { kcal: Math.round(totals.kcal || 0), protein: r1(totals.protein || 0), carbs: r1(totals.carbs || 0), fat: r1(totals.fat || 0) },
+    extras: {
+      micros,
+      micros_meta: {
+        source: "ingredient_catalog", method: "ingredients_sum", reference_grams: r1(valid.reduce((s, r) => s + Number(r.amount), 0)),
+        scaling_factor: 1, resolved_at: now.toISOString(), ingredient_ids: valid.map((r) => r.ingredient_id),
+      },
+      components,
+    },
+  };
+}
+
+// Gespeicherte Komponenten (mit per_100g) → Formularzeilen; Komponenten ohne Profil (KI-Schätzung/Altbestand) fallen weg.
+export function rowsFromComponents(components) {
+  return (components || []).filter((c) => c.ingredient_id && c.per_100g && c.amount_g > 0)
+    .map((c) => ({ ingredient_id: c.ingredient_id, name: c.name, amount: String(c.amount_g), per_100g: c.per_100g, source: c.micros_source || "catalog" }));
+}
+
+export const ingredientsText = (rows) => (rows || []).filter((r) => Number(r.amount) > 0).map((r) => `${Number(r.amount)} g ${r.name}`).join(", ");
