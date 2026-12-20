@@ -296,7 +296,11 @@ async function postActionToken(fn, token) {
 async function handleQuickYes(data) {
   const items = Array.isArray(data.due_items) ? data.due_items : []
   const dateStr = data.date || new Date().toISOString().slice(0, 10)
-  if (IS_CLOUD && data.action_token && (await postActionToken('quickLogByToken', data.action_token).catch(() => false))) {
+  if (
+    IS_CLOUD &&
+    data.action_token &&
+    (await postActionToken('quickLogByToken', data.action_token).catch(() => false))
+  ) {
     const names = items.map((item) => item.name).join(', ') || 'Supplements'
     return self.registration.showNotification('Erledigt ✓', {
       body: `${names} eingetragen.`,
