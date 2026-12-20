@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-20T17:24:03+00:00",
+  "generated_at": "2026-12-20T17:53:19+00:00",
   "repo": "Vital-OS/fuel-dev",
   "meta": {
    "name": "fuel-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fuel-dev",
-   "pushed_at": "2026-12-20T17:23:36Z",
+   "pushed_at": "2026-12-20T17:52:54Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fuel-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "3eddb52 2026-12-20T18:23:31+01:00"
+   "master_head": "f17a643 2026-12-20T18:52:47+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "3eddb52c1fc1ab86aa77a3f2d2d311e11bbd8747"
+   "sha": "f17a6437ddd07226ba0a49689d2c7fed1f272ecf"
   },
   "commits": [
+   {
+    "sha": "f17a643",
+    "date": "2026-12-20T18:52:47+01:00",
+    "author": "nimmsel23",
+    "subject": "feat(pots): Töpfe aus Zutaten — Katalog (Firestore knowledge/ingredients) mit Gramm-Zeilen, Live-Makros+Mikros ohne KI, Kochtag auch beim Bearbeiten, Erdäpfel-Einträge (#106)"
+   },
    {
     "sha": "3eddb52",
     "date": "2026-12-20T18:23:31+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-12-18T10:55:36+01:00",
     "author": "nimmsel23",
     "subject": "feat(scanner): Barcode-Suche offline in Warteschlange, Nachholen mit Bestätigung"
-   },
-   {
-    "sha": "fc3fe95",
-    "date": "2026-12-18T10:50:12+01:00",
-    "author": "nimmsel23",
-    "subject": "fix(pots): Tageslog-Abfrage offline begrenzen, Warteschlange blockiert nicht mehr"
    }
   ],
   "activity": [
@@ -229,19 +229,19 @@
    },
    {
     "day": "2026-12-20",
-    "n": 7
+    "n": 8
    }
   ],
   "workflows": [
    {
-    "name": "Check (Fuel)",
+    "name": "Live Deploy (Fuel Mini-Apps je Tab)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
+    "status": "queued",
     "conclusion": null,
-    "created_at": "2026-12-20T17:23:38Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50656292410",
-    "sha": "3eddb52"
+    "created_at": "2026-12-20T17:52:57Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50659420591",
+    "sha": "f17a643"
    },
    {
     "name": "Live Deploy (Fuel master)",
@@ -249,9 +249,19 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-20T17:23:38Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50656292308",
-    "sha": "3eddb52"
+    "created_at": "2026-12-20T17:52:57Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50659420520",
+    "sha": "f17a643"
+   },
+   {
+    "name": "Check (Fuel)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-20T17:52:57Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50659420458",
+    "sha": "f17a643"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -259,19 +269,9 @@
     "event": "workflow_run",
     "status": "completed",
     "conclusion": "skipped",
-    "created_at": "2026-12-20T17:19:32Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50655848870",
-    "sha": "5e9daef"
-   },
-   {
-    "name": "Live Deploy (Fuel Mini-Apps je Tab)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-20T17:01:34Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50653924004",
-    "sha": "6e703a0"
+    "created_at": "2026-12-20T17:24:39Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50656403606",
+    "sha": "3eddb52"
    },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
