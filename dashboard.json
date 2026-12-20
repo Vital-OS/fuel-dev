@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-20T17:14:23+00:00",
+  "generated_at": "2026-12-20T17:19:12+00:00",
   "repo": "Vital-OS/fuel-dev",
   "meta": {
    "name": "fuel-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fuel-dev",
-   "pushed_at": "2026-12-20T17:13:58Z",
+   "pushed_at": "2026-12-20T17:18:48Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fuel-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "28a74ab 2026-12-20T18:13:52+01:00"
+   "master_head": "5e9daef 2026-12-20T18:18:42+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "28a74aba96b0de23450ba39560a1ca8956844f02"
+   "sha": "5e9daeff1c66f92abc481445381936a17708ce0d"
   },
   "commits": [
+   {
+    "sha": "5e9daef",
+    "date": "2026-12-20T18:18:42+01:00",
+    "author": "nimmsel23",
+    "subject": "feat(catalog): Ja! Natürlich Bio-Goldhirse (Etikett + MVT-Mikros), Clever-Parboiled-Mikros aufgefüllt, kcal-Fix Basmati/Jasmin (refs #106)"
+   },
    {
     "sha": "28a74ab",
     "date": "2026-12-20T18:13:52+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-12-18T10:49:43+01:00",
     "author": "nimmsel23",
     "subject": "fix(pots): Offline-Hinweis an Firestore-Cache angleichen"
-   },
-   {
-    "sha": "53a0e0c",
-    "date": "2026-12-18T10:49:13+01:00",
-    "author": "nimmsel23",
-    "subject": "fix(pots): Warteschlange aufräumen, Offline-Hinweis präzisieren; TODO-Stand korrigiert"
    }
   ],
   "activity": [
@@ -229,29 +229,29 @@
    },
    {
     "day": "2026-12-20",
-    "n": 5
+    "n": 6
    }
   ],
   "workflows": [
-   {
-    "name": "Live Deploy (Fuel master)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-20T17:14:01Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50655243829",
-    "sha": "28a74ab"
-   },
    {
     "name": "Check (Fuel)",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-20T17:14:01Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50655243811",
-    "sha": "28a74ab"
+    "created_at": "2026-12-20T17:18:50Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50655772047",
+    "sha": "5e9daef"
+   },
+   {
+    "name": "Live Deploy (Fuel master)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-20T17:18:50Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50655772008",
+    "sha": "5e9daef"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -259,9 +259,9 @@
     "event": "workflow_run",
     "status": "completed",
     "conclusion": "skipped",
-    "created_at": "2026-12-20T17:02:23Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50654016218",
-    "sha": "6e703a0"
+    "created_at": "2026-12-20T17:14:39Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50655309950",
+    "sha": "28a74ab"
    },
    {
     "name": "Live Deploy (Fuel Mini-Apps je Tab)",
