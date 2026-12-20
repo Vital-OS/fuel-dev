@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-20T17:53:19+00:00",
+  "generated_at": "2026-12-20T20:05:26+00:00",
   "repo": "Vital-OS/fuel-dev",
   "meta": {
    "name": "fuel-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fuel-dev",
-   "pushed_at": "2026-12-20T17:52:54Z",
+   "pushed_at": "2026-12-20T20:04:54Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fuel-dev/"
@@ -18,13 +18,31 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "f17a643 2026-12-20T18:52:47+01:00"
+   "master_head": "29d4c77 2026-12-20T21:04:23+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "f17a6437ddd07226ba0a49689d2c7fed1f272ecf"
+   "sha": "29d4c777f8930e4de34512597bbc3b37ccc1a935"
   },
   "commits": [
+   {
+    "sha": "29d4c77",
+    "date": "2026-12-20T21:04:23+01:00",
+    "author": "nimmsel23",
+    "subject": "fix(start): Schnelleinstieg nur beim App-Start ohne #tab im Hash, kein Rücksprung bei geöffnetem Tab"
+   },
+   {
+    "sha": "fa29033",
+    "date": "2026-12-20T21:03:50+01:00",
+    "author": "nimmsel23",
+    "subject": "chore: portal.mjs Stand übernehmen"
+   },
+   {
+    "sha": "c0d27a6",
+    "date": "2026-12-20T19:38:21+01:00",
+    "author": "nimmsel23",
+    "subject": "docs: auto-update NEXT.md (pre-compact)"
+   },
    {
     "sha": "f17a643",
     "date": "2026-12-20T18:52:47+01:00",
@@ -126,24 +144,6 @@
     "date": "2026-12-18T11:01:29+01:00",
     "author": "nimmsel23",
     "subject": "feat(kitchen): Vorrat-Schnellerfassung offline in Warteschlange, bei Netz direkt übernehmen"
-   },
-   {
-    "sha": "83b7efa",
-    "date": "2026-12-18T10:57:15+01:00",
-    "author": "nimmsel23",
-    "subject": "feat(scanner): Nachholen ohne manuellen Klick, Buttons durch Status ersetzt"
-   },
-   {
-    "sha": "fdcdeb8",
-    "date": "2026-12-18T10:56:00+01:00",
-    "author": "nimmsel23",
-    "subject": "feat(scanner): wartende KI-Fotos bei Netz automatisch analysieren"
-   },
-   {
-    "sha": "8db078b",
-    "date": "2026-12-18T10:55:36+01:00",
-    "author": "nimmsel23",
-    "subject": "feat(scanner): Barcode-Suche offline in Warteschlange, Nachholen mit Bestätigung"
    }
   ],
   "activity": [
@@ -229,29 +229,19 @@
    },
    {
     "day": "2026-12-20",
-    "n": 8
+    "n": 11
    }
   ],
   "workflows": [
-   {
-    "name": "Live Deploy (Fuel Mini-Apps je Tab)",
-    "branch": "master",
-    "event": "push",
-    "status": "queued",
-    "conclusion": null,
-    "created_at": "2026-12-20T17:52:57Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50659420591",
-    "sha": "f17a643"
-   },
    {
     "name": "Live Deploy (Fuel master)",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-20T17:52:57Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50659420520",
-    "sha": "f17a643"
+    "created_at": "2026-12-20T20:04:56Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50673466154",
+    "sha": "29d4c77"
    },
    {
     "name": "Check (Fuel)",
@@ -259,19 +249,19 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-20T17:52:57Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50659420458",
-    "sha": "f17a643"
+    "created_at": "2026-12-20T20:04:56Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50673466146",
+    "sha": "29d4c77"
    },
    {
-    "name": "Org-Bot (PR anlegen & mergen)",
+    "name": "Live Deploy (Fuel Mini-Apps je Tab)",
     "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-20T17:24:39Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50656403606",
-    "sha": "3eddb52"
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-20T20:04:56Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50673466137",
+    "sha": "29d4c77"
    },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
@@ -279,29 +269,19 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-20T16:05:38Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50647934876",
-    "sha": "bdc352e"
-   },
-   {
-    "name": "Check (Fuel)",
-    "branch": "dependabot/npm_and_yarn/functions/semver-7.8.6",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-16T23:42:39Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49934228579",
-    "sha": "77ef63c"
+    "created_at": "2026-12-20T20:01:14Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50673065034",
+    "sha": "f17a643"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "dependabot/npm_and_yarn/functions/semver-7.8.6",
-    "event": "pull_request_target",
+    "branch": "master",
+    "event": "schedule",
     "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-16T23:42:38Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49934226399",
-    "sha": "77ef63c"
+    "conclusion": "success",
+    "created_at": "2026-12-20T18:52:39Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50665840708",
+    "sha": "f17a643"
    }
   ],
   "issues": [
