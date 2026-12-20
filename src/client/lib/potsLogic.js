@@ -33,20 +33,6 @@ export function cookAgainInput(pot, percent, today) {
   };
 }
 
-// Zuletzt gekochte Gerichte, je Name nur der jüngste Topf (Liste ist nach Kochtag absteigend) — Basis für „Nochmal kochen“ ohne Aufklappen.
-export function recentDishes(pots, limit = 3) {
-  const seen = new Set();
-  const out = [];
-  for (const pot of pots || []) {
-    const key = String(pot.name || "").trim().toLowerCase();
-    if (!key || seen.has(key)) continue;
-    seen.add(key);
-    out.push(pot);
-    if (out.length >= limit) break;
-  }
-  return out;
-}
-
 // Töpfe: ein gekochtes Gericht (ganzer Topf) + je Tag der gegessene Anteil.
 //   pot = { id, name, cooked_on: "YYYY-MM-DD", macros: {kcal,protein,carbs,fat}, micros?, micros_meta?, components?,
 //           days: { "YYYY-MM-DD": { fraction: 0..1, meal_id } } }
@@ -148,8 +134,9 @@ export function loggedAtFor(date, today, now = new Date()) {
 
 // Topf bearbeiten: Name/Zutaten/Gesamtwerte übernehmen. Kommt eine neue KI-Schätzung (`extras`), ersetzt sie Mikros/Zutaten;
 // ohne sie werden vorhandene Mikros mit dem kcal-Verhältnis mitskaliert (wie der Katalog es bei geänderten Portionen tut).
-export function applyPotEdit(pot, { name, ingredients, macros, extras }) {
+export function applyPotEdit(pot, { name, ingredients, macros, extras, cooked_on }) {
   const next = { ...pot, name: String(name).trim(), ingredients: String(ingredients || "").trim(), macros };
+  if (cooked_on) next.cooked_on = cooked_on;
   if (extras) {
     next.micros = extras.micros;
     next.micros_meta = extras.micros_meta;

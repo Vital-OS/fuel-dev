@@ -13,11 +13,11 @@ const FIRST_CHOICES = [{ value: 0, label: "noch nichts" }, ...PRESETS.filter((p)
 // Anlegen (ohne `initial`) und Bearbeiten (`initial` = bestehender Topf: kein Kochtag, kein Erst-Anteil).
 const str = (v) => (v == null ? "" : String(Math.round(v * 10) / 10));
 
-export default function PotForm({ initial = null, onSubmit, onCancel }) {
+export default function PotForm({ initial = null, defaultDate = null, onSubmit, onCancel }) {
   const editing = !!initial;
   const [name, setName] = useState(initial?.name || "");
   const [ingredients, setIngredients] = useState(initial?.ingredients || "");
-  const [cookedOn, setCookedOn] = useState(initial?.cooked_on || todayISO());
+  const [cookedOn, setCookedOn] = useState(initial?.cooked_on || defaultDate || todayISO());
   const [macros, setMacros] = useState({ kcal: str(initial?.macros?.kcal), protein: str(initial?.macros?.protein), carbs: str(initial?.macros?.carbs), fat: str(initial?.macros?.fat) });
   const [extras, setExtras] = useState(null); // micros / micros_meta / components aus der KI-Schätzung
   const [first, setFirst] = useState(0);

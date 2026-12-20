@@ -96,7 +96,7 @@ function DayNode({ pot, date, today, onSet, isCooked }) {
   );
 }
 
-export default function PotCard({ pot, onSetDay, onUpdate, onDelete, onCookAgain }) {
+export default function PotCard({ pot, onSetDay, onUpdate, onDelete, onCookAgain, cookDate }) {
   const today = todayISO();
   const [editing, setEditing] = useState(false);
   const [cookOpen, setCookOpen] = useState(false);
@@ -109,7 +109,7 @@ export default function PotCard({ pot, onSetDay, onUpdate, onDelete, onCookAgain
   const rest = remainingFraction(pot);
   const finished = isFinished(pot);
   const slots = daySlots(pot, today, extraDays);
-  const again = cookAgainInput(pot, cookPct, today);
+  const again = cookAgainInput(pot, cookPct, cookDate || today);
 
   async function cookNow() {
     setCooking(true);
@@ -170,7 +170,7 @@ export default function PotCard({ pot, onSetDay, onUpdate, onDelete, onCookAgain
             <span>{COOK_AGAIN.min} %</span><span>100 % = wie beim letzten Mal</span><span>{COOK_AGAIN.max} %</span>
           </div>
           <div className="mt-3 flex flex-wrap items-center gap-1.5">
-            <span className="text-xs text-slate-400">Heute gleich gegessen:</span>
+            <span className="text-xs text-slate-400">Gleich gegessen:</span>
             {[...PRESETS.filter((p) => p.value !== 0.75 && p.value !== 2 / 3), { value: 1, label: "Alles" }].map((p) => (
               <button key={p.label} type="button" onClick={() => setEatNow(eatNow === p.value ? 0 : p.value)}
                 className={twMerge(
@@ -188,7 +188,7 @@ export default function PotCard({ pot, onSetDay, onUpdate, onDelete, onCookAgain
             </button>
             <button type="button" onClick={cookNow} disabled={cooking}
               className="rounded-xl bg-orange-400 px-3 py-2 text-sm font-semibold text-slate-950 transition hover:bg-orange-300 disabled:opacity-50">
-              {cooking ? "Lege an…" : "Heute als neuer Topf"}
+              {cooking ? "Lege an…" : (cookDate && cookDate !== today ? `Am ${cookDate.split("-").reverse().slice(0, 2).join(".")}. als neuer Topf` : "Heute als neuer Topf")}
             </button>
           </div>
         </div>

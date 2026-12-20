@@ -147,6 +147,8 @@ export function usePotActions() {
     if (!pot) return;
     setError(null);
     const next = applyPotEdit(pot, input);
+    // Kochtag geändert: der Eintrag vom alten Kochtag (z. B. „gleich gegessen“) zieht mit auf den neuen Tag um.
+    const moved = next.cooked_on !== pot.cooked_on ? pot.days?.[pot.cooked_on] : null;
     replacePot(qc, next);
     try {
       await enqueue(potId, async () => {
@@ -157,6 +159,10 @@ export function usePotActions() {
     } catch (e) {
       fail()(e);
       throw e;
+    }
+    if (moved) {
+      await setDay(potId, pot.cooked_on, 0);
+      await setDay(potId, next.cooked_on, moved.fraction);
     }
   }
 
