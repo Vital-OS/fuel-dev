@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-20T10:22:10+00:00",
+  "generated_at": "2026-12-20T14:28:12+00:00",
   "repo": "Vital-OS/fuel-dev",
   "meta": {
    "name": "fuel-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fuel-dev",
-   "pushed_at": "2026-12-19T10:16:20Z",
+   "pushed_at": "2026-12-20T14:27:47Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fuel-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 79,
+   "dev_behind": 80,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "6234bb4 2026-11-29T18:20:23+01:00",
-   "master_head": "b62beb8 2026-12-18T12:02:26+01:00"
+   "master_head": "84fb4db 2026-12-20T15:27:42+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "b62beb877114d7d99debfccf4d3a0c9a696d574a"
+   "sha": "84fb4dbbff9d22c00f1feaf2baeb44d90dad88c0"
   },
   "commits": [
+   {
+    "sha": "84fb4db",
+    "date": "2026-12-20T15:27:42+01:00",
+    "author": "nimmsel23",
+    "subject": "feat(pots): Nochmal kochen mit Schnellwahl (letzte Gerichte) und Gleich-essen-Anteil"
+   },
    {
     "sha": "b62beb8",
     "date": "2026-12-18T12:02:26+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-15T14:52:51+01:00",
     "author": "nimmsel23",
     "subject": "chore(dev): Vite auf 5173 und Fuel-Preview aus deploy.sh"
-   },
-   {
-    "sha": "217c6a7",
-    "date": "2026-12-14T06:20:43Z",
-    "author": "vitalos-org-bot[bot]",
-    "subject": "fix(ci): protobufjs ^7.6.6 im Runtime-Lockfile erzwingen (#101)"
    }
   ],
   "activity": [
@@ -233,10 +233,50 @@
    },
    {
     "day": "2026-12-20",
-    "n": 0
+    "n": 1
    }
   ],
   "workflows": [
+   {
+    "name": "Check (Fuel)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-20T14:27:49Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50637438378",
+    "sha": "84fb4db"
+   },
+   {
+    "name": "Live Deploy (Fuel master)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-20T14:27:49Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50637438366",
+    "sha": "84fb4db"
+   },
+   {
+    "name": "Live Deploy (Fuel Mini-Apps je Tab)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-20T14:27:49Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50637438359",
+    "sha": "84fb4db"
+   },
+   {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-20T10:45:25Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50615065367",
+    "sha": "b62beb8"
+   },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
@@ -245,46 +285,6 @@
     "conclusion": "success",
     "created_at": "2026-12-20T08:15:04Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50600697514",
-    "sha": "b62beb8"
-   },
-   {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-20T04:51:12Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50582855814",
-    "sha": "b62beb8"
-   },
-   {
-    "name": "Live Deploy (Fuel master)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-18T11:03:41Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50281880608",
-    "sha": "b62beb8"
-   },
-   {
-    "name": "Live Deploy (Fuel Mini-Apps je Tab)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-18T11:03:41Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50281880599",
-    "sha": "b62beb8"
-   },
-   {
-    "name": "Check (Fuel)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-18T11:03:41Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50281880561",
     "sha": "b62beb8"
    },
    {
@@ -336,16 +336,6 @@
     "created_at": "2026-12-14T06:25:40Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49226900879",
     "sha": "7ffa38a"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/ci-fix-fuel-dev-protobufjs-runtime",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-14T06:20:50Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/49226261922",
-    "sha": "4c2763e"
    }
   ],
   "issues": [
@@ -580,14 +570,8 @@
   }
  },
  "assessment": {
-  "status": "red",
+  "status": "yellow",
   "signals": [
-   {
-    "level": "red",
-    "key": "ci:Check (Fuel):master",
-    "text": "„Check (Fuel)“ auf master ist rot (failure, b62beb8)",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50281880561"
-   },
    {
     "level": "yellow",
     "key": "pr:97",
