@@ -11,6 +11,13 @@
 Aktive Arbeitsliste (max. 5 Punkte).
 
 
+## 2026-12-20
+
+- [ ] Töpfe-UI im Browser abnehmen (vos-fuel.web.app): Zutaten-Zeilen mit Live-Makros/Mikros, Kochtag/Header-Datum, „Nochmal kochen" + Gleich-essen; zugehörige Mikros eines echten Reis-Eier-/Goldhirse-Topfs gegenprüfen (#106).
+- [ ] #106 offen: Neuberechnung beim Ändern der Gramm eines bestehenden Topfs und Erdäpfel-Schalenanteil laut `docs/ZUTATEN-DB-TEST.md` §7 nicht vollständig geprüft.
+- [ ] `~/dev/coach-dev`: Codex-Branch mit 5 fremden Commits (nicht auf master) ungeprüft; `master` wurde nur hineingemergt.
+- [ ] Roter Lauf „Product shared-source preparation" im Meta-Repo `vitalos`, Ursache nicht geprüft.
+
 ## 2026-12-09
 
 - [ ] Fiber-Tendenz: Branch `vibe/fiber-tendency` fertig (P1 App-Pfad: Heuristik + Tendenz-Pfeil Log-Tab/Dashboard + Vertex-/Foto-Prompt + Mikros-Aggregation; 208/208 Unit-Tests, build:cloud + Solo-Mikros grün) — wartet auf Parent-Push/PR gegen master. Gehört zusammen mit der DACH-SOT-Änderung im Backend-Monorepo (Branch `vibe/fiber-tendency`, dach.mjs fiber_g) und coach-dev `vibe/fiber-backend` (Python-CLI-Gemini); Befehle im Handoff /tmp/fiber-tendency-handoff.md. Worktree- Build- Symlink `~/.vibe/worktrees/backend/fuel` → fiber-dach-sot bleibt nötig, bis der SOT-Merge durch ist.
