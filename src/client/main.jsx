@@ -75,6 +75,10 @@ function applyHashToStore() {
 
 if (typeof window !== "undefined") applyHashToStore();
 
+// Schnelleinstieg (Frontdoor) erscheint nur beim App-Start ohne Tab im URL-Hash.
+// Wer mit #tab/… (z. B. #pots/today) startet bzw. neu lädt, bleibt in diesem Tab.
+const STARTED_WITH_TAB = typeof window !== "undefined" && !!parseHashState().tab;
+
 if (typeof window !== "undefined") {
   window.fuelDebug = {
     version: "3.0.0",
@@ -92,7 +96,7 @@ function App() {
   const [authReady, setAuthReady] = React.useState(false);
   const frontdoor = useSettings((s) => s.frontdoor);
   const frontdoorResolved = useApp((s) => s.frontdoorResolved);
-  const [frontdoorOpen, setFrontdoorOpen] = React.useState(true);
+  const [frontdoorOpen, setFrontdoorOpen] = React.useState(!STARTED_WITH_TAB);
   const isCloud = isCloudRuntime();
   const isClientBuild = import.meta.env.VITE_APP_MODE === "client";
   const isCloudFrontend = isCloud || isClientBuild;
@@ -190,14 +194,18 @@ function App() {
     return () => window.removeEventListener("hashchange", handleHashChange);
   }, [setActiveDate, setActiveTab]);
 
+  // Solange der Schnelleinstieg (bzw. Login/Laden davor) offen ist, keinen Tab in den
+  // Hash schreiben — sonst würde ein Reload den Schnelleinstieg überspringen.
+  const hashSyncEnabled = !frontdoorOpen
+    || (authReady && (!isCloudFrontend || (!!user && frontdoorResolved)) && !getFrontdoor(frontdoor)?.View);
   React.useEffect(() => {
-    if (activeTab) {
+    if (activeTab && hashSyncEnabled) {
       const nextHash = buildHashState(activeTab, activeDate);
       if (window.location.hash !== nextHash) {
         window.location.hash = nextHash;
       }
     }
-  }, [activeDate, activeTab]);
+  }, [activeDate, activeTab, hashSyncEnabled]);
 
   const { nutrition, sup, suppCatalog, suppLog, journal, macroTrend, nutritionError, reloadNutrition } = useAppData(activeDate);
 
