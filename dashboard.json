@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-20T17:19:12+00:00",
+  "generated_at": "2026-12-20T17:24:03+00:00",
   "repo": "Vital-OS/fuel-dev",
   "meta": {
    "name": "fuel-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fuel-dev",
-   "pushed_at": "2026-12-20T17:18:48Z",
+   "pushed_at": "2026-12-20T17:23:36Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fuel-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "5e9daef 2026-12-20T18:18:42+01:00"
+   "master_head": "3eddb52 2026-12-20T18:23:31+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "5e9daeff1c66f92abc481445381936a17708ce0d"
+   "sha": "3eddb52c1fc1ab86aa77a3f2d2d311e11bbd8747"
   },
   "commits": [
+   {
+    "sha": "3eddb52",
+    "date": "2026-12-20T18:23:31+01:00",
+    "author": "nimmsel23",
+    "subject": "docs: Clever Parboiled vs Ja! Natürlich Goldhirse (Makros+Mikros), Umsetzungsstand #106"
+   },
    {
     "sha": "5e9daef",
     "date": "2026-12-20T18:18:42+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-12-18T10:50:12+01:00",
     "author": "nimmsel23",
     "subject": "fix(pots): Tageslog-Abfrage offline begrenzen, Warteschlange blockiert nicht mehr"
-   },
-   {
-    "sha": "074c38e",
-    "date": "2026-12-18T10:49:43+01:00",
-    "author": "nimmsel23",
-    "subject": "fix(pots): Offline-Hinweis an Firestore-Cache angleichen"
    }
   ],
   "activity": [
@@ -229,7 +229,7 @@
    },
    {
     "day": "2026-12-20",
-    "n": 6
+    "n": 7
    }
   ],
   "workflows": [
@@ -239,9 +239,9 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-20T17:18:50Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50655772047",
-    "sha": "5e9daef"
+    "created_at": "2026-12-20T17:23:38Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50656292410",
+    "sha": "3eddb52"
    },
    {
     "name": "Live Deploy (Fuel master)",
@@ -249,9 +249,9 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-20T17:18:50Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50655772008",
-    "sha": "5e9daef"
+    "created_at": "2026-12-20T17:23:38Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50656292308",
+    "sha": "3eddb52"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -259,9 +259,9 @@
     "event": "workflow_run",
     "status": "completed",
     "conclusion": "skipped",
-    "created_at": "2026-12-20T17:14:39Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50655309950",
-    "sha": "28a74ab"
+    "created_at": "2026-12-20T17:19:32Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50655848870",
+    "sha": "5e9daef"
    },
    {
     "name": "Live Deploy (Fuel Mini-Apps je Tab)",
@@ -309,7 +309,7 @@
     "number": 106,
     "title": "Töpfe aus Zutaten (Katalog pro 100 g): Makros+Mikros ohne KI, Neuberechnung je Zutat",
     "created_at": "2026-12-20T17:10:56Z",
-    "updated_at": "2026-12-20T17:10:56Z",
+    "updated_at": "2026-12-20T17:23:43Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/fuel-dev/issues/106",
     "author": "nimmdaniel"
