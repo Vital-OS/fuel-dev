@@ -254,16 +254,9 @@ Gradle-Daemons nach dem Build stoppen: `cd android && ./gradlew --stop`
 
 **24h-Preview (`deploy:preview`):** `scripts/deploy-preview.mjs` deployt einen Preview-Channel (24h gültig) und schickt den Link per Telegram (`@aos_fitness_bot`, Creds aus `~/.env/fitness.env`). Läuft lokal; denselben Preview baut bei `dev`-Push auch die CI (`.github/workflows/preview-dev.yml`, **nackter Checkout dieses Repos** — kein vitalos-Meta-Repo, keine Submodule, `target: client`). Das geht, seit Fuel **keine Imports aus Nachbar-Repos** mehr hat (2026-10-26: Journal-Tab entfernt, `useSwipeToDismiss` als eigene Kopie in `src/client/hooks/`, toter `lib/db/index.js`/`@fitness-db`-Re-Export und alle Sibling-Aliase aus den Vite-Configs entfernt, `preserveSymlinks` weg). Neue Cross-Repo-Imports nicht wieder einführen — sonst bricht der Standalone-Build (Test: Repo ohne Nachbarn kopieren, `pnpm install --frozen-lockfile && pnpm run build:cloud && pnpm run build:local`). Deaktivierte CI-Workflows liegen in `.github/workflows.disabled/`.
 
-### Branch-Modell (dev / master)
+### Branch-Modell (trunk-basiert, nur `master`)
 
-`~/fuel-dev` und `~/vitalos/fuel-dev` sind **dasselbe Git-Repo** (geteilte Git-DB unter `~/vitalos/.git/modules/fuel-dev`):
-
-| Checkout | Branch | Rolle |
-|---|---|---|
-| `~/fuel-dev` (home, Worktree) | `dev` | Entwicklung — hier wird committet |
-| `~/vitalos/fuel-dev` (Submodule des vitalos-Superprojekts) | `master` | Produktions-Stand |
-
-Flow: auf `dev` entwickeln → `pnpm run deploy:preview` (24h-Link testen) → wenn OK, Merge `dev` → `master` → `pnpm run deploy:cloud`. Beide Branches liegen auf GitHub (`dev` seit 2026-07-05 gepusht — davor existierte er nur lokal, daher der Eindruck „kein dev-Zweig").
+Seit 2026-11-30 (vos#187) gibt es **keinen `dev`-Branch** mehr. `master` ist der einzige Hauptbranch und Standalone-Prod (Live-Deploy per CI). Arbeit auf kurzlebigen Branches bzw. `git worktree` (`~/.worktrees/<agent>/<task>`), danach nach `master` mergen; Preview-Link per `pnpm run deploy:preview` oder PR-Preview. `~/vitalos/fuel-dev` (Submodul) und `~/dev/fuel-dev` teilen die Git-DB unter `~/vitalos/.git/modules/fuel-dev`.
 
 ---
 
