@@ -102,6 +102,7 @@ export default function PotCard({ pot, onSetDay, onUpdate, onDelete, onCookAgain
   const [cookOpen, setCookOpen] = useState(false);
   const [cookPct, setCookPct] = useState(COOK_AGAIN.default);
   const [cooking, setCooking] = useState(false);
+  const [eatNow, setEatNow] = useState(0); // Anteil, der heute gleich gegessen wird (0 = noch nichts)
   const [extraDays, setExtraDays] = useState([]);
   const [addDate, setAddDate] = useState("");
   const eaten = eatenFraction(pot);
@@ -113,9 +114,10 @@ export default function PotCard({ pot, onSetDay, onUpdate, onDelete, onCookAgain
   async function cookNow() {
     setCooking(true);
     try {
-      await onCookAgain(again);
+      await onCookAgain(again, eatNow);
       setCookOpen(false);
       setCookPct(COOK_AGAIN.default);
+      setEatNow(0);
     } catch {
       // Fehlertext kommt aus usePotActions (Banner in PotsView); Regler bleibt offen zum Nachversuchen.
     } finally {
@@ -167,8 +169,20 @@ export default function PotCard({ pot, onSetDay, onUpdate, onDelete, onCookAgain
           <div className="mt-1 flex justify-between text-[10.5px] text-slate-500">
             <span>{COOK_AGAIN.min} %</span><span>100 % = wie beim letzten Mal</span><span>{COOK_AGAIN.max} %</span>
           </div>
+          <div className="mt-3 flex flex-wrap items-center gap-1.5">
+            <span className="text-xs text-slate-400">Heute gleich gegessen:</span>
+            {[...PRESETS.filter((p) => p.value !== 0.75 && p.value !== 2 / 3), { value: 1, label: "Alles" }].map((p) => (
+              <button key={p.label} type="button" onClick={() => setEatNow(eatNow === p.value ? 0 : p.value)}
+                className={twMerge(
+                  "min-h-9 min-w-[2.5rem] rounded-lg border px-2.5 py-1.5 text-sm font-semibold tabular-nums transition",
+                  eatNow === p.value ? "border-orange-400/60 bg-orange-400/20 text-orange-200" : "border-white/10 text-slate-300 hover:bg-white/10",
+                )}>
+                {p.label}
+              </button>
+            ))}
+          </div>
           <div className="mt-3 flex items-center justify-end gap-2">
-            <button type="button" onClick={() => { setCookOpen(false); setCookPct(COOK_AGAIN.default); }} disabled={cooking}
+            <button type="button" onClick={() => { setCookOpen(false); setCookPct(COOK_AGAIN.default); setEatNow(0); }} disabled={cooking}
               className="rounded-xl border border-white/10 px-3 py-2 text-sm text-slate-300 transition hover:bg-white/10 disabled:opacity-50">
               Abbrechen
             </button>

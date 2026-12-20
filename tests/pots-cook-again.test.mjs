@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { cookAgainInput, COOK_AGAIN } from '../src/client/lib/potsLogic.js';
+import { cookAgainInput, COOK_AGAIN, recentDishes } from '../src/client/lib/potsLogic.js';
 
 const reis = {
   id: 'p1', name: 'Reis mit Eiern', ingredients: '500 g Reis, 5 Eier',
@@ -30,4 +30,13 @@ test('Grenzen des Reglers sind 25–200 %', () => {
   assert.equal(COOK_AGAIN.max, 200);
   assert.equal(cookAgainInput(reis, 200, '2026-12-18').macros.kcal, 2000);
   assert.throws(() => cookAgainInput(reis, 0, '2026-12-18'));
+});
+
+test('recentDishes: je Gericht nur der jüngste Topf, begrenzt', () => {
+  const pots = [
+    { id: 'a', name: 'Reis mit Eiern' }, { id: 'b', name: 'reis mit eiern ' },
+    { id: 'c', name: 'Linsen' }, { id: 'd', name: 'Chili' }, { id: 'e', name: 'Suppe' },
+  ];
+  assert.deepEqual(recentDishes(pots, 3).map((p) => p.id), ['a', 'c', 'd']);
+  assert.deepEqual(recentDishes([], 3), []);
 });

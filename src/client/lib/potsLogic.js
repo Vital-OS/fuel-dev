@@ -33,6 +33,20 @@ export function cookAgainInput(pot, percent, today) {
   };
 }
 
+// Zuletzt gekochte Gerichte, je Name nur der jüngste Topf (Liste ist nach Kochtag absteigend) — Basis für „Nochmal kochen“ ohne Aufklappen.
+export function recentDishes(pots, limit = 3) {
+  const seen = new Set();
+  const out = [];
+  for (const pot of pots || []) {
+    const key = String(pot.name || "").trim().toLowerCase();
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    out.push(pot);
+    if (out.length >= limit) break;
+  }
+  return out;
+}
+
 // Töpfe: ein gekochtes Gericht (ganzer Topf) + je Tag der gegessene Anteil.
 //   pot = { id, name, cooked_on: "YYYY-MM-DD", macros: {kcal,protein,carbs,fat}, micros?, micros_meta?, components?,
 //           days: { "YYYY-MM-DD": { fraction: 0..1, meal_id } } }
