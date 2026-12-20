@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-20T15:23:23+00:00",
+  "generated_at": "2026-12-20T17:02:11+00:00",
   "repo": "Vital-OS/fuel-dev",
   "meta": {
    "name": "fuel-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fuel-dev",
-   "pushed_at": "2026-12-20T15:22:57Z",
+   "pushed_at": "2026-12-20T17:01:32Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fuel-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "bdc352e 2026-12-20T16:22:54+01:00"
+   "master_head": "6e703a0 2026-12-20T18:01:27+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "bdc352eeab1bee7d2caf2e513e6f431a0062dfc4"
+   "sha": "6e703a0daaa931b190166a3f91695e88f03445d9"
   },
   "commits": [
+   {
+    "sha": "6e703a0",
+    "date": "2026-12-20T18:01:27+01:00",
+    "author": "nimmsel23",
+    "subject": "fix(pots): Header-Datum für Nochmal-kochen/Neuer Topf, Kochtag im Bearbeiten wirkt (Eintrag zieht um); Schnellwahl-Block entfernt"
+   },
    {
     "sha": "bdc352e",
     "date": "2026-12-20T16:22:54+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-12-18T10:38:12+01:00",
     "author": "nimmsel23",
     "subject": "feat(pots): Topf nochmal kochen mit Mengen-Regler; shared-Dateien ins Repo"
-   },
-   {
-    "sha": "5bade27",
-    "date": "2026-12-18T10:32:09+01:00",
-    "author": "nimmsel23",
-    "subject": "docs(todo): Architektur-Abschnitt an ausgelagerte Backends angepasst"
    }
   ],
   "activity": [
@@ -229,29 +229,19 @@
    },
    {
     "day": "2026-12-20",
-    "n": 3
+    "n": 4
    }
   ],
   "workflows": [
    {
-    "name": "Live Deploy (Fuel master)",
+    "name": "Live Deploy (Fuel Mini-Apps je Tab)",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-20T15:22:59Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50643345702",
-    "sha": "bdc352e"
-   },
-   {
-    "name": "Live Deploy (Fuel Mini-Apps je Tab)",
-    "branch": "master",
-    "event": "push",
-    "status": "queued",
-    "conclusion": null,
-    "created_at": "2026-12-20T15:22:59Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50643345586",
-    "sha": "bdc352e"
+    "created_at": "2026-12-20T17:01:34Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50653924004",
+    "sha": "6e703a0"
    },
    {
     "name": "Check (Fuel)",
@@ -259,8 +249,28 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-20T15:22:59Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50643345570",
+    "created_at": "2026-12-20T17:01:34Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50653923923",
+    "sha": "6e703a0"
+   },
+   {
+    "name": "Live Deploy (Fuel master)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-20T17:01:34Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50653923908",
+    "sha": "6e703a0"
+   },
+   {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-20T16:05:38Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50647934876",
     "sha": "bdc352e"
    },
    {
@@ -269,19 +279,9 @@
     "event": "workflow_run",
     "status": "completed",
     "conclusion": "skipped",
-    "created_at": "2026-12-20T15:12:51Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50642246407",
-    "sha": "610707f"
-   },
-   {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-20T10:45:25Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50615065367",
-    "sha": "b62beb8"
+    "created_at": "2026-12-20T15:23:47Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50643431268",
+    "sha": "bdc352e"
    },
    {
     "name": "Check (Fuel)",
