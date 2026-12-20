@@ -94,3 +94,52 @@ Bio-Goldhirse (geschälte Rispenhirse, *Panicum miliaceum*), Matvaretabellen `Mi
 - Felder je Zutat: `per_100g` (Makros + Mikros, unbekannt = fehlt, nie 0), `edible_percent`, `source`, `source_id`, `fetched_at`, `unit_weights` (z. B. Ei M = 58 g mit Schale).
 - Eigene Einträge (z. B. Bio-Goldhirse AT mit Herstellerwerten) gehen als `source: "manual"` daneben und überschreiben den Dump-Eintrag nicht.
 - Topf = Liste `{ingredient_id, amount_g, basis: raw|peeled}`. Summen werden daraus berechnet, nie als Freitext/KI.
+
+## 6. Entscheidung Owner: Clever Parboiled vs. Ja! Natürlich Bio-Goldhirse (2026-12-20)
+
+Beide Topf-Varianten mit **500 g Zutat + 5 Freiland-Eier M (5 × 50 g)**, berechnet aus dem Katalog mit `pot_zutaten.compute_pot` (coach-dev `backend/fuel/pot_zutaten.py`). Quellen der Werte:
+- `clever_parboiled_reis_roh`: Etikett (Makros) + Hersteller-Mikros, fehlende Mikros aus generischem USDA-Parboiled aufgefüllt.
+- `ja_natuerlich_bio_goldhirse_roh`: Etikett (Open Food Facts 9003740076237: 360 kcal, 11 g Eiweiß, 69 g KH, 3,9 g Fett, 3,8 g Ballaststoffe), **Mikros generisch aus Matvaretabellen „Millet, grain“**, nicht produktspezifisch (±20 %).
+- `freiland_ei_m_roh`: BLS-Herstellerangabe.
+
+| Nährstoff | Clever Parboiled-Topf | Ja! Natürlich Goldhirse-Topf | Ziel/Tag | % Ziel Reis | % Ziel Hirse |
+|---|---|---|---|---|---|
+| kcal | 2098 | 2142 | | | |
+| protein | 68,5 | 86,5 | | | |
+| carbs | 382 | 347 | | | |
+| fat | 33,2 | 44,2 | | | |
+| Vit. A | 450 | 450 | 900 | 50 % | 50 % |
+| Vit. D | 5,5 | 5,5 | 20 | 28 % | 28 % |
+| Vit. E | 5,2 | 5,5 | 14 | 37 % | 39 % |
+| Vit. K | 1,8 | 1,2 | 70 | 2 % | 2 % |
+| Vit. C | 0 | 0 | 155 | 0 % | 0 % |
+| B1 | 1,1 | 3,6 | 1,2 | 92 % | 304 % |
+| B2 | 1,4 | 3 | 1,4 | 98 % | 216 % |
+| B3 | 17,5 | 11,5 | 16 | 109 % | 72 % |
+| B5 | 6,2 | 3,8 | 6 | 104 % | 62 % |
+| B6 | 1,1 | 4 | 2 | 52 % | 202 % |
+| B7 | 50 | 50 | 40 | 125 % | 125 % |
+| Folat | 142 | 248 | 400 | 36 % | 62 % |
+| B12 | 4,8 | 4,8 | 4 | 119 % | 119 % |
+| Calcium | 495 | 190 | 1000 | 50 % | 19 % |
+| Phosphor | 1000 | 1700 | 700 | 143 % | 243 % |
+| Magnesium | 155 | 530 | 375 | 41 % | 141 % |
+| Eisen | 8 | 28,5 | 10 | 80 % | 285 % |
+| Zink | 7,8 | 20,2 | 10 | 78 % | 202 % |
+| Selen | 150 | 85 | 70 | 214 % | 121 % |
+| Jod | 50 | 70 | 200 | 25 % | 35 % |
+| Kalium | 788 | 1438 | 4000 | 20 % | 36 % |
+| Natrium | 360 | 375 | 550 | 65 % | 68 % |
+| Ballaststoffe | 7 | 19 | 30 | 23 % | 63 % |
+| Omega-3 gesamt | 400 | 850 |  |  |  |
+
+Lesart:
+- Hirse gewinnt bei Magnesium, Eisen, Zink, B1/B2/B6, Folat, Kalium, Ballaststoffen (19 g vs. 7 g) und Eiweiß (+18 g); der Reis bei Calcium, Selen, Niacin (B3) und Pantothensäure (B5).
+- Eisen/Zink der Hirse (Phytate) werden schlechter aufgenommen als die Zahl vermuten lässt; die ~285 % Eisen sind Rechenwert, kein Resorptionswert.
+- Beide Töpfe haben **kein Vitamin C, praktisch kein Vitamin K** und wenig Kalium/Jod/Vitamin D — Gemüse (z. B. Erdäpfel, Brokkoli) ist der Hebel für beide.
+- Arsen: Reis reichert anorganisches Arsen stark an, Hirse gilt als unauffälliger; für die konkreten Produkte gibt es keine Laborwerte im Katalog.
+
+## 7. Umsetzungsstand
+- ✅ Katalog: Goldhirse neu, Clever-Parboiled-Mikros ergänzt, kcal-Fehler Basmati/Jasmin korrigiert; `fuel ingredient sync` spiegelt nach Firestore `knowledge/ingredients/items/{id}`.
+- ✅ CLI: `fuel pots add --zutat id=Gramm …` und `fuel pots zutaten <topf> --zutat …` berechnen Makros + Mikros + `components` (inkl. `per_100g` je Zutat) und ziehen schon geloggte Tagesanteile nach.
+- ⏳ PWA (#106): Zutaten-Zeilen im Topf-Formular mit Live-Summen, Neuberechnung beim Ändern der Gramm, Erdäpfel-Schalenanteil.
