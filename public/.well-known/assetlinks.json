@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.vitalos.fuel",
+      "sha256_cert_fingerprints": ["AF:74:14:D5:77:5C:4A:B9:F3:E6:30:4A:85:12:CA:4F:D0:06:36:87:2D:8C:36:C0:73:F9:18:20:DE:ED:49:AB"]
+    }
+  }
+]

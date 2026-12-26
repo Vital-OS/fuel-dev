@@ -1,24 +1,28 @@
 import { useState } from "react";
-import { ChefHat, Sparkles, Loader2, ShoppingCart, Clock, Check } from "lucide-react";
+import { ChefHat, Sparkles, Loader2, ShoppingCart, Clock, Check, CookingPot } from "lucide-react";
 import { twMerge } from "tailwind-merge";
 import { useSettings } from "../../store.js";
 import { isInStock, addShoppingItems, missingIngredients } from "../../lib/kitchenLogic.js";
 import { useActiveDeals, useShoppingMutations, useShopping } from "../../hooks/useKitchen.js";
+import { usePotActions } from "../../hooks/usePots.js";
+import { todayISO } from "../../lib/db/firestore/utils.js";
 import { suggestRecipes } from "../../lib/kitchenAi.js";
 import { cardClass, fieldClass, primaryBtn, ghostBtn, SectionTitle, ErrorNote } from "./shared.jsx";
 
 // KI-Rezeptideen aus dem Vorrat (inkl. baldigem Ablauf, Profil aus den Settings und — falls eingelesen — echten Aktionen).
-export default function RecipeSuggestions({ pantry }) {
+export default function RecipeSuggestions({ pantry, onCooked }) {
   const settings = useSettings();
   const { data: deals } = useActiveDeals();
   const { data: shopping = [] } = useShopping();
   const { save: saveShopping } = useShoppingMutations();
+  const { createPot } = usePotActions();
   const [wishes, setWishes] = useState("");
   const [useDeals, setUseDeals] = useState(true);
   const [recipes, setRecipes] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [added, setAdded] = useState({});
+  const [cookingIdx, setCookingIdx] = useState(null);
 
   const stock = pantry.filter(isInStock);
 
@@ -39,6 +43,32 @@ export default function RecipeSuggestions({ pantry }) {
     const created = addShoppingItems(shopping, entries);
     if (created.length) saveShopping.mutate(created);
     setAdded((a) => ({ ...a, [idx]: created.length }));
+  };
+
+  // Rezept als Topf anlegen: Portionswerte × Portionen = Gesamtwerte des Topfs (Töpfe-Tab übernimmt danach die Tagesanteile).
+  const cookPot = async (recipe, idx) => {
+    setCookingIdx(idx);
+    setError(null);
+    try {
+      const servings = Math.max(1, Math.round(Number(recipe.servings) || 1));
+      const scale = (v) => Math.round((Number(v) || 0) * servings * 10) / 10;
+      await createPot({
+        name: recipe.title,
+        ingredients: recipe.ingredients.map((i) => `${i.name}${i.qty_text ? ` ${i.qty_text}` : ""}`).join(", "),
+        cooked_on: todayISO(),
+        macros: {
+          kcal: Math.round((Number(recipe.macros?.kcal) || 0) * servings),
+          protein: scale(recipe.macros?.protein),
+          carbs: scale(recipe.macros?.carbs),
+          fat: scale(recipe.macros?.fat),
+        },
+      }, 0);
+      onCooked?.();
+    } catch (e) {
+      setError(e);
+    } finally {
+      setCookingIdx(null);
+    }
   };
 
   return (
@@ -86,7 +116,7 @@ export default function RecipeSuggestions({ pantry }) {
                     <ol className="mt-2 list-decimal space-y-1 pl-5">{r.steps.map((s, k) => <li key={k}>{s}</li>)}</ol>
                   </details>
                 )}
-                <div className="mt-3">
+                <div className="mt-3 flex flex-wrap items-center gap-2">
                   {missing.length === 0 ? (
                     <span className="text-xs text-emerald-300">Alles im Vorrat.</span>
                   ) : added[idx] !== undefined ? (
@@ -94,6 +124,10 @@ export default function RecipeSuggestions({ pantry }) {
                   ) : (
                     <button type="button" onClick={() => addMissing(r, idx)} className={ghostBtn}><ShoppingCart className="h-4 w-4" />{missing.length} fehlende auf den Zettel</button>
                   )}
+                  <button type="button" onClick={() => cookPot(r, idx)} disabled={cookingIdx !== null || !(r.macros?.kcal > 0)}
+                    title="Gericht gekocht? Als Topf anlegen und über mehrere Tage loggen" className={ghostBtn}>
+                    {cookingIdx === idx ? <Loader2 className="h-4 w-4 animate-spin" /> : <CookingPot className="h-4 w-4" />}Als Topf kochen
+                  </button>
                 </div>
               </li>
             );

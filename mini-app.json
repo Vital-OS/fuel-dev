@@ -60,7 +60,8 @@
         },
         "notificationClick": false,
         "extraFile": "scripts/fuel-sw-extra.js",
-        "assetFallback": "none"
+        "assetFallback": "none",
+        "skipWaiting": false
       },
       "splash": {
         "icon": "./icons/icon-192.png"

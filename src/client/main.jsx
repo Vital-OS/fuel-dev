@@ -75,6 +75,10 @@ function applyHashToStore() {
 
 if (typeof window !== "undefined") applyHashToStore();
 
+// Schnelleinstieg (Frontdoor) erscheint nur beim App-Start ohne Tab im URL-Hash.
+// Wer mit #tab/… (z. B. #pots/today) startet bzw. neu lädt, bleibt in diesem Tab.
+const STARTED_WITH_TAB = typeof window !== "undefined" && !!parseHashState().tab;
+
 if (typeof window !== "undefined") {
   window.fuelDebug = {
     version: "3.0.0",
@@ -92,7 +96,7 @@ function App() {
   const [authReady, setAuthReady] = React.useState(false);
   const frontdoor = useSettings((s) => s.frontdoor);
   const frontdoorResolved = useApp((s) => s.frontdoorResolved);
-  const [frontdoorOpen, setFrontdoorOpen] = React.useState(true);
+  const [frontdoorOpen, setFrontdoorOpen] = React.useState(!STARTED_WITH_TAB);
   const isCloud = isCloudRuntime();
   const isClientBuild = import.meta.env.VITE_APP_MODE === "client";
   const isCloudFrontend = isCloud || isClientBuild;
@@ -119,12 +123,13 @@ function App() {
     return () => window.removeEventListener('sw-update-available', onUpdate);
   }, []);
   const updateServiceWorker = () => {
-    if (window.__swRegistration?.waiting) {
-      window.__swRegistration.waiting.postMessage({ type: 'SKIP_WAITING' });
-    }
-    // Der neue Worker ist bereits aktiv (skipWaiting beim Install); die neue Shell erscheint erst nach dem Neuladen —
-    // das passiert nur auf Tipp, nie von selbst.
-    window.location.reload();
+    const waiting = window.__swRegistration?.waiting;
+    if (!waiting) { window.location.reload(); return; }
+    // Die neue Version wartet, bis sie hier freigegeben wird. Neu laden erst, wenn sie aktiv ist
+    // (sonst käme noch die alte Shell); nach 3 s sicherheitshalber trotzdem.
+    navigator.serviceWorker.addEventListener('controllerchange', () => window.location.reload(), { once: true });
+    waiting.postMessage({ type: 'SKIP_WAITING' });
+    setTimeout(() => window.location.reload(), 3000);
   };
 
   const previousUid = React.useRef(null);
@@ -189,14 +194,18 @@ function App() {
     return () => window.removeEventListener("hashchange", handleHashChange);
   }, [setActiveDate, setActiveTab]);
 
+  // Solange der Schnelleinstieg (bzw. Login/Laden davor) offen ist, keinen Tab in den
+  // Hash schreiben — sonst würde ein Reload den Schnelleinstieg überspringen.
+  const hashSyncEnabled = !frontdoorOpen
+    || (authReady && (!isCloudFrontend || (!!user && frontdoorResolved)) && !getFrontdoor(frontdoor)?.View);
   React.useEffect(() => {
-    if (activeTab) {
+    if (activeTab && hashSyncEnabled) {
       const nextHash = buildHashState(activeTab, activeDate);
       if (window.location.hash !== nextHash) {
         window.location.hash = nextHash;
       }
     }
-  }, [activeDate, activeTab]);
+  }, [activeDate, activeTab, hashSyncEnabled]);
 
   const { nutrition, sup, suppCatalog, suppLog, journal, macroTrend, nutritionError, reloadNutrition } = useAppData(activeDate);
 

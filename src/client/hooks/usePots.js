@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { fetchJson, postJson, patchJson } from "@api";
 import { listPots, savePot, deletePot } from "../lib/db/firestore/pots.js";
+import { listIngredients } from "../lib/db/firestore/ingredients.js";
 import { patchNutritionDay, reloadNutritionDay } from "../lib/optimisticMeal.js";
 import { planDay, applyPotEdit } from "../lib/potsLogic.js";
 import { persistPlan, planRescale, releaseDay } from "../lib/potsPersist.js";
@@ -14,8 +15,12 @@ export function potErrorMessage(e) {
   const msg = e?.message || String(e || "");
   if (/not authenticated/i.test(msg)) return "Bitte zuerst anmelden (Cloud Login oben rechts).";
   if (/permission|insufficient/i.test(msg)) return "Keine Berechtigung für die Töpfe — bitte neu anmelden.";
-  if (/offline|unavailable|network/i.test(msg)) return "Keine Verbindung zur Cloud — Änderungen werden nachgeholt, sobald du wieder online bist.";
+  if (/offline|unavailable|network/i.test(msg)) return "Keine Verbindung zur Cloud. Offline gespeicherte Änderungen werden synchronisiert, sobald du online bist.";
   return msg;
+}
+
+export function useIngredients() {
+  return useQuery({ queryKey: ["ingredients"], queryFn: listIngredients, staleTime: 3_600_000 });
 }
 
 export function usePots() {
@@ -27,6 +32,8 @@ const queues = new Map();
 function enqueue(potId, work) {
   const run = (queues.get(potId) || Promise.resolve()).catch(() => {}).then(work);
   queues.set(potId, run);
+  // Nur die letzte Kette aufräumen: wer inzwischen angehängt hat, behält seinen Eintrag.
+  run.finally(() => { if (queues.get(potId) === run) queues.delete(potId); }).catch(() => {});
   return run;
 }
 
@@ -42,7 +49,15 @@ const refreshDay = (qc, date) => {
 const depsFor = (qc) => ({
   savePot,
   onPot: (pot) => replacePot(qc, pot),
-  dayMeals: async (date) => (await fetchJson(`/nutrition/log?date=${date}`))?.data?.meals || [],
+  // Offline/langsam: nach kurzem Limit „unbekannt“ (null) statt zu hängen — die Warteschlange je Topf würde sonst stehen.
+  dayMeals: async (date) => {
+    let timer;
+    const timeout = new Promise((resolve) => { timer = setTimeout(() => resolve(null), 3000); });
+    // Echte Fehler (z. B. Berechtigung) weiterreichen; nur offline gilt der Tag als „unbekannt“.
+    const load = fetchJson(`/nutrition/log?date=${date}`).then((r) => r?.data?.meals || [])
+      .catch((e) => { if (!navigator.onLine) return null; throw e; });
+    try { return await Promise.race([load, timeout]); } finally { clearTimeout(timer); }
+  },
   addMeal: async (date, meal) => {
     await patchNutritionDay(qc, date, { meal });
     await postJson("/nutrition/log", { date, meal });
@@ -137,6 +152,8 @@ export function usePotActions() {
     if (!pot) return;
     setError(null);
     const next = applyPotEdit(pot, input);
+    // Kochtag geändert: der Eintrag vom alten Kochtag (z. B. „gleich gegessen“) zieht mit auf den neuen Tag um.
+    const moved = next.cooked_on !== pot.cooked_on ? pot.days?.[pot.cooked_on] : null;
     replacePot(qc, next);
     try {
       await enqueue(potId, async () => {
@@ -147,6 +164,10 @@ export function usePotActions() {
     } catch (e) {
       fail()(e);
       throw e;
+    }
+    if (moved) {
+      await setDay(potId, pot.cooked_on, 0);
+      await setDay(potId, next.cooked_on, moved.fraction);
     }
   }
 

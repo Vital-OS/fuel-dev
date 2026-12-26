@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { Trash2, Plus, Check, Pencil } from "lucide-react";
+import { Trash2, Plus, Check, Pencil, RotateCcw } from "lucide-react";
 import { twMerge } from "tailwind-merge";
 import {
   PRESETS, eatenFraction, remainingFraction, isFinished, maxFractionFor, daySlots,
-  scaledMacros, formatPct,
+  scaledMacros, formatPct, COOK_AGAIN, cookAgainInput,
 } from "../../lib/potsLogic.js";
 import { todayISO } from "../../lib/db/firestore/utils.js";
 import PotForm from "./PotForm.jsx";
@@ -96,15 +96,34 @@ function DayNode({ pot, date, today, onSet, isCooked }) {
   );
 }
 
-export default function PotCard({ pot, onSetDay, onUpdate, onDelete }) {
+export default function PotCard({ pot, onSetDay, onUpdate, onDelete, onCookAgain, cookDate }) {
   const today = todayISO();
   const [editing, setEditing] = useState(false);
+  const [cookOpen, setCookOpen] = useState(false);
+  const [cookPct, setCookPct] = useState(COOK_AGAIN.default);
+  const [cooking, setCooking] = useState(false);
+  const [eatNow, setEatNow] = useState(0); // Anteil, der heute gleich gegessen wird (0 = noch nichts)
   const [extraDays, setExtraDays] = useState([]);
   const [addDate, setAddDate] = useState("");
   const eaten = eatenFraction(pot);
   const rest = remainingFraction(pot);
   const finished = isFinished(pot);
   const slots = daySlots(pot, today, extraDays);
+  const again = cookAgainInput(pot, cookPct, cookDate || today);
+
+  async function cookNow() {
+    setCooking(true);
+    try {
+      await onCookAgain(again, eatNow);
+      setCookOpen(false);
+      setCookPct(COOK_AGAIN.default);
+      setEatNow(0);
+    } catch {
+      // Fehlertext kommt aus usePotActions (Banner in PotsView); Regler bleibt offen zum Nachversuchen.
+    } finally {
+      setCooking(false);
+    }
+  }
 
   return (
     <section className={twMerge("rounded-3xl border bg-white/5 p-5 backdrop-blur", finished ? "border-white/5 opacity-80" : "border-white/10")}>
@@ -115,6 +134,10 @@ export default function PotCard({ pot, onSetDay, onUpdate, onDelete }) {
           {pot.ingredients && <p className="mt-1 line-clamp-2 text-xs text-slate-500">{pot.ingredients}</p>}
         </div>
         <div className="flex shrink-0">
+        <button type="button" title="Nochmal kochen" aria-label="Nochmal kochen" onClick={() => setCookOpen((v) => !v)}
+          className="rounded-lg p-2 text-slate-500 transition hover:bg-orange-400/10 hover:text-orange-300">
+          <RotateCcw className="h-4 w-4" />
+        </button>
         <button type="button" title="Topf bearbeiten" aria-label="Topf bearbeiten" onClick={() => setEditing((v) => !v)}
           className="rounded-lg p-2 text-slate-500 transition hover:bg-orange-400/10 hover:text-orange-300">
           <Pencil className="h-4 w-4" />
@@ -131,6 +154,43 @@ export default function PotCard({ pot, onSetDay, onUpdate, onDelete }) {
         <div className="mt-4">
           <PotForm initial={pot} onCancel={() => setEditing(false)}
             onSubmit={async (input) => { await onUpdate(pot.id, input); setEditing(false); }} />
+        </div>
+      )}
+
+      {cookOpen && (
+        <div className="mt-4 rounded-2xl border border-orange-400/20 bg-orange-400/5 p-4">
+          <div className="flex items-baseline justify-between gap-3">
+            <span className="text-sm font-semibold text-orange-200">Nochmal kochen · {cookPct} %</span>
+            <span className="text-[11px] tabular-nums text-slate-400">{macroLine(again.macros)}</span>
+          </div>
+          <input type="range" min={COOK_AGAIN.min} max={COOK_AGAIN.max} step={COOK_AGAIN.step} value={cookPct}
+            onChange={(e) => setCookPct(Number(e.target.value))} aria-label="Menge in Prozent des ursprünglichen Topfs"
+            className="mt-3 w-full accent-orange-400" />
+          <div className="mt-1 flex justify-between text-[10.5px] text-slate-500">
+            <span>{COOK_AGAIN.min} %</span><span>100 % = wie beim letzten Mal</span><span>{COOK_AGAIN.max} %</span>
+          </div>
+          <div className="mt-3 flex flex-wrap items-center gap-1.5">
+            <span className="text-xs text-slate-400">Gleich gegessen:</span>
+            {[...PRESETS.filter((p) => p.value !== 0.75 && p.value !== 2 / 3), { value: 1, label: "Alles" }].map((p) => (
+              <button key={p.label} type="button" onClick={() => setEatNow(eatNow === p.value ? 0 : p.value)}
+                className={twMerge(
+                  "min-h-9 min-w-[2.5rem] rounded-lg border px-2.5 py-1.5 text-sm font-semibold tabular-nums transition",
+                  eatNow === p.value ? "border-orange-400/60 bg-orange-400/20 text-orange-200" : "border-white/10 text-slate-300 hover:bg-white/10",
+                )}>
+                {p.label}
+              </button>
+            ))}
+          </div>
+          <div className="mt-3 flex items-center justify-end gap-2">
+            <button type="button" onClick={() => { setCookOpen(false); setCookPct(COOK_AGAIN.default); setEatNow(0); }} disabled={cooking}
+              className="rounded-xl border border-white/10 px-3 py-2 text-sm text-slate-300 transition hover:bg-white/10 disabled:opacity-50">
+              Abbrechen
+            </button>
+            <button type="button" onClick={cookNow} disabled={cooking}
+              className="rounded-xl bg-orange-400 px-3 py-2 text-sm font-semibold text-slate-950 transition hover:bg-orange-300 disabled:opacity-50">
+              {cooking ? "Lege an…" : (cookDate && cookDate !== today ? `Am ${cookDate.split("-").reverse().slice(0, 2).join(".")}. als neuer Topf` : "Heute als neuer Topf")}
+            </button>
+          </div>
         </div>
       )}
 

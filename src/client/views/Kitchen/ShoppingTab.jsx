@@ -1,8 +1,12 @@
 import { useState } from "react";
-import { ShoppingCart, Receipt, Sparkles, Loader2, Plus, Trash2, Lightbulb, History, PackageCheck } from "lucide-react";
+import {
+  ShoppingCart, Receipt, Sparkles, Loader2, Plus, Trash2, Lightbulb, History, PackageCheck,
+  Apple, Milk, Beef, Wheat, Package, Snowflake, Flame, Cookie, CupSoda, ShoppingBasket, Check,
+} from "lucide-react";
 import { twMerge } from "tailwind-merge";
 import { useSettings } from "../../store.js";
-import { addShoppingItems, categoryLabel, shoppingToReview, markStocked, mergeIntoPantry, reviewToIncoming, normalizeName } from "../../lib/kitchenLogic.js";
+import { addShoppingItems, categoryLabel, groupByCategory, matchKey, CATEGORIES, shoppingToReview, markStocked, mergeIntoPantry, reviewToIncoming, normalizeName } from "../../lib/kitchenLogic.js";
+import { findCatalogItem, searchCatalog, recentItemNames, CATALOG } from "../../lib/shoppingCatalog.js";
 import {
   usePantry, useShopping, useShoppingMutations, useReceipts, useReceiptMutations, useActiveDeals, useCommitPurchase,
 } from "../../hooks/useKitchen.js";
@@ -12,6 +16,14 @@ import { suggestShopping } from "../../lib/kitchenAi.js";
 
 import ReceiptScanner from "./ReceiptScanner.jsx";
 import { AI_ENABLED } from "../../lib/aiAvailability.js";
+
+// Bring!-Regal-Logik: Kategorie-Pill mit passendem lucide-Icon — ein Icon-System
+// für alles, keine Emoji als Bild-Ersatz.
+const CATEGORY_ICONS = {
+  obst_gemuese: Apple, milch_eier: Milk, fleisch_fisch: Beef, getreide: Wheat,
+  konserven: Package, tiefkuehl: Snowflake, gewuerze: Flame, snacks: Cookie,
+  getraenke: CupSoda, sonstiges: ShoppingBasket,
+};
 
 const eur = (n) => `${String(Number(n).toFixed(2)).replace(".", ",")} €`;
 const shortDate = (iso) => (iso ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}.` : "");
@@ -62,16 +74,24 @@ function StockTransfer({ shopping, pantry, pantryReady }) {
   );
 }
 
-function ShoppingList({ shopping, pantry, pantryReady }) {
+function ShoppingList({ shopping, pantry, pantryReady, receipts }) {
   const { save, remove } = useShoppingMutations();
   const [name, setName] = useState("");
-  const open = shopping.filter((i) => !i.done).sort((a, b) => (a.created_at || "").localeCompare(b.created_at || ""));
+  const open = shopping.filter((i) => !i.done);
   const done = shopping.filter((i) => i.done);
+  const groups = groupByCategory(open);
+  const openKeys = new Set(open.map((i) => matchKey(i.name)));
+  const suggestions = searchCatalog(name);
+  const recent = recentItemNames({ shopping, receipts }).filter((n) => !openKeys.has(matchKey(n)));
 
+  // Freitext bekommt seine Kategorie aus dem Katalog (Bring!: Unbekanntes wird automatisch einsortiert).
+  const addItem = (rawName, category) => {
+    const created = addShoppingItems(shopping, [{ name: rawName, category }]);
+    if (created.length) save.mutate(created);
+  };
   const add = (e) => {
     e.preventDefault();
-    const created = addShoppingItems(shopping, [{ name }]);
-    if (created.length) save.mutate(created);
+    addItem(name, findCatalogItem(name)?.category);
     setName("");
   };
   // Wieder öffnen setzt "stocked" zurück: wird der Posten erneut erledigt, soll er wieder in den Vorrat angeboten werden.
@@ -81,24 +101,67 @@ function ShoppingList({ shopping, pantry, pantryReady }) {
     <section className={cardClass}>
       <SectionTitle icon={ShoppingCart} title="Einkaufszettel" hint={open.length ? `${open.length} offen` : "Nichts zu besorgen."} />
       <form onSubmit={add} className="flex gap-2">
-        <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Was fehlt?" className={twMerge(fieldClass, "min-w-0 flex-1")} />
+        <div className="relative min-w-0 flex-1">
+          <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Was fehlt?" aria-label="Artikel" className={twMerge(fieldClass, "w-full")} />
+          {suggestions.length > 0 && (
+            <ul className="absolute z-20 mt-1 w-full overflow-hidden rounded-xl border border-white/10 bg-slate-900 py-1 shadow-xl">
+              {suggestions.map((s) => (
+                <li key={s.name}>
+                  <button
+                    type="button"
+                    // preventDefault hält den Fokus im Eingabefeld — der Tap auf den Vorschlag landet trotzdem.
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => { addItem(s.name, s.category); setName(""); }}
+                    className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-sm text-slate-200 transition hover:bg-white/5"
+                  >
+                    <span className="truncate">{s.name}</span>
+                    <span className="shrink-0 text-xs text-slate-500">{categoryLabel(s.category)}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
         <button type="submit" disabled={!name.trim()} className={primaryBtn}><Plus className="h-4 w-4" />Hinzufügen</button>
       </form>
-      {open.length > 0 && (
-        <ul className="mt-4 space-y-2">
-          {open.map((item) => (
-            <li key={item.id} className="flex items-center gap-1 rounded-2xl border border-white/10 bg-slate-950/50 pl-1 pr-1">
-              <label className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center">
-                <input type="checkbox" checked={false} onChange={() => toggle(item)} aria-label={`${item.name} erledigt`} className="h-5 w-5 accent-orange-400" />
-              </label>
-              <div className="min-w-0 flex-1">
-                <div className="truncate text-sm text-slate-100">{item.name}{item.qty_text ? <span className="text-slate-500"> · {item.qty_text}</span> : null}</div>
-                {item.reason && <div className="truncate text-xs text-slate-500">{item.reason}</div>}
-              </div>
-              <button type="button" onClick={() => remove.mutate(item.id)} aria-label={`${item.name} entfernen`} className={twMerge(iconBtn, "hover:bg-red-400/10 hover:text-red-400")}><Trash2 className="h-4 w-4" /></button>
-            </li>
+      {recent.length > 0 && (
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <span className="text-[11px] uppercase tracking-[0.14em] text-slate-500">Zuletzt</span>
+          {recent.map((n) => (
+            <button key={n} type="button" onClick={() => addItem(n, findCatalogItem(n)?.category)}
+              className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-slate-300 transition hover:bg-white/10">
+              {n}
+            </button>
           ))}
-        </ul>
+        </div>
+      )}
+      {groups.length > 0 && (
+        <div className="mt-4 space-y-4">
+          {groups.map((group) => {
+            const Icon = CATEGORY_ICONS[group.key];
+            return (
+              <div key={group.key}>
+                <div className="mb-2 flex items-center gap-1.5 text-[11px] uppercase tracking-[0.14em] text-slate-500">
+                  {Icon && <Icon className="h-3.5 w-3.5" />}{group.label}
+                </div>
+                <ul className="space-y-2">
+                  {group.items.map((item) => (
+                    <li key={item.id} className="flex items-center gap-1 rounded-2xl border border-white/10 bg-slate-950/50 pl-1 pr-1">
+                      <label className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center">
+                        <input type="checkbox" checked={false} onChange={() => toggle(item)} aria-label={`${item.name} erledigt`} className="h-5 w-5 accent-orange-400" />
+                      </label>
+                      <div className="min-w-0 flex-1">
+                        <div className="truncate text-sm text-slate-100">{item.name}{item.qty_text ? <span className="text-slate-500"> · {item.qty_text}</span> : null}</div>
+                        {item.reason && <div className="truncate text-xs text-slate-500">{item.reason}</div>}
+                      </div>
+                      <button type="button" onClick={() => remove.mutate(item.id)} aria-label={`${item.name} entfernen`} className={twMerge(iconBtn, "hover:bg-red-400/10 hover:text-red-400")}><Trash2 className="h-4 w-4" /></button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
+        </div>
       )}
       <StockTransfer shopping={shopping} pantry={pantry} pantryReady={pantryReady} />
       {done.length > 0 && (
@@ -118,6 +181,51 @@ function ShoppingList({ shopping, pantry, pantryReady }) {
           <button type="button" onClick={() => window.confirm(`${done.length} erledigte Posten löschen?${done.some((i) => !i.stocked) ? " Nicht in den Vorrat übernommene gehen dabei verloren." : ""}`) && done.forEach((i) => remove.mutate(i.id))} className={twMerge(ghostBtn, "mt-2")}><Trash2 className="h-4 w-4" />Erledigte löschen</button>
         </details>
       )}
+    </section>
+  );
+}
+
+// Bring!-Signatur: Kategorie-Pills + Artikeltasten. Ein Tap legt den Artikel auf
+// den Zettel; was schon drauf ist, zeigt den Haken und tippt nichts doppelt.
+function CatalogBrowser({ shopping }) {
+  const { save } = useShoppingMutations();
+  const [active, setActive] = useState(CATEGORIES[0].key);
+  const openKeys = new Set((shopping || []).filter((i) => !i.done).map((i) => matchKey(i.name)));
+  const items = CATALOG.filter((it) => it.category === active);
+
+  const tap = (it) => {
+    const created = addShoppingItems(shopping, [{ name: it.name, category: it.category, source: "catalog" }]);
+    if (created.length) save.mutate(created);
+  };
+
+  return (
+    <section className={cardClass}>
+      <SectionTitle icon={ShoppingBasket} title="Schnell hinzufügen" hint="Kategorie wählen, Artikel antippen — er kommt sofort auf den Zettel." />
+      <div className="mb-3 flex gap-2 overflow-x-auto pb-1">
+        {CATEGORIES.map((c) => {
+          const Icon = CATEGORY_ICONS[c.key];
+          return (
+            <button key={c.key} type="button" onClick={() => setActive(c.key)}
+              className={twMerge("flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm transition",
+                active === c.key ? "border-orange-400/60 bg-orange-400/10 text-orange-200" : "border-white/10 bg-white/5 text-slate-400 hover:text-slate-200")}>
+              {Icon && <Icon className="h-4 w-4" />}{c.label}
+            </button>
+          );
+        })}
+      </div>
+      <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
+        {items.map((it) => {
+          const onList = openKeys.has(matchKey(it.name));
+          return (
+            <button key={it.name} type="button" disabled={onList} onClick={() => tap(it)}
+              className={twMerge("flex min-h-[4.5rem] flex-col items-center justify-center gap-1 rounded-2xl border p-2 text-center transition",
+                onList ? "border-orange-400/40 bg-orange-400/10" : "border-white/10 bg-slate-950/50 hover:border-white/25")}>
+              {onList && <Check className="h-4 w-4 text-orange-300" />}
+              <span className="break-words text-sm leading-tight text-slate-200">{it.name}</span>
+            </button>
+          );
+        })}
+      </div>
     </section>
   );
 }
@@ -202,6 +310,7 @@ function PurchaseHistory() {
 export default function ShoppingTab() {
   const { data: pantry = [], isLoading: pantryLoading } = usePantry();
   const { data: shopping = [], error: shoppingError } = useShopping();
+  const { data: receipts = [] } = useReceipts();
   const [scanning, setScanning] = useState(false);
 
   return (
@@ -218,7 +327,8 @@ export default function ShoppingTab() {
         </button>
       )}
       <ErrorNote error={shoppingError} />
-      <ShoppingList shopping={shopping} pantry={pantry} pantryReady={!pantryLoading} />
+      <ShoppingList shopping={shopping} pantry={pantry} pantryReady={!pantryLoading} receipts={receipts} />
+      <CatalogBrowser shopping={shopping} />
       {AI_ENABLED && <ShoppingAdvice pantry={pantry} shopping={shopping} />}
       {AI_ENABLED && <DealsPanel />}
       <PurchaseHistory />

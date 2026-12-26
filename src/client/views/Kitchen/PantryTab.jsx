@@ -24,7 +24,7 @@ function QuickAdd({ pantry, ready }) {
       const parsed = await parsePantryText(text.trim());
       if (!parsed.length) throw new Error("Keine Lebensmittel erkannt. Bitte anders formulieren.");
       setItems(parsed);
-    } catch (e) { setError(e); }
+    } catch (e) { if (e?.name === "TaskQueuedError") setText(""); setError(e); }
     finally { setParsing(false); }
   };
   const confirm = () => {
@@ -88,7 +88,7 @@ function PantryRow({ item, onChange, onRemove }) {
   );
 }
 
-export default function PantryTab() {
+export default function PantryTab({ onCooked }) {
   const { data: pantry = [], isLoading, error } = usePantry();
   const { save, remove } = usePantryMutations();
   const stock = pantry.filter(isInStock);
@@ -114,7 +114,7 @@ export default function PantryTab() {
           ))}
         </div>
       </section>
-      {AI_ENABLED && <RecipeSuggestions pantry={pantry} />}
+      {AI_ENABLED && <RecipeSuggestions pantry={pantry} onCooked={onCooked} />}
     </div>
   );
 }

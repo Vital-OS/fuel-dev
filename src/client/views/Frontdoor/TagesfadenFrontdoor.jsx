@@ -2,6 +2,7 @@ import React from "react";
 import { Mic, Camera, Send, Loader2, Square } from "lucide-react";
 import { twMerge } from "tailwind-merge";
 import { useAiMealLogger } from "../../hooks/useAiMealLogger.js";
+import { Spinner } from "../../components/ui.jsx";
 
 function clockOf(meal) {
   const raw = meal?.logged_at || meal?.time || meal?.created_at;
@@ -121,20 +122,31 @@ export default function TagesfadenFrontdoor({ fd, onOpenApp }) {
               </div>
             ))}
 
-            {ai.pendingEntries.map((entry) => (
-              <div key={entry.id} className="grid grid-cols-[46px_1fr] gap-3">
-                <div className="pt-1 text-right text-[11px] text-slate-600">…</div>
-                <div className="border-l border-amber-400/40 pl-4">
-                  <p className="text-[17px] leading-snug text-slate-300">{entry.text}</p>
-                  <button
-                    onClick={() => ai.reanalyzePending.mutate(entry)}
-                    className="mt-1 text-[11px] uppercase tracking-[0.12em] text-amber-400"
-                  >
-                    wartet auf Analyse · neu versuchen
-                  </button>
+            {ai.pendingEntries.map((entry) => {
+              const analyzing = entry.id === ai.analyzingEntryId;
+              return (
+                <div key={entry.id} className="grid grid-cols-[46px_1fr] gap-3">
+                  <div className="pt-1 text-right text-[11px] text-slate-600">
+                    {analyzing ? <Spinner className="text-sm leading-none text-amber-400" /> : "…"}
+                  </div>
+                  <div className="border-l border-amber-400/40 pl-4">
+                    <p className="text-[17px] leading-snug text-slate-300">{entry.text}</p>
+                    {analyzing ? (
+                      <p className="mt-1 text-[11px] uppercase tracking-[0.12em] text-amber-400">
+                        gespeichert · KI analysiert im Hintergrund
+                      </p>
+                    ) : (
+                      <button
+                        onClick={() => ai.reanalyzePending.mutate(entry)}
+                        className="mt-1 text-[11px] uppercase tracking-[0.12em] text-amber-400"
+                      >
+                        analyse ausstehend · neu versuchen
+                      </button>
+                    )}
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </div>

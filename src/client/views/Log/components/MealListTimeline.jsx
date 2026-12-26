@@ -33,18 +33,18 @@ export default function MealListTimeline({
                 {formatMealMetric(m, "kcal")} kcal · P{formatMealMetric(m, "protein")} · C{formatMealMetric(m, "carbs")} · F{formatMealMetric(m, "fat")}
               </div>
             </div>
-            <div className="flex shrink-0 gap-1 opacity-60 transition group-hover:opacity-100">
-              <button onClick={() => onRepeat(m)} disabled={repeatPendingId === m.id} title="Nochmal loggen"
-                className="rounded-lg p-1.5 text-slate-400 hover:text-emerald-400 hover:bg-emerald-400/10 transition">
-                <CopyPlus className="h-3.5 w-3.5" />
+            <div className="flex shrink-0 gap-1">
+              <button onClick={() => onRepeat(m)} disabled={repeatPendingId === m.id} title="Nochmal loggen" aria-label="Nochmal loggen"
+                className="rounded-lg p-2 text-slate-400 hover:text-emerald-400 hover:bg-emerald-400/10 transition">
+                <CopyPlus className="h-4 w-4" />
               </button>
-              <button onClick={() => onEdit(m)} title="Bearbeiten"
-                className="rounded-lg p-1.5 text-slate-400 hover:text-orange-400 hover:bg-orange-400/10 transition">
-                <Pencil className="h-3.5 w-3.5" />
+              <button onClick={() => onEdit(m)} title="Bearbeiten" aria-label="Bearbeiten"
+                className="rounded-lg p-2 text-slate-400 hover:text-orange-400 hover:bg-orange-400/10 transition">
+                <Pencil className="h-4 w-4" />
               </button>
-              <button onClick={() => onDelete(m.id)} title="Löschen"
-                className="rounded-lg p-1.5 text-slate-400 hover:text-red-400 hover:bg-red-400/10 transition">
-                <Trash2 className="h-3.5 w-3.5" />
+              <button onClick={() => onDelete(m.id)} title="Löschen" aria-label="Löschen"
+                className="rounded-lg p-2 text-slate-400 hover:text-red-400 hover:bg-red-400/10 transition">
+                <Trash2 className="h-4 w-4" />
               </button>
             </div>
           </div>

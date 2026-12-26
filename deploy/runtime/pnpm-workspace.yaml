@@ -16,6 +16,14 @@ overrides:
   # cross-spawn liegt in diesem Baum nicht (glob 14 hat foreground-child
   # abgelöst); der Root-Override deckt den einzigen Konsumenten.
   websocket-driver: ^0.8.1
+  # protobufjs <7.6.6 ist advisory-verwundbar. Transitiv über firebase-admin:
+  # @google-cloud/firestore@7.11.6 (^7.2.6), google-gax@4.6.1 (^7.3.2),
+  # @grpc/proto-loader@0.7.15/^0.8.1 und proto3-json-serializer@2.0.2.
+  # Die Ranges erlauben 7.6.6, nicht 8.x. Dependabot fordert latest 8.8.1
+  # an (`pnpm update protobufjs@8.8.1`); das liegt außerhalb jeder Parent-Range,
+  # der Lockfile-Pin bleibt 7.6.1, conflicting-dependencies bleibt leer.
+  # ^7.6.6 ist >=7.6.6 und <8 — nicht auf 8.x zwingen.
+  protobufjs: ^7.6.6
 minimumReleaseAgeExclude:
   - fastify@5.7.2
   - form-data@2.5.6

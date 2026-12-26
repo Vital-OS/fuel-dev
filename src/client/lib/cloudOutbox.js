@@ -11,6 +11,32 @@ const notify = entry => window.dispatchEvent(Object.assign(new Event(OUTBOX_EVEN
 const keyFor = (uid, id) => `${PREFIX}${uid}:${id}`;
 const transient = e => ["unavailable", "deadline-exceeded", "aborted"].includes(String(e.code || "").replace("firestore/", ""));
 
+// Aufgaben (kind "task:<name>"), z. B. KI oder Barcode: run() erzeugt das Ergebnis online, apply() übernimmt es direkt.
+const aiHandlers = new Map();
+export function registerOutboxTask(name, handler) { aiHandlers.set(name, handler); }
+// Handler-Module werden erst beim Bedarf geladen, damit offline gemerkte Aufgaben nach einem App-Neustart laufen,
+// auch wenn der zugehörige Tab (Scanner, Küche) noch nicht geöffnet wurde.
+const TASK_LOADERS = {
+  barcode: () => import("./barcodeTask.js").then(m => m.registerBarcodeTask()),
+  "pantry-text": () => import("./kitchenAi.js"),
+};
+
+export class TaskQueuedError extends Error {
+  constructor(name) {
+    super("Offline: KI-Anfrage gemerkt. Sie läuft automatisch, sobald du wieder online bist.");
+    this.name = "TaskQueuedError";
+    this.queued = name;
+  }
+}
+
+/** Online direkt ausführen; offline als Outbox-Eintrag merken (läuft beim Netz-Flush) und TaskQueuedError werfen. */
+export async function runOrQueueTask(name, args, run) {
+  if (navigator.onLine) return run();
+  save({ uid: getUid(), id: crypto.randomUUID(), kind: `task:${name}`, date: null, command: args,
+    createdAt: performance.timeOrigin + performance.now() });
+  throw new TaskQueuedError(name);
+}
+
 export function outboxEntries(uid) {
   if (!uid) return [];
   const prefix = `${PREFIX}${uid}:`;
@@ -36,6 +62,14 @@ async function run(entry) {
   }
   if (entry.kind === "micros") {
     return saveMicrosCatalog(mergeMicros(await getMicrosCatalog(), entry.command.items));
+  }
+  if (entry.kind.startsWith("task:")) {
+    const name = entry.kind.slice(5);
+    if (!aiHandlers.has(name)) await TASK_LOADERS[name]?.();
+    const handler = aiHandlers.get(name);
+    if (!handler) throw Object.assign(new Error(`Outbox-Aufgabe ohne Handler: ${entry.kind}`), { code: "unavailable" }); // bleibt offen statt blockiert
+    await handler.apply(await handler.run(entry.command), entry.command);
+    return;
   }
   throw new Error(`Unbekannte Outbox-Art: ${entry.kind}`);
 }

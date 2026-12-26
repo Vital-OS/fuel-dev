@@ -1,14 +1,23 @@
 # AGENTS.md — Fuel Dev
 
+## VitalOS-Architektur (nur dieses Repo, Stand 2026-12-09)
+- **fuel-dev = Frontend der Fuel-App** (Ernährung). Backend-SOT bleibt `~/dev/coach-dev/backend/fuel` (siehe oben).
+- Einbettung: fuel als App-Modul in die vitalos-Shell (`vitalos/shell/apps/fuel/`), `upstream`-Remote = fitness-dev; Details siehe Epic vitalos#161.
 > **Python-Paket `fuel` (2026-11-10):** SOT `~/dev/coach-dev/backend/fuel/` (CLI+API). Kein `fuel/`-Package mehr in diesem Repo — siehe `docs/PYTHON-PACKAGE-MOVED.md`. `FUEL_REPO_DIR` default = dieses Checkout (catalogs/).
 
 **Simplicity (Owner 2026-11-11):** So simpel wie möglich. Ausnahme nur
 `vitalos/prod` — dieses `*-dev`-Repo nicht mit Prod-Komplexität aufblasen.
 Fleet-SOT: `.dotfiles/docs/CI.md` (Kopf).
 
+**Klienten-Gespräch → Workspace (Owner 2026-12-08):** Spricht Daniel über einen
+konkreten Klienten → Substanz in `~/.local/Klienten/<slug>/`, **nicht nur**
+`KLIENT.md` (auch `ANAMNESE.md`, `NOTES-*`/`STRATEGIE-*`, Maps, `client.json`/
+`client.env` je Thema). Coach-Muster → `~/.local/Klienten/COACH.md`. SOT:
+`~/.local/Klienten/AGENTS.md` / `~/AGENTS.md` §5. Nicht nur Chat.
+
 ## Repo- und Branch-Rollen
 
-- Dieses Repo ist die Entwicklungsquelle für die eigenständige Fuel-App. `dev` ist der Entwicklungsbranch; Qualifizierende Änderungen auf `dev` starten den CI-Preview-Deploy (siehe Pfadfilter in `preview-dev.yml`).
+- Dieses Repo ist die Entwicklungsquelle für die eigenständige Fuel-App. Trunk-basiert: es gibt **keinen `dev`-Branch** (Entscheid 2026-11-30, vos#187) — Arbeit auf kurzlebigen Branches/Worktrees, PR nach `master`, Preview per PR (siehe `preview-dev.yml`). Einen `dev`-Branch nicht neu anlegen.
 - In diesem Repo deployed aktuell `master` die eigenständige Fuel-App live (`.github/workflows/deploy-master.yml`). Produktionsbranch der Standalone-App und Shell-Pin-Quelle ist `master`.
 - Im Meta-Repo `~/vitalos` liegt dieses Repo als Submodule `fuel-app`. Der Checkout liefert Quellcode für die Fuel-Subapps der VitalOS-Shell; der Meta-Repo-Gitlink pinnt dafür einen konkreten Commit. `branch = master` in `.gitmodules` steuert `git submodule update --remote`, verschiebt aber den gespeicherten Gitlink nicht automatisch.
 - `~/vitalos` selbst ist die VitalOS-Shell. Ihr Produktionsbranch ist `master`; die Shell-CI deployed die Shell samt den dort gepinnten Submodule-Quellen.
@@ -70,3 +79,9 @@ Rolldown hängt sonst an `__VITE_PRELOAD__` einen Hash; Vite ersetzt nur die Mar
 und lässt `[]<hash>` im Bundle (SyntaxError → Blackscreen, wie bei
 `vos-6pack.web.app`). Plugin nicht entfernen — Capacitor-Deps sind da und werden
 Lazy-`import('./web')` ins Web-Bundle ziehen.
+
+## Commit-Nachrichten für das VOS-Changelog
+
+- Formuliere den Titel so, dass Nutzer die sichtbare Änderung ohne Commit-Diff verstehen. Nenne die betroffene Ansicht oder Aktion und das konkrete Ergebnis, etwa `fix(workout): Trainingsentwurf nach Reload wiederherstellen`.
+- Verwende `feat` für neue Funktionen und `fix` für Fehlerkorrekturen. Kennzeichne reine Technik- oder Doku-Änderungen entsprechend, damit sie aus dem Changelog herausgefiltert werden können.
+- Prüfe bei einem Squash den endgültigen Commit-Titel auf `master`. Der Changelog übernimmt die Titel der dort veröffentlichten Änderungen.

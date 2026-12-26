@@ -47,7 +47,7 @@ export async function analyzeMealText(promptText) {
           },
           micros: {
             type: SchemaType.OBJECT,
-            properties: Object.fromEntries(MICRO_KEYS.map(k => [k, { type: SchemaType.NUMBER, description: "Wert in mg oder ug" }]))
+            properties: Object.fromEntries(MICRO_KEYS.map(k => [k, { type: SchemaType.NUMBER, description: k === "fiber_g" ? "Ballaststoffe in Gramm für die gesamte Portion" : "Wert in mg oder ug" }]))
           },
           components: {
             type: SchemaType.ARRAY,
@@ -79,6 +79,7 @@ export async function analyzeMealText(promptText) {
 Gib IMMER eine Makro-Schätzung ab, auch bei ungenauer/unvollständiger Beschreibung — nutze plausible Standardportionen statt die Werte wegzulassen.
 Ordne außerdem "type" zu (breakfast/lunch/dinner/snack), falls aus dem Text oder der Tageszeit ableitbar, sonst "snack".
 Zerlege die Mahlzeit zusätzlich in ihre Hauptzutaten mit geschätzter Menge in Gramm ("components"); "qty" jeweils so, wie du die Menge interpretiert hast (z.B. "200g roh").
+Schätze außerdem die Ballaststoffe ("fiber_g", in Gramm für die gesamte Portion). Achte dabei auf die Sorte im Namen: weißer Reis (Basmati, Jasmin) hat kaum Ballaststoffe (~1 g/100 g roh), Parboiled etwas mehr (~1,8 g), Naturreis deutlich mehr (~3,6 g), Wildreis am meisten (~6 g). Weißbrot ~2,7 g/100 g, Vollkornbrot ~7 g, Hülsenfrüchte und Haferflocken hoch, Eier/Milch/Fleisch ~0.
 Trockenwaren (Reis, Nudeln, Pasta, Couscous, Bulgur, Quinoa, Getreide, Mehl, Haferflocken, Hülsenfrüchte) IMMER als Rohgewicht interpretieren, AUSSER es steht explizit "gekocht"/"cooked"/"zubereitet" dabei (roher Reis ~350 kcal/100g, gekochter ~130 — Faktor ~2,7).
 
 Bei bekannten Markenprodukten (z.B. "2 Oreo Cookies", "Milka Schokolade", Fast-Food-Menüs):

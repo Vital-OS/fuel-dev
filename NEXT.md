@@ -1,5 +1,6 @@
 # CI-Agent — offener Betriebspunkt
 
+- [ ] PR #71 (kitchen→Töpfe-Brücke) nach grünem Check vom Org-Bot mergen lassen; danach Live-Deploy `master` und im Client-Modus einmal „Als Topf kochen" gegen Firestore abnehmen.
 - [x] Biome-Formatierung scripts/portal.mjs behoben (Check grün, dev→master Auto-Promote freigegeben)
 - [ ] `GEMINI_API_KEY` und `SYNC_TOKEN` als Actions-Secrets fuer diesen Repo-Zweig einrichten/prüfen; einen absichtlich roten Check bis zum grünen Promote/Deploy beobachten.
 - ~~Vite-8 Rolldown `__VITE_PRELOAD__`-Blackscreen~~: `fixRolldownPreloadMarker` in beiden Vite-Configs (Capacitor-Vorbeuge).
@@ -9,6 +10,19 @@
 
 Aktive Arbeitsliste (max. 5 Punkte).
 
+
+## 2026-12-20
+
+- [ ] Töpfe-UI im Browser abnehmen (vos-fuel.web.app): Zutaten-Zeilen mit Live-Makros/Mikros, Kochtag/Header-Datum, „Nochmal kochen" + Gleich-essen; zugehörige Mikros eines echten Reis-Eier-/Goldhirse-Topfs gegenprüfen (#106).
+- [ ] #106 offen: Neuberechnung beim Ändern der Gramm eines bestehenden Topfs und Erdäpfel-Schalenanteil laut `docs/ZUTATEN-DB-TEST.md` §7 nicht vollständig geprüft.
+- [ ] `~/dev/coach-dev`: Codex-Branch mit 5 fremden Commits (nicht auf master) ungeprüft; `master` wurde nur hineingemergt.
+- [ ] Roter Lauf „Product shared-source preparation" im Meta-Repo `vitalos`, Ursache nicht geprüft.
+
+## 2026-12-09
+
+- [ ] Fiber-Tendenz: Branch `vibe/fiber-tendency` fertig (P1 App-Pfad: Heuristik + Tendenz-Pfeil Log-Tab/Dashboard + Vertex-/Foto-Prompt + Mikros-Aggregation; 208/208 Unit-Tests, build:cloud + Solo-Mikros grün) — wartet auf Parent-Push/PR gegen master. Gehört zusammen mit der DACH-SOT-Änderung im Backend-Monorepo (Branch `vibe/fiber-tendency`, dach.mjs fiber_g) und coach-dev `vibe/fiber-backend` (Python-CLI-Gemini); Befehle im Handoff /tmp/fiber-tendency-handoff.md. Worktree- Build- Symlink `~/.vibe/worktrees/backend/fuel` → fiber-dach-sot bleibt nötig, bis der SOT-Merge durch ist.
+- [ ] Nach Merge: Katalog-Bausteine um strukturiertes fiber_g-Feld ergänzen (Firestore nutrition/{uid}/meta/catalog) — Produkt-Daten-Write, Parent-Entscheidung; die Heuristik deckt die Namen inzwischen (CLEVER Basmati/Parboiled als Code-Hints).
+- [ ] Tendenz-Pfeil live abnehmen: echter Basmati-Topf (2026-12-09) muss ↓ zeigen, Naturreis-Topf muss sich klar abheben.
 
 ## 2026-11-09
 

@@ -8,6 +8,8 @@
 //   "notes"                          command = { content }           (entry.date = Tag)
 //   "micros"                         command = { items: [...] }
 
+import { matchKey } from "./kitchenLogic.js";
+
 export const LOG_KINDS = ["nutrition", "supplements"];
 export const isLogKind = kind => LOG_KINDS.includes(kind);
 
@@ -21,7 +23,9 @@ export function applyCatalogOp(items, op) {
   const list = [...(items || [])];
   if (op.op === "delete") return list.filter(i => i.id !== op.id);
   if (op.op !== "upsert" || !op.item) throw new Error("Ungültige Katalog-Änderung.");
-  const idx = list.findIndex(i => i.id === op.item.id || (op.matchName && normalizeName(i.name) === normalizeName(op.item.name)));
+  // matchName vergleicht gefaltet (matchKey): "2 Semmeln" upsertet den bestehenden
+  // "Semmel"-Eintrag statt eine Mengen-Variante anzulegen. ID-Treffer bleiben exakt.
+  const idx = list.findIndex(i => i.id === op.item.id || (op.matchName && matchKey(i.name) === matchKey(op.item.name)));
   if (idx >= 0) list[idx] = { ...op.item, id: list[idx].id }; // bestehende ID behalten (Name-Treffer)
   else list.push(op.item);
   return list;

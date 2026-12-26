@@ -3,7 +3,7 @@ import { normalizeMealMacros, mealMacrosAreValid } from "../../lib/mealMacros.js
 import { mealDetails, scaleMeal, rebaseMealPortion } from "../../lib/mealDetails.js";
 import { useEffect, useReducer, useRef, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { NotebookPen, UtensilsCrossed, Pencil, Sparkles, AlertTriangle, RefreshCw, Check, X, ScanSearch, Clock, AlignJustify, LayoutGrid, GitCommitVertical } from "lucide-react";
+import { NotebookPen, UtensilsCrossed, Pencil, Sparkles, AlertTriangle, RefreshCw, Check, X, ScanSearch, Clock, AlignJustify, LayoutGrid, GitCommitVertical, History } from "lucide-react";
 import { twMerge } from "tailwind-merge";
 import { postJson, patchJson } from "@api";
 import { patchNutritionDay, reloadNutritionDay } from "../../lib/optimisticMeal.js";
@@ -11,13 +11,19 @@ import { syncPotAfterMealChange } from "../../hooks/usePots.js";
 import { useAiMealLogger } from "../../hooks/useAiMealLogger.js";
 import { useSettings } from "../../store.js";
 import FoodSearch from "../../components/FoodSearch.jsx";
+import FiberTendencyPill from "../../components/FiberTendencyPill.jsx";
+import { Spinner } from "../../components/ui.jsx";
 import ScannerModal from "./components/ScannerModal.jsx";
 import MealListMinimal from "./components/MealListMinimal.jsx";
-import MealListDashboard, { StatTile } from "./components/MealListDashboard.jsx";
+import MealListDashboard from "./components/MealListDashboard.jsx";
 import MealListTimeline from "./components/MealListTimeline.jsx";
 import { computeMacroGoals } from "../Settings/GoalsSection.jsx";
 import { Camera, RotateCcw } from "lucide-react";
-import { sumMetric, sumCompleteMetric, formatMetric } from "../../../shared/utils/utils.js";
+import { sumMetric, sumCompleteMetric, formatMetric, formatMealMetric } from "../../../shared/utils/utils.js";
+import { useWeekLogs } from "../../hooks/weekLogs.js";
+import { shiftCalendarDay } from "../../lib/calendarDay.js";
+import { reuseMealAsDraft } from "../../lib/mealReuse.js";
+import { withComponentAmount } from "../../lib/portionScaling.js";
 import { consumeNotificationIntent } from "../../lib/notification-intents.js";
 import { missingMealMacros } from "../../lib/mealMacros.js";
 import { buildMealSavePlan } from "../../lib/mealSavePlan.js";
@@ -67,7 +73,7 @@ const inputCls = "w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4
 function Field({ label, children }) {
   return (
     <label className="grid gap-2 text-sm text-slate-300">
-      <span className="text-xs uppercase tracking-[0.18em] text-slate-500">{label}</span>
+      <span className="text-xs uppercase tracking-[0.18em] text-slate-400">{label}</span>
       {children}
     </label>
   );
@@ -107,10 +113,15 @@ export default function LogView({ date, nutrition, notes, journal, mode }) {
   const incompleteMacros = ["kcal", "protein", "carbs", "fat"].some((key) => form[key] === "" || form[key] == null || !Number.isFinite(Number(form[key])) || Number(form[key]) < 0);
   const meals = nutrition?.meals || [];
   const cloud = isCloudRuntime();
+  // Vortag für "Vom Vortag übernehmen" (#78) — eigene Woche, falls date ein Montag ist.
+  const prevDay = shiftCalendarDay(date, -1);
+  const weekLogs = useWeekLogs(prevDay || date);
+  const prevMeals = (prevDay && weekLogs.data?.[prevDay]?.meals) || [];
 
   const {
     text: aiText, setText: setAiText, loading: aiLoading, error: aiError,
     submit: handleAiLog, pendingEntries: pendingAiEntries, reanalyzePending,
+    analyzingEntryId: analyzingAiEntryId,
   } = useAiMealLogger(date);
 
   useEffect(() => {
@@ -295,6 +306,50 @@ export default function LogView({ date, nutrition, notes, journal, mode }) {
     },
   });
 
+  // Undo fürs Löschen: Eintrag bleibt 6s lang rückgängig (optimistisches Delete
+  // plus re-post mit derselben ID — siehe undoDelete).
+  const [undoMeal, setUndoMeal] = useState(null);
+  const undoTimer = useRef(null);
+  const handleDelete = (id) => {
+    const m = meals.find((x) => x.id === id);
+    deleteMeal.mutate(id);
+    if (m) {
+      setUndoMeal(m);
+      clearTimeout(undoTimer.current);
+      undoTimer.current = setTimeout(() => setUndoMeal(null), 6000);
+    }
+  };
+  const undoDeleteBody = (m) => ({
+    ...mealDetails(m),
+    id: m.id, logged_at: m.logged_at, type: m.type,
+    description: m.description, notes: m.notes || "",
+    kcal: m.kcal, protein: m.protein, carbs: m.carbs, fat: m.fat,
+    grams: m.grams ?? null, catalog_item_id: m.catalog_item_id || null,
+  });
+  const undoDelete = useMutation({
+    mutationFn: (meal) => postJson("/nutrition/log", { date, meal: undoDeleteBody(meal) }),
+    onMutate: (meal) => patchNutritionDay(qc, date, { meal: undoDeleteBody(meal) }),
+    onError: () => reloadNutritionDay(qc, date),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["nutrition", date] });
+      qc.invalidateQueries({ queryKey: ["week-logs"] });
+      qc.invalidateQueries({ queryKey: ["nutrition-history"] });
+      setUndoMeal(null);
+    },
+  });
+  const undoToast = undoMeal ? (
+    <div className="fixed bottom-4 left-1/2 z-50 flex -translate-x-1/2 items-center gap-3 rounded-2xl border border-white/10 bg-slate-900/95 px-4 py-3 shadow-xl backdrop-blur">
+      <span className="text-sm text-slate-200">Eintrag gelöscht</span>
+      <button onClick={() => undoDelete.mutate(undoMeal)} disabled={undoDelete.isPending}
+        className="rounded-xl bg-orange-400 px-3 py-1.5 text-xs font-bold text-slate-950 transition hover:bg-orange-300 disabled:opacity-50">
+        Rückgängig
+      </button>
+      <button onClick={() => setUndoMeal(null)} aria-label="Schließen" className="rounded-lg p-1 text-slate-500 transition hover:text-slate-200">
+        <X className="h-4 w-4" />
+      </button>
+    </div>
+  ) : null;
+
   // "Nochmal loggen" — legt denselben Eintrag ein weiteres Mal an, ohne
   // erneut Text eintippen oder durch den AI Logger zu müssen. Löst den Fall
   // "3x dasselbe Getränk" direkt über einen Klick pro Wiederholung.
@@ -319,6 +374,26 @@ export default function LogView({ date, nutrition, notes, journal, mode }) {
   // ID und Zeitpunkt des Duplikats vorab festlegen (variables.id bleibt die Quell-ID für repeatPendingId)
   const repeat = (meal) => repeatMeal.mutate({ ...meal, repeat_id: crypto.randomUUID(), repeat_at: new Date().toISOString() });
 
+  // Meal Reuse (#78): Mahlzeit vom Vortag als Entwurf für heute laden —
+  // eigene ID erst beim expliziten Speichern, Original bleibt unverändert.
+  const reuseFromPreviousDay = (meal) => {
+    const draft = reuseMealAsDraft(meal);
+    setScanBaseline(draft.baseline);
+    setForm(draft.form);
+    setMoveDate("");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  // Portion Scaling (#79): Menge einer einzelnen Zutat ändern — nur diese
+  // Zutat skaliert proportional, Makros werden neu aggregiert, der Rest bleibt.
+  const setComponentAmount = (index, value) => {
+    try {
+      const next = withComponentAmount(form, index, value);
+      setForm(next);
+      setScanBaseline(rebaseMealPortion(next) || (next.grams ? { ...next } : null));
+    } catch { /* ungültige Menge wird nicht übernommen */ }
+  };
+
   const totals = {
     kcal: missingMealMacros(meals).kcal ? null : sumMetric(meals, "kcal"),
     protein: missingMealMacros(meals).protein ? null : sumMetric(meals, "protein"),
@@ -337,7 +412,7 @@ export default function LogView({ date, nutrition, notes, journal, mode }) {
           aria-pressed={log_view_mode === value}
           className={twMerge(
             "flex h-8 items-center gap-1.5 rounded-full px-3 text-xs font-semibold transition",
-            log_view_mode === value ? "bg-orange-400 text-slate-950" : "text-slate-500 hover:text-slate-200"
+            log_view_mode === value ? "bg-orange-400 text-slate-950" : "text-slate-400 hover:text-slate-200"
           )}>
           <Icon className="h-3.5 w-3.5" />
           {label}
@@ -525,10 +600,14 @@ export default function LogView({ date, nutrition, notes, journal, mode }) {
             </Field>
           </div>
 
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <details className="group rounded-2xl border border-white/10 bg-slate-950/40 px-4 py-3" defaultOpen={isEditing || ["kcal", "protein", "carbs", "fat"].some((k) => form[k] != null && form[k] !== "")}>
+            <summary className="cursor-pointer list-none text-xs font-semibold uppercase tracking-[0.18em] text-slate-400 group-open:text-orange-300">
+              Nährwerte bearbeiten
+            </summary>
+            <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {[["kcal", "kcal"], ["protein", "Prot g"], ["carbs", "Carb g"], ["fat", "Fett g"]].map(([k, lbl]) => (
               <div key={k} className="grid gap-2 text-sm text-slate-300">
-                <label htmlFor={`meal-macro-${k}`} className="text-xs uppercase tracking-[0.18em] text-slate-500">{lbl}</label>
+                <label htmlFor={`meal-macro-${k}`} className="text-xs uppercase tracking-[0.18em] text-slate-400">{lbl}</label>
                 <input id={`meal-macro-${k}`} type="number" min="0" className={inputCls} value={form[k] ?? ""}
                   onChange={(e) => setMacro(k, e.target.value)} />
                 <label className="mt-1 flex items-center gap-1 text-xs text-slate-400">
@@ -541,7 +620,8 @@ export default function LogView({ date, nutrition, notes, journal, mode }) {
                 </label>
               </div>
             ))}
-          </div>
+            </div>
+          </details>
           {!validMacros && <p role="alert" className="text-xs text-amber-300">Nährwerte müssen gültige, nicht negative Zahlen sein.</p>}
           <p className="text-xs text-slate-500">Leere Nährwertfelder bleiben unbekannt; 0 steht für einen bekannten Nullwert.</p>
           {scanBaseline && rebaseMealPortion(form) && (
@@ -556,6 +636,33 @@ export default function LogView({ date, nutrition, notes, journal, mode }) {
             <p className="text-xs text-slate-500">
               Für Katalog+ gespeichert als {form.grams}g-Portion — beim erneuten Loggen aus dem Katalog später anpassbar.
             </p>
+          )}
+
+          {/* Portion Scaling (#79): Zutaten einzeln skalieren — nur die geänderte
+              Zutat rechnet ihre Nährwerte proportional mit, fehlende Werte bleiben unbekannt. */}
+          {Array.isArray(form.components) && form.components.length > 0 && (
+            <div className="rounded-2xl border border-white/10 bg-slate-950/40 px-4 py-3">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">Zutaten</p>
+              <div className="mt-3 space-y-2">
+                {form.components.map((c, i) => (
+                  <div key={`${c.name}-${i}`} className="flex items-center gap-2 text-sm">
+                    <span className="min-w-0 flex-1 truncate text-slate-200">{c.name}</span>
+                    <input
+                      type="number" min="0" step="any"
+                      aria-label={`Menge ${c.name} in Gramm`}
+                      className="w-24 rounded-xl border border-white/10 bg-slate-950/70 px-2 py-1.5 text-right text-slate-100"
+                      value={c.amount_g ?? ""}
+                      onChange={(e) => setComponentAmount(i, e.target.value)}
+                    />
+                    <span className="w-6 text-xs text-slate-500">g</span>
+                    <span className="w-20 text-right text-xs tabular-nums text-slate-400">
+                      {c.kcal != null ? `${formatMetric(c.kcal)} kcal` : "kcal ?"}
+                    </span>
+                  </div>
+                ))}
+              </div>
+              <p className="mt-2 text-xs text-slate-500">Menge ändern skaliert die Nährwerte dieser Zutat proportional — andere Zutaten bleiben gleich.</p>
+            </div>
           )}
 
           <div className="grid gap-3 sm:grid-cols-2">
@@ -593,7 +700,7 @@ export default function LogView({ date, nutrition, notes, journal, mode }) {
       formId={form.id}
       onRepeat={repeat}
       onEdit={loadForEdit}
-      onDelete={(id) => deleteMeal.mutate(id)}
+      onDelete={handleDelete}
       repeatPendingId={repeatMeal.isPending ? repeatMeal.variables?.id : null}
       totals={totals}
       goals={goals}
@@ -607,7 +714,7 @@ export default function LogView({ date, nutrition, notes, journal, mode }) {
       formId={form.id}
       onRepeat={repeat}
       onEdit={loadForEdit}
-      onDelete={(id) => deleteMeal.mutate(id)}
+      onDelete={handleDelete}
       repeatPendingId={repeatMeal.isPending ? repeatMeal.variables?.id : null}
       getTime={(m) => hhmmFromISO(m.time || m.logged_at)}
       nowLabel={nowHHMM()}
@@ -628,43 +735,86 @@ export default function LogView({ date, nutrition, notes, journal, mode }) {
                   formId={form.id}
                   onRepeat={repeat}
                   onEdit={loadForEdit}
-                  onDelete={(id) => deleteMeal.mutate(id)}
+                  onDelete={handleDelete}
         repeatPendingId={repeatMeal.isPending ? repeatMeal.variables?.id : null}
       />
     </>
   );
 
+  // Meal Reuse (#78): Panel mit den gestrigen Mahlzeiten. Nur sichtbar, wenn
+  // gestern etwas geloggt wurde — sonst kein Panel, kein Fehler.
+  const reuseBlock = prevMeals.length > 0 ? (
+    <div className="rounded-3xl border border-white/10 bg-white/5 p-5 backdrop-blur">
+      <h3 className="mb-1 flex items-center gap-2 text-sm font-semibold uppercase tracking-widest text-slate-400">
+        <History className="h-4 w-4" />
+        Vom Vortag übernehmen ({prevDay})
+      </h3>
+      <p className="mb-3 text-xs text-slate-500">Wird als Entwurf für heute geladen — anpassen und speichern, das Original bleibt unverändert.</p>
+      <div className="flex flex-wrap gap-2">
+        {prevMeals.map((m) => (
+          <button key={m.id} type="button" onClick={() => reuseFromPreviousDay(m)}
+            title={`${m.description} vom Vortag übernehmen`}
+            className="rounded-2xl border border-white/10 bg-slate-950/50 px-3.5 py-2 text-left transition hover:border-orange-400/40 hover:bg-orange-400/5 active:scale-[0.98]">
+            <span className="block max-w-[16rem] truncate text-sm font-semibold text-slate-100">{m.description}</span>
+            <span className="mt-0.5 block text-[11px] text-slate-500">
+              {MEAL_LABEL[m.type] || m.type}{m.grams ? ` · ${m.grams} g` : ""} · {formatMealMetric(m, "kcal")} kcal
+            </span>
+          </button>
+        ))}
+      </div>
+    </div>
+  ) : null;
+
   const mealListBlock = (
     <div className="rounded-3xl border border-white/10 bg-white/5 p-5 backdrop-blur">
-      <div className="mb-4 flex items-center justify-between gap-3">
-        <h3 className="text-lg font-semibold flex items-center gap-2">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <h3 className="flex items-center gap-2 text-lg font-semibold">
           <UtensilsCrossed className="h-5 w-5 text-orange-300" />
           Heutiges Log ({meals.length})
+          {/* Ballaststoff-Tendenz des Tages — geschätzt, kein Manual-Log-Feld. */}
+          <FiberTendencyPill meals={meals} />
         </h3>
-        {log_view_mode === "minimal" && viewSwitcher}
+        {viewSwitcher}
       </div>
       {mealListInner}
     </div>
   );
 
+  const pendingAiAnalyzing = pendingAiEntries.some((entry) => entry.id === analyzingAiEntryId);
   const pendingAiBlock = AI_ENABLED && cloud && pendingAiEntries.length > 0 && (
     <div className="rounded-3xl border border-amber-400/20 bg-amber-400/5 p-5 backdrop-blur">
       <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-widest text-amber-300">
-        <AlertTriangle className="h-4 w-4" />
-        Wartet auf Analyse ({pendingAiEntries.length})
+        {pendingAiAnalyzing ? (
+          <>
+            <Spinner className="text-base leading-none" />
+            Gespeichert — KI analysiert ({pendingAiEntries.length})
+          </>
+        ) : (
+          <>
+            <AlertTriangle className="h-4 w-4" />
+            Analyse ausstehend ({pendingAiEntries.length})
+          </>
+        )}
       </h3>
       <div className="space-y-2">
         {pendingAiEntries.map((entry) => (
           <div key={entry.id} className="flex items-center justify-between gap-3 rounded-2xl border border-white/5 bg-slate-900/40 px-4 py-3">
             <div className="min-w-0 flex-1 truncate text-sm text-slate-200">{entry.text}</div>
-            <button
-              onClick={() => reanalyzePending.mutate(entry)}
-              disabled={reanalyzePending.isPending && reanalyzePending.variables?.id === entry.id}
-              title="Neu analysieren"
-              className="flex shrink-0 items-center gap-1.5 rounded-full bg-amber-500/15 px-3 py-1.5 text-xs font-semibold text-amber-300 hover:bg-amber-500/25 transition-colors">
-              <RefreshCw className={twMerge("h-3.5 w-3.5", reanalyzePending.isPending && reanalyzePending.variables?.id === entry.id && "animate-spin")} />
-              Neu analysieren
-            </button>
+            {entry.id === analyzingAiEntryId ? (
+              <span className="flex shrink-0 items-center gap-1.5 text-xs font-semibold text-amber-300">
+                <Spinner className="text-sm leading-none" />
+                wird analysiert
+              </span>
+            ) : (
+              <button
+                onClick={() => reanalyzePending.mutate(entry)}
+                disabled={reanalyzePending.isPending && reanalyzePending.variables?.id === entry.id}
+                title="Neu analysieren"
+                className="flex shrink-0 items-center gap-1.5 rounded-full bg-amber-500/15 px-3 py-1.5 text-xs font-semibold text-amber-300 hover:bg-amber-500/25 transition-colors">
+                <RefreshCw className={twMerge("h-3.5 w-3.5", reanalyzePending.isPending && reanalyzePending.variables?.id === entry.id && "animate-spin")} />
+                Neu analysieren
+              </button>
+            )}
           </div>
         ))}
       </div>
@@ -705,7 +855,7 @@ export default function LogView({ date, nutrition, notes, journal, mode }) {
           id="journal-notes"
           className={twMerge(
             "w-full rounded-2xl border border-white/10 bg-slate-950/70 p-4 text-slate-100 placeholder-slate-500 focus:ring-2 focus:ring-sky-400/50 outline-none transition-all",
-            log_view_mode === "minimal" ? "min-h-[500px]" : "min-h-[160px]"
+            log_view_mode === "minimal" ? "min-h-[240px]" : "min-h-[160px]"
           )}
           value={notesReady || editor.dirty ? text : ""}
           onChange={(e) => dispatchNotes({ type: "edit", text: e.target.value })}
@@ -777,28 +927,18 @@ export default function LogView({ date, nutrition, notes, journal, mode }) {
     </>
   );
 
-  // Dashboard-Modus: Tagesbilanz-Kacheln laufen über die volle Breite,
-  // statt in der Meal-Card versteckt zu sein (showTotals=false oben).
-  const dashboardTotalsRow = (
-    <div className="grid grid-cols-4 gap-3">
-      <StatTile label="Kcal" value={totals.kcal} unit="" goal={goals.kcal_goal} color="#fb923c" />
-      <StatTile label="Protein" value={totals.protein} unit="g" goal={goals.protein_goal} color="#34d399" />
-      <StatTile label="Carbs" value={totals.carbs} unit="g" goal={goals.carbs_goal} color="#38bdf8" />
-      <StatTile label="Fett" value={totals.fat} unit="g" goal={goals.fat_goal} color="#a78bfa" />
-    </div>
-  );
-
+  // Dashboard-Modus: Tagesbilanz-Kacheln entfernt — der App-Header (main.jsx)
+  // zeigt die Tagessumme bereits; doppelt war redundant.
   if (log_view_mode === "dashboard") {
     return (
       <div className="space-y-6">
+        {undoToast}
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <UtensilsCrossed className="h-6 w-6 text-orange-300" />
             <h2 className="text-2xl font-bold tracking-tight">Dashboard</h2>
           </div>
-          {viewSwitcher}
         </div>
-        {dashboardTotalsRow}
         <div className="grid gap-8 lg:grid-cols-2">
           <section className="space-y-6">
             <details className="group rounded-3xl border border-white/10 bg-white/5 backdrop-blur open:pb-2">
@@ -808,6 +948,7 @@ export default function LogView({ date, nutrition, notes, journal, mode }) {
               <div className="space-y-6 px-5 pb-5">{loggingBlock}</div>
             </details>
             {mealListBlock}
+            {reuseBlock}
             {pendingAiBlock}
           </section>
           <section className="space-y-6">
@@ -825,12 +966,12 @@ export default function LogView({ date, nutrition, notes, journal, mode }) {
   if (log_view_mode === "timeline") {
     return (
       <div className="space-y-6">
+        {undoToast}
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <UtensilsCrossed className="h-6 w-6 text-orange-300" />
             <h2 className="text-2xl font-bold tracking-tight">Timeline</h2>
           </div>
-          {viewSwitcher}
         </div>
         <details className="group rounded-3xl border border-white/10 bg-white/5 backdrop-blur">
           <summary className="cursor-pointer list-none p-5 text-sm font-semibold uppercase tracking-widest text-slate-400 group-open:text-orange-300">
@@ -839,6 +980,7 @@ export default function LogView({ date, nutrition, notes, journal, mode }) {
           <div className="space-y-6 px-5 pb-5">{loggingBlock}</div>
         </details>
         {mealListBlock}
+        {reuseBlock}
         {pendingAiBlock}
         <div className="grid gap-6 lg:grid-cols-2">
           {journalBlock}
@@ -849,6 +991,7 @@ export default function LogView({ date, nutrition, notes, journal, mode }) {
 
   return (
     <div className="grid gap-8 lg:grid-cols-2">
+      {undoToast}
       {/* Left Column: Food Logging */}
       <section className="space-y-6">
         <div className="flex items-center gap-3">
@@ -857,6 +1000,7 @@ export default function LogView({ date, nutrition, notes, journal, mode }) {
         </div>
         {loggingBlock}
         {mealListBlock}
+        {reuseBlock}
         {pendingAiBlock}
       </section>
 

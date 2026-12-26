@@ -1,8 +1,11 @@
 import React from "react";
-import { NUTRIENTS, pctColor } from "./utils.js";
+import { GRID_NUTRIENTS, pctColor } from "./utils.js";
 
 function Cell({ pct, dach, unit, avg, coverage, onClick }) {
-  const { bg, text } = pctColor(pct);
+  // Relativen Bereich kennen, auch wenn nur die Menge vorliegt:
+  // Farbe wird aus avg/dach abgeleitet, wenn percent_of_dach fehlt.
+  const relPct = pct ?? (avg != null && dach > 0 ? (avg / dach) * 100 : null);
+  const { bg, text } = pctColor(relPct);
   const formattedAvg = avg == null ? null : Number(avg).toLocaleString("de-AT", { maximumFractionDigits: 1 });
   const formattedPct = pct == null ? null : Math.round(pct);
   const title = pct != null
@@ -38,7 +41,8 @@ export default function MicrosGrid({ weeks, results, onCellClick }) {
           </div>
         ))}
 
-        {NUTRIENTS.map(({ key, label, unit }) => (
+        {/* GRID_NUTRIENTS ohne Makro-Keys (Ballaststoffe) und EPA+DHA-Summenzeile */}
+        {GRID_NUTRIENTS.map(({ key, label, unit }) => (
           <React.Fragment key={key}>
             <div className="sticky left-0 z-[1] flex items-center rounded-l-lg bg-slate-900/95 pr-2 text-xs font-medium text-slate-200 sm:text-sm">
               {label}

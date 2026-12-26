@@ -1,14 +1,15 @@
 #!/bin/bash
-# pre-push hook: bei einem direkten Push auf master baut und deployt er
-# Firebase, wenn relevante Frontend-Dateien im Diff sind (sw cache-busting
-# version wird erst nach dem Build in dist-firebase/ gestempelt,
-# scripts/stamp-sw.mjs — public/sw.js bleibt dabei unverändert, siehe
-# .githooks/README.md).
+# pre-push hook — fuel-dev
 #
 # Trunk-basiert (Entscheid 2026-11-30, vos#187): master ist der einzige
 # Hauptbranch. Arbeit läuft auf codex/ vibe/ claude/ research/ orch/, der PR
-# geht gegen master, der Org-Bot mergt bei grünen Checks, der Live-Deploy
-# läuft in der CI. Ein Push auf dev promoted nicht und spiegelt kein Staging.
+# geht gegen master, der Org-Bot mergt bei grünen Checks, und der Live-Deploy
+# läuft ausschließlich in der CI (deploy-master.yml).
+#
+# Retired (2026-12-05): Dieser Hook baute und deployte bei Direkt-Pushes auf
+# master lokal zu Firebase. Im trunk-basierten Setup deployt die CI denselben
+# Push zusätzlich — Doppelt-Deploy mit Rennen um denselben Hosting-Stand.
+# Der Hook gibt jetzt nur noch Hinweise; gebaut und deployed wird die CI.
 #
 # Runs once per push (not per ref), reads pushed refs from stdin.
 
@@ -26,49 +27,13 @@ while read -r local_ref _local_sha _remote_ref _remote_sha; do
   break
 done <<< "$pushed_refs"
 
-# dist-firebase/ ist Build-Output — nie selbst ein Deploy-Grund, sonst
-# triggert der Hook sich bei jedem Push auf sich selbst.
-SKIP='(^|/)(AGENTS\.md|README([^/]*)?\.md)$|(^|/)docs/|\.(md|mdx|markdown|txt|bak)$|^dist-firebase/'
-TRIGGER='^(src/|public/|index.html$|vite.config|package.json$|firebase.json$|mini-app.json$|scripts/mini-app-shell/|scripts/fuel-sw-extra.js$|firestore.rules$)'
-
-should_deploy=false
-
-while read -r local_ref local_sha remote_ref remote_sha; do
+# Direkter Push auf master (Ausnahmeweg — normal läuft alles über PRs):
+# die CI (Live Deploy (Fuel master)) baut und deployed diesen Stand.
+while read -r local_ref _local_sha remote_ref _remote_sha; do
   [ -z "$local_ref" ] && continue
-  branch="${local_ref#refs/heads/}"
-  [ "$branch" != "master" ] && continue
-
-  if [ "$remote_sha" = "0000000000000000000000000000000000000000" ]; then
-    range="$local_sha"
-    changed=$(git diff-tree --no-commit-id --name-only -r "$range")
-  else
-    changed=$(git diff --name-only "$remote_sha" "$local_sha")
-  fi
-
-  relevant=$(echo "$changed" | grep -Ev "$SKIP" || true)
-  if echo "$relevant" | grep -Eq "$TRIGGER"; then
-    should_deploy=true
-  fi
+  [ "${local_ref#refs/heads/}" = "master" ] || continue
+  echo "Hinweis: Direkt-Push auf master — die CI baut und deployed diesen Stand jetzt (Live Deploy (Fuel master)). Kein lokaler Deploy mehr über diesen Hook." >&2
+  break
 done <<< "$pushed_refs"
 
-if [ "$should_deploy" != true ]; then
-  exit 0
-fi
-
-if command -v gum >/dev/null 2>&1; then
-  gum log --level info "fuel-dev: relevante Änderungen im Push zu master — baue + deploye zu Firebase…"
-else
-  echo "🔍 fuel-dev: relevante Änderungen im Push zu master — baue + deploye zu Firebase…"
-fi
-
-pnpm run firebase
-status=$?
-
-if [ $status -ne 0 ]; then
-  echo "❌ pnpm run firebase fehlgeschlagen — Push wird abgebrochen (kein halb-deployter Stand)." >&2
-  echo "   Mit 'git push --no-verify' kannst du den Hook überspringen, falls das Absicht ist." >&2
-  exit 1
-fi
-
-echo "✅ Deploy abgeschlossen."
 exit 0

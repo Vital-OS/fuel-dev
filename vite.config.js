@@ -80,6 +80,8 @@ export default defineConfig(async () => {
     build: {
       outDir,
       emptyOutDir: true,
+      // Firebase/Icons-Chunks sind bewusst groß (vendor, manuell gesplittet) — Warnung ab 1200 kB stumm.
+      chunkSizeWarningLimit: 1200,
       rollupOptions: {
         output: {
           // Vite 8/Rolldown: manualChunks must be a function (object form throws).
@@ -99,20 +101,26 @@ export default defineConfig(async () => {
     },
     server: {
       host: '127.0.0.1',
-      port: 9001,
+      port: 5173,
       strictPort: true,
       hmr: {
         host: '127.0.0.1',
-        port: 9001,
-        clientPort: 9001,
+        port: 5173,
+        clientPort: 5173,
         protocol: 'ws',
       },
+      // Lokales Backend ist die coach-api (python, systemd user service) auf :9150.
+      // v4 hängt dort unter /api/fuel/* — der Client ruft bare Pfade, daher Rewrite.
+      // Der alte Node-v3-Stack auf :9000/:9080 ist abgelöst.
       proxy: {
-        '/nutrition': 'http://127.0.0.1:9000',
-        '/supplements': 'http://127.0.0.1:9000',
-        '/fuel': 'http://127.0.0.1:9000',
-        '/health': 'http://127.0.0.1:9000',
-        '/api': 'http://127.0.0.1:9080',
+        '/nutrition': { target: 'http://127.0.0.1:9150', rewrite: (p) => '/api/fuel' + p },
+        '/supplements': { target: 'http://127.0.0.1:9150', rewrite: (p) => '/api/fuel' + p },
+        '/journal': { target: 'http://127.0.0.1:9150', rewrite: (p) => '/api/fuel' + p },
+        '/fuel': 'http://127.0.0.1:9150',
+        '/coach': 'http://127.0.0.1:9150',
+        '/v4': 'http://127.0.0.1:9150',
+        '/health': 'http://127.0.0.1:9150',
+        '/api': 'http://127.0.0.1:9150',
       },
     },
   }

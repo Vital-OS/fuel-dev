@@ -100,3 +100,25 @@ textarea {
 }
 
 @page { margin: 15mm; }
+
+/* Dashboard State-Signale (Issues #88/#89/#91) */
+@keyframes fuel-wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-8deg); }
+  75% { transform: rotate(8deg); }
+}
+.icon-wiggle { animation: fuel-wiggle 1.6s ease-in-out infinite; }
+
+@keyframes fuel-float-up {
+  0% { opacity: 0; transform: translateY(6px) scale(0.9); }
+  15% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-56px) scale(1.05); }
+}
+.fuel-float-up { animation: fuel-float-up 1.1s ease-out forwards; }
+
+@keyframes fuel-ripple {
+  0% { transform: scale(1); }
+  40% { transform: scale(0.92); }
+  100% { transform: scale(1); }
+}
+.fuel-ripple { animation: fuel-ripple 0.25s ease-out; }

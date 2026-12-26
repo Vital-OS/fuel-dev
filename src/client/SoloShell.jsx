@@ -152,7 +152,7 @@ export default function SoloShell() {
       <IosInstallHint />
       <div className="min-h-screen text-slate-100" style={{ paddingTop: "env(safe-area-inset-top)", paddingBottom: "env(safe-area-inset-bottom)" }}>
         <div className="mx-auto w-full max-w-[1100px] px-3 py-3 sm:px-6">
-          <header className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 backdrop-blur">
+          {SOLO !== "supplements" && <header className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 backdrop-blur">
             <div className="flex items-center gap-3">
               <tab.Icon className={`h-5 w-5 ${SOLO === "supplements" ? "text-lime-300" : "text-orange-300"}`} />
               <h1 className="text-lg font-semibold tracking-tight">{tab.label}</h1>
@@ -175,7 +175,7 @@ export default function SoloShell() {
                 </button>
               )}
             </div>
-          </header>
+          </header>}
 
           <main>
             {!authReady ? (

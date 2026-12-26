@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { format, parseISO } from "date-fns";
 import { de } from "date-fns/locale";
-import { Pill, Plus } from "lucide-react";
+import { ChevronLeft, ChevronRight, Pill, Plus } from "lucide-react";
 import WeeklyTracker from "./Supplements/WeeklyTracker.jsx";
 import DailyChecklist from "./Supplements/DailyChecklist.jsx";
 import QuickLog from "./Supplements/QuickLog.jsx";
@@ -14,7 +14,7 @@ import { routineProgress, isDueToday } from "./Supplements/utils.js";
 import { useQueryClient } from "@tanstack/react-query";
 
 import ReminderSettings from "./Supplements/ReminderSettings.jsx";
-const TABS = [["routine", "Tagesroutine"], ["week", "Wochentracker"], ["log", "Einnahmen"], ["catalog", "Mein Katalog"], ["insights", "Auswertung"], ...(import.meta.env.VITE_SOLO === "supplements" ? [["reminders", "Erinnerungen"]] : [])];
+const TABS = [["week", "Wochentracker"], ["log", "Einnahmen"], ["catalog", "Katalog"], ["insights", "Auswertung"], ...(import.meta.env.VITE_SOLO === "supplements" ? [["reminders", "Erinnerungen"]] : [])];
 const MICROS_DRILLDOWN_KEY = "fuel:micros-entry-focus";
 
 export default function SupplementsView({ date, sup, catalog = [], suppLog, onDateChange }) {
@@ -36,29 +36,50 @@ export default function SupplementsView({ date, sup, catalog = [], suppLog, onDa
   }, [date]);
 
   return (
-    <section className="space-y-5">
-      <div className="relative overflow-hidden rounded-3xl border border-lime-300/20 bg-gradient-to-br from-lime-400/15 via-emerald-400/5 to-slate-950 p-5 sm:p-7">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div>
-            <p className="mb-2 flex items-center gap-2 text-xs uppercase tracking-widest text-lime-300"><Pill className="h-4 w-4" /> Deine Routine</p>
-            <h2 className="text-2xl font-semibold sm:text-3xl">Kleine Schritte. Jeden Tag.</h2>
-            <p className="mt-2 text-sm text-slate-300">{format(parseISO(date), "EEEE, d. MMMM yyyy", { locale: de })}</p>
+    <section className="space-y-3">
+      <header className="rounded-2xl border border-white/10 bg-slate-950/60 p-3">
+        <div className="flex min-w-0 items-center gap-2">
+          <Pill className="h-5 w-5 shrink-0 text-lime-300" />
+          <h2 className="text-lg font-semibold">Supplements</h2>
+          <div className="ml-auto flex items-center gap-1">
+            <button type="button" aria-label="Voriger Tag" onClick={() => onDateChange?.(format(new Date(new Date(`${date}T12:00:00`).getTime() - 86400000), "yyyy-MM-dd"))} className="rounded-lg p-2 hover:bg-white/10"><ChevronLeft className="h-4 w-4" /></button>
+            <time dateTime={date} className="whitespace-nowrap text-xs text-slate-300">{format(parseISO(date), "EEE, d. MMM", { locale: de })}</time>
+            <button type="button" aria-label="Nächster Tag" onClick={() => onDateChange?.(format(new Date(new Date(`${date}T12:00:00`).getTime() + 86400000), "yyyy-MM-dd"))} className="rounded-lg p-2 hover:bg-white/10"><ChevronRight className="h-4 w-4" /></button>
           </div>
-          <button onClick={() => setAdding(true)} className="inline-flex items-center gap-2 rounded-full bg-lime-300 px-4 py-3 text-sm font-semibold text-slate-950 hover:bg-lime-200"><Plus className="h-4 w-4" /> Supplement anlegen</button>
+          <button onClick={() => setAdding(true)} aria-label="Supplement hinzufügen" className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-lime-300 px-3 py-2 text-sm font-semibold text-slate-950 hover:bg-lime-200"><Plus className="h-4 w-4" /><span className="hidden min-[440px]:inline">Supplement</span></button>
         </div>
-        <div className="mt-6 grid grid-cols-3 gap-3">
-          {[[progress.completed + "/" + progress.due.length, "Plan erfüllt"], [progress.remaining, "Noch offen"], [intakes.length, "Einnahmen"]].map(([value, label]) => <div key={label} className="rounded-2xl bg-slate-950/40 p-3 sm:p-4"><div className="text-2xl font-semibold text-lime-200">{value}</div><div className="mt-1 text-xs text-slate-400">{label}</div></div>)}
+        <div className="mt-2 flex items-center gap-3">
+          <span className="shrink-0 text-xs font-medium text-slate-200">{progress.completed}/{progress.due.length} erledigt</span>
+          <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/10" role="progressbar" aria-label="Tagesstand" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress.percent}><div className="h-full rounded-full bg-lime-300 transition-all" style={{ width: `${progress.percent}%` }} /></div>
         </div>
-        <div className="mt-4 h-2 overflow-hidden rounded-full bg-white/10" role="progressbar" aria-label="Erfüllte Tagesroutine" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress.percent}><div className="h-full rounded-full bg-lime-300 transition-all" style={{ width: `${progress.percent}%` }} /></div>
-        <p className="mt-2 text-xs text-slate-400">{!progress.due.length ? "Kein Plan für diesen Tag. Lege deinen Rhythmus im Katalog fest." : progress.remaining ? `${progress.remaining} geplante Supplements noch offen.` : "Alle geplanten Supplements erfasst."}</p>
-      </div>
-      <nav aria-label="Supplement-Bereiche" className="grid grid-cols-2 gap-2 rounded-2xl border border-white/10 bg-slate-950/50 p-2 sm:grid-cols-3 lg:grid-cols-6">
-        {TABS.map(([key, label]) => <button key={key} aria-current={tab === key ? "page" : undefined} onClick={() => setTab(key)} className={`rounded-xl px-3 py-3 text-sm font-medium transition ${tab === key ? "bg-lime-300 text-slate-950" : "text-slate-400 hover:bg-white/5 hover:text-white"}`}>{label}</button>)}
+      </header>
+      <nav aria-label="Supplement-Bereiche" style={{ scrollbarWidth: "none" }} className="-mx-1 flex gap-1 overflow-x-auto px-1 pb-1">
+        {TABS.map(([key, label]) => <button key={key} aria-current={tab === key ? "page" : undefined} onClick={() => setTab(key)} className={`shrink-0 rounded-xl px-3 py-2.5 text-xs font-medium transition ${tab === key ? "bg-lime-300 text-slate-950" : "border border-white/10 bg-slate-950/50 text-slate-400 hover:bg-white/5 hover:text-white"}`}>{label}</button>)}
       </nav>
-      {!catalog.length && <div className="rounded-3xl border border-dashed border-lime-300/30 p-6 text-center"><Pill className="mx-auto mb-3 h-8 w-8 text-lime-300" /><h3 className="text-lg font-semibold">Dein persönlicher Supplement-Plan</h3><p className="mx-auto my-3 max-w-md text-sm text-slate-400">Lege dein erstes Produkt mit deiner eigenen Dosis und deinem Rhythmus an. Danach kannst du Einnahmen direkt abhaken.</p><button onClick={() => setAdding(true)} className="rounded-full bg-lime-300 px-4 py-2 text-sm font-semibold text-slate-950">Erstes Supplement anlegen</button></div>}
-      {tab === "routine" && <div className="space-y-5"><DailyChecklist date={date} catalog={catalog} intakes={intakes} /><QuickLog date={date} catalog={catalog} stats={stats} /><WeeklyTracker key={date} date={date} catalog={catalog} onDateChange={onDateChange} /></div>}
+      <DailyChecklist date={date} catalog={catalog} intakes={intakes} />
+      {!catalog.length && (
+        <div className="rounded-3xl border border-dashed border-lime-300/30 p-6 text-center">
+          <Pill className="mx-auto mb-3 h-8 w-8 text-lime-300" />
+          <h3 className="text-lg font-semibold">Dein persönlicher Supplement-Plan</h3>
+          <p className="mx-auto mt-2 max-w-md text-sm text-slate-400">Fang in drei Schritten an — Name und Dosis reichen völlig:</p>
+          <ol className="mx-auto my-5 grid max-w-lg gap-2 text-left sm:grid-cols-3">
+            {[
+              ["1", "Produkt anlegen", "Name + Dosis, z. B. „Magnesium 400 mg“"],
+              ["2", "Wann nimmst du es?", "Tageszeit wählen — Rhythmus ist optional"],
+              ["3", "Täglich abhaken", "Erscheint dann in deiner Tagesroutine"],
+            ].map(([n, t, d]) => (
+              <li key={n} className="rounded-2xl bg-slate-950/40 p-3">
+                <span className="mb-1 inline-flex h-6 w-6 items-center justify-center rounded-full bg-lime-300 text-xs font-bold text-slate-950">{n}</span>
+                <div className="text-sm font-semibold text-slate-100">{t}</div>
+                <div className="mt-0.5 text-xs text-slate-400">{d}</div>
+              </li>
+            ))}
+          </ol>
+          <button onClick={() => setAdding(true)} className="rounded-full bg-lime-300 px-5 py-2.5 text-sm font-semibold text-slate-950 hover:bg-lime-200">Erstes Supplement anlegen</button>
+        </div>
+      )}
       {tab === "week" && <WeeklyTracker key={date} date={date} catalog={catalog} onDateChange={onDateChange} />}
-      {tab === "log" && <div className="grid items-start gap-5 lg:grid-cols-2"><SupplementLogger key={date} date={date} catalog={catalog} intakes={intakes} /><TodayStack date={date} intakes={intakes} focusIntakeId={focusIntakeId} /></div>}
+      {tab === "log" && <div className="space-y-5"><QuickLog date={date} catalog={catalog} stats={stats} /><div className="grid items-start gap-5 lg:grid-cols-2"><SupplementLogger key={date} date={date} catalog={catalog} intakes={intakes} /><TodayStack date={date} intakes={intakes} focusIntakeId={focusIntakeId} /></div></div>}
       {tab === "catalog" && <CatalogCard catalog={catalog} />}
       {tab === "insights" && <StatsCard stats={stats} />}
       {tab === "reminders" && <ReminderSettings />}

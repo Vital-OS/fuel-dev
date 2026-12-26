@@ -6,6 +6,7 @@ import { computeFastingWindows } from "../../../../shared/utils/fasting.mjs";
 import { projectCloudLog, outboxEntries, projectCloudCatalog, hasPendingFor } from "../../cloudOutbox.js";
 import { mergeHistoryWithPending } from "../../historyLogs.js";
 import { componentSnapshot, microSnapshot } from "../../catalogMeal.js";
+import { estimateMealFiber } from "../../fiberTendency.js";
 /**
  * Firestore Nutrition — Katalog, Tages-Logs, History, Wochen-Mikros
  *
@@ -208,12 +209,19 @@ function computeMealMicroTotals(meals, catalog, microsMap) {
   const missing = [];
   for (const meal of meals || []) {
     const micros = resolveMealMicros(meal, catalog, microsMap);
+    // Ballaststoffe sind per Definition geschätzt (fiberTendency.js) und
+    // fließen auch ohne Mikro-Profil in die Tages-/Wochensumme — die
+    // Tendenz darf nicht an der KI-Verfügbarkeit hängen (STORE_BUILD
+    // läuft ohne KI). Ein fehlender fiber_g-Wert wird angereichert, ein
+    // vorhandener (auch 0 = bekannter Nullwert) nie überschrieben.
     if (!micros) {
+      totals.fiber_g = Math.round((totals.fiber_g + estimateMealFiber(meal)) * 10) / 10;
       complete = false;
       const catalogEntry = catalog.find((i) => (meal.catalog_id && i.id === meal.catalog_id) || i.name === meal.description);
       missing.push(catalogEntry?.name || meal.description);
       continue;
     }
+    if (!Number.isFinite(Number(micros.fiber_g)) || Number(micros.fiber_g) < 0) micros.fiber_g = estimateMealFiber(meal);
     for (const k of MICRO_KEYS) {
       totals[k] = Math.round((totals[k] + (micros[k] ?? 0)) * 10) / 10;
     }
@@ -291,7 +299,12 @@ export async function getWeeklyMicros(year, week) {
         catalog_item_id: m.catalog_item_id || m.catalog_id || null,
         source: m.source || null,
         ...mealComponentTrace(m, catalog),
-        micros: m.micros,
+        // computeMealMicroTotals hat fiber_g bei vorhandenen micros bereits
+        // angereichert; Einträge ohne Mikro-Profil bekommen hier ein reines
+        // fiber-Objekt, damit nutrientCoverage fiber nicht als „partial"
+        // wertet und den %-Wert nullt — Ballaststoffe sind immer geschätzt
+        // und damit immer bekannt. Andere Mikros bleiben unberührt.
+        micros: m.micros || { fiber_g: estimateMealFiber(m) },
         micros_meta: m.micros_meta || null,
       }));
     for (const intake of suppLog.intakes || []) {

@@ -1,5 +1,6 @@
 import { Flame } from "lucide-react";
 import { useMealStreak } from "../../hooks/useNutrition.js";
+import { CardHeader, CardSkeleton } from "../../components/ui.jsx";
 
 export default function MealStreakWidget({ activeDate }) {
   const { data, isLoading } = useMealStreak(activeDate);
@@ -11,20 +12,16 @@ export default function MealStreakWidget({ activeDate }) {
   const isRecord = current > 0 && current === best;
 
   return (
-    <section className="rounded-3xl border border-white/10 bg-white/5 p-5 backdrop-blur">
-      <div className="mb-4 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <Flame className={`h-5 w-5 ${current > 0 ? "text-orange-400" : "text-slate-500"}`} />
-          <h2 className="text-lg font-semibold">Logging-Streak</h2>
-        </div>
+    <section className="rounded-3xl border border-white/10 bg-white/5 p-4 backdrop-blur sm:p-5 transition hover:border-white/20">
+      <CardHeader icon={Flame} title="Logging-Streak" accent={current > 0 ? "text-orange-400" : "text-slate-500"}>
         {isRecord && (
           <span className="rounded-full border border-orange-400/30 bg-orange-500/10 px-3 py-1 text-xs uppercase tracking-[0.18em] text-orange-300">
             Rekord
           </span>
         )}
-      </div>
+      </CardHeader>
       {isLoading ? (
-        <p className="text-sm text-slate-400">Lade Streak…</p>
+        <CardSkeleton rows={2} />
       ) : (
         <div className="flex items-end justify-between gap-4">
           <div>

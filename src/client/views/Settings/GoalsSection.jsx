@@ -67,7 +67,7 @@ export default function GoalsSection({
   inputCls = defaultInputCls,
 }) {
   const {
-    kcal_goal, protein_goal, water_goal, carb_ratio,
+    kcal_goal, protein_goal, water_goal, meals_goal, nudges_enabled, carb_ratio,
     age, gender, height_cm, weight_kg, activity_level, protein_per_kg,
     setSetting,
   } = useSettings();
@@ -182,7 +182,30 @@ export default function GoalsSection({
             className={inputCls}
           />
         </div>
+        <div>
+          <label className={labelCls}>Mahlzeiten pro Tag</label>
+          <input
+            type="number" value={meals_goal} min={1} max={10} step={1}
+            onChange={e => setSetting("meals_goal", Number(e.target.value))}
+            className={inputCls}
+          />
+        </div>
       </div>
+
+      <label className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-slate-950/60 px-4 py-3">
+        <div>
+          <div className="text-sm text-slate-200">Zeitbewusste Nudges</div>
+          <div className="text-xs text-slate-500">
+            Fortschritt in Relation zur Tageszeit („es ist schon 18 Uhr“) — max. 1 Hinweis, 2 h Pause nach dem Loggen.
+          </div>
+        </div>
+        <input
+          type="checkbox"
+          checked={nudges_enabled}
+          onChange={e => setSetting("nudges_enabled", e.target.checked)}
+          className="h-4 w-4 shrink-0 accent-orange-400"
+        />
+      </label>
     </section>
   );
 }

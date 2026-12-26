@@ -23,8 +23,9 @@ export async function persistPlan(deps, plan, { saveFirst = true } = {}) {
   let kind = op.kind;
   if (kind === "patch") {
     // Wurde die Mahlzeit im Log-Tab gelöscht, würde das Patchen scheitern — dann neu anlegen (frische ID, Tombstone-sicher).
+    // null = unbekannt (offline/langsam): als vorhanden behandeln; das Patchen läuft über die Outbox.
     const meals = await deps.dayMeals(date);
-    if (!meals.some((m) => m.id === mealId)) {
+    if (meals && !meals.some((m) => m.id === mealId)) {
       mealId = deps.newId();
       kind = "add";
       pot = { ...pot, days: { ...pot.days, [date]: { fraction: plan.fraction, meal_id: mealId } } };

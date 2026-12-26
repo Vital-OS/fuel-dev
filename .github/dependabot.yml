@@ -3,11 +3,10 @@ version: 2
 updates:
 - package-ecosystem: github-actions
   schedule:
-    interval: weekly
-    day: monday
+    interval: monthly
     time: '07:00'
     timezone: Europe/Vienna
-  open-pull-requests-limit: 5
+  open-pull-requests-limit: 2
   commit-message:
     prefix: ci
   directory: /
@@ -17,11 +16,10 @@ updates:
       - '*'
 - package-ecosystem: npm
   schedule:
-    interval: weekly
-    day: monday
+    interval: monthly
     time: '07:00'
     timezone: Europe/Vienna
-  open-pull-requests-limit: 5
+  open-pull-requests-limit: 2
   commit-message:
     prefix: deps
   directories:
@@ -33,11 +31,12 @@ updates:
   # Solange pnpm-workspace.yaml diese Overrides pinnt (Rolldown-Preload,
   # Motion-Linie), hebt Dependabot sie nicht an. pnpm ändert sonst nichts
   # und der Lauf endet rot.
-  # websocket-driver und cross-spawn stehen bewusst nicht auf ignore:
+  # websocket-driver, cross-spawn und protobufjs stehen bewusst nicht auf ignore:
   # die Security-Linie sind die Overrides in pnpm-workspace.yaml
-  # (^0.8.1 bzw. cross-spawn@^7 ^7.1.0). ignore würde den nächsten
-  # Advisory-Lauf mit unterdrücken. /deploy/runtime ist kein
-  # Version-Update-Ziel; derselbe websocket-driver-Override liegt dort.
+  # (^0.8.1 bzw. cross-spawn@^7 ^7.1.0; protobufjs ^7.6.6 nur in
+  # /deploy/runtime). ignore würde den nächsten Advisory-Lauf mit
+  # unterdrücken. /deploy/runtime ist kein Version-Update-Ziel; dort liegen
+  # der websocket-driver-Override und der protobufjs-Override.
   ignore:
   - dependency-name: vite
   - dependency-name: "@vitejs/plugin-react"
@@ -46,8 +45,10 @@ updates:
   - dependency-name: framer-motion
   - dependency-name: motion-dom
   - dependency-name: motion-utils
+  - dependency-name: "*"
+    update-types: ["version-update:semver-major"]
   cooldown:
-    default-days: 7
+    default-days: 14
   groups:
     minor-and-patch:
       update-types:
@@ -55,16 +56,18 @@ updates:
       - patch
 - package-ecosystem: npm
   schedule:
-    interval: weekly
-    day: monday
+    interval: monthly
     time: '07:00'
     timezone: Europe/Vienna
-  open-pull-requests-limit: 5
+  open-pull-requests-limit: 2
   commit-message:
     prefix: deps
   directory: /functions
   cooldown:
-    default-days: 7
+    default-days: 14
+  ignore:
+  - dependency-name: "*"
+    update-types: ["version-update:semver-major"]
   groups:
     minor-and-patch:
       update-types:
@@ -72,17 +75,19 @@ updates:
       - patch
 - package-ecosystem: pip
   schedule:
-    interval: weekly
-    day: monday
+    interval: monthly
     time: '07:00'
     timezone: Europe/Vienna
-  open-pull-requests-limit: 5
+  open-pull-requests-limit: 2
   commit-message:
     prefix: deps
   directories:
   - /
   cooldown:
-    default-days: 7
+    default-days: 14
+  ignore:
+  - dependency-name: "*"
+    update-types: ["version-update:semver-major"]
   groups:
     minor-and-patch:
       update-types:

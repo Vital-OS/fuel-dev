@@ -1,5 +1,6 @@
 import { Sunrise } from "lucide-react";
 import { useFirstMealTrend } from "../../hooks/useNutrition.js";
+import { CardHeader, CardSkeleton } from "../../components/ui.jsx";
 
 const fmtTime = (minutes) => {
   if (minutes == null) return "—";
@@ -25,18 +26,14 @@ export default function FirstMealTrend({ activeDate }) {
   };
 
   return (
-    <section className="rounded-3xl border border-white/10 bg-white/5 p-5 backdrop-blur">
-      <div className="mb-4 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <Sunrise className="h-5 w-5 text-amber-300" />
-          <h2 className="text-lg font-semibold">Erste Mahlzeit</h2>
-        </div>
+    <section className="rounded-3xl border border-white/10 bg-white/5 p-4 backdrop-blur sm:p-5 transition hover:border-white/20">
+      <CardHeader icon={Sunrise} title="Erste Mahlzeit" accent="text-amber-300">
         <span className="rounded-full border border-white/10 bg-slate-950/60 px-3 py-1 text-xs uppercase tracking-[0.18em] text-slate-400">
           Ø {fmtTime(avg)}
         </span>
-      </div>
+      </CardHeader>
       {isLoading ? (
-        <p className="text-sm text-slate-400">Lade Trend…</p>
+        <CardSkeleton rows={1} />
       ) : (
         <div className="flex items-end justify-between gap-2">
           {entries.map(({ date, minutes }) => (

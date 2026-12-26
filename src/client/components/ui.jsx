@@ -1,4 +1,5 @@
 import * as Dialog from "@radix-ui/react-dialog";
+import { useEffect, useState } from "react";
 import { X, Pencil, Trash2 } from "lucide-react";
 import { twMerge } from "tailwind-merge";
 import { formatMetric } from "../../shared/utils/utils.js";
@@ -31,20 +32,51 @@ export function Modal({ open, onOpenChange, title, description, children }) {
   );
 }
 
-export function Card({ icon: Icon, title, value, hint, className }) {
+// Stat-Tile (nur StatsGrid): bewusst kompakt, aber im selben Card-System wie
+// die Section-Cards — Icon-Chip + Titel oben (wie CardHeader), großer Wert
+// darunter, Akzentfarbe pro Kachel (Issue #87).
+export function Card({ icon: Icon, title, value, hint, className, accent = "text-orange-300", style, badge, onClick, iconClassName = "", children }) {
   return (
-    <section className={twMerge("rounded-3xl border border-white/10 bg-white/5 p-5 backdrop-blur", className)}>
-      <div className="flex items-center justify-between">
-        <div>
-          <p className="text-xs uppercase tracking-[0.25em] text-slate-400">{title}</p>
-          <div className="mt-3 text-3xl font-semibold">{value}</div>
-          <p className="mt-2 text-sm text-slate-400">{hint}</p>
+    <section
+      className={twMerge("rounded-3xl border border-white/10 bg-white/5 p-4 backdrop-blur sm:p-5", onClick && "cursor-pointer transition hover:border-white/25", className)}
+      style={style}
+      onClick={onClick}
+      role={onClick ? "button" : undefined}
+      tabIndex={onClick ? 0 : undefined}
+      onKeyDown={onClick ? (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onClick(e); } } : undefined}
+    >
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex min-w-0 items-center gap-2">
+          <span className={`shrink-0 rounded-xl border border-white/10 bg-slate-950/70 p-2 ${accent}`}>
+            <Icon className={`h-4 w-4 ${iconClassName}`} />
+          </span>
+          <p className="truncate text-xs uppercase tracking-[0.25em] text-slate-400">{title}</p>
         </div>
-        <div className="rounded-2xl border border-white/10 bg-slate-950/70 p-3 text-orange-300">
-          <Icon className="h-6 w-6" />
+        {badge}
+      </div>
+      <div className="mt-3 text-3xl font-semibold">{value}</div>
+      <p className="mt-2 text-sm text-slate-400">{hint}</p>
+      {children}
+    </section>
+  );
+}
+
+// Einheitlicher Card-Header fürs Dashboard: Icon-Chip + Titel + rechter Slot
+// (Badges/Aktionen). Accent tönt den Chip passend zum Icon.
+export function CardHeader({ icon: Icon, title, sub, accent = "text-orange-300", children }) {
+  return (
+    <div className="mb-4 flex items-center justify-between gap-2">
+      <div className="flex items-center gap-2.5">
+        <span className={`rounded-xl border border-white/10 bg-slate-950/70 p-2 ${accent}`}>
+          <Icon className="h-4 w-4" />
+        </span>
+        <div>
+          <h2 className="text-lg font-semibold leading-tight">{title}</h2>
+          {sub && <p className="text-sm text-slate-400">{sub}</p>}
         </div>
       </div>
-    </section>
+      {children}
+    </div>
   );
 }
 
@@ -99,8 +131,26 @@ export function MealRow({ meal, onEdit, onDelete }) {
   );
 }
 
-export function Empty({ text }) {
+// Einheitliche Empty-/Loading-States für Dashboard-Widgets (Issue #85).
+// CardEmpty: dezenter Platzhalter im Card-Stil. CardSkeleton: grobe Kartenform
+// als Pulse-Platzhalter (wie im MicrosView-Ladezustand).
+export function CardEmpty({ text }) {
   return <div className="rounded-2xl border border-dashed border-white/10 p-4 text-sm text-slate-400">{text}</div>;
+}
+
+export function Empty({ text }) {
+  return <CardEmpty text={text} />;
+}
+
+export function CardSkeleton({ rows = 3 }) {
+  return (
+    <div className="grid gap-2" aria-label="Wird geladen">
+      <div className="h-8 animate-pulse rounded-xl bg-white/[0.04]" />
+      {Array.from({ length: rows }, (_, i) => (
+        <div key={i} className="h-10 animate-pulse rounded-lg bg-white/[0.025]" />
+      ))}
+    </div>
+  );
 }
 
 export function Field({ label, children, className }) {
@@ -114,4 +164,21 @@ export function Field({ label, children, className }) {
 
 export function Input(props) {
   return <input className={inputClassName} {...props} />;
+}
+
+const SPINNER_FRAMES = "⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏";
+
+// Braille-Spinner im npm/gum-Stil: läuft neben dem Text statt modale Lastigkeit
+// aufzubauen — signalisiert Hintergrundarbeit, für die nicht gewartet werden muss.
+export function Spinner({ className = "" }) {
+  const [frame, setFrame] = useState(0);
+  useEffect(() => {
+    const timer = setInterval(() => setFrame((f) => (f + 1) % SPINNER_FRAMES.length), 80);
+    return () => clearInterval(timer);
+  }, []);
+  return (
+    <span aria-hidden="true" className={twMerge("inline-block w-[1em] text-center", className)}>
+      {SPINNER_FRAMES[frame]}
+    </span>
+  );
 }

@@ -31,22 +31,22 @@ export default function MealListMinimal({ meals, mealLabel, formId, onRepeat, on
             <div className="flex gap-1">
               <button onClick={() => onRepeat(m)}
                 disabled={repeatPendingId === m.id}
-                title="Nochmal loggen"
-                className="rounded-lg p-1.5 text-slate-500 hover:text-emerald-400 hover:bg-emerald-400/10 transition">
-                <CopyPlus className="h-3.5 w-3.5" />
+                title="Nochmal loggen" aria-label="Nochmal loggen"
+                className="rounded-lg p-2 text-slate-500 hover:text-emerald-400 hover:bg-emerald-400/10 transition">
+                <CopyPlus className="h-4 w-4" />
               </button>
               <button onClick={() => onEdit(m)}
-                title="Bearbeiten"
+                title="Bearbeiten" aria-label="Bearbeiten"
                 className={twMerge(
-                  "rounded-lg p-1.5 transition",
+                  "rounded-lg p-2 transition",
                   formId === m.id ? "text-orange-400" : "text-slate-500 hover:text-orange-400 hover:bg-orange-400/10"
                 )}>
-                <Pencil className="h-3.5 w-3.5" />
+                <Pencil className="h-4 w-4" />
               </button>
               <button onClick={() => onDelete(m.id)}
-                title="Löschen"
-                className="rounded-lg p-1.5 text-slate-500 hover:text-red-400 hover:bg-red-400/10 transition">
-                <Trash2 className="h-3.5 w-3.5" />
+                title="Löschen" aria-label="Löschen"
+                className="rounded-lg p-2 text-slate-500 hover:text-red-400 hover:bg-red-400/10 transition">
+                <Trash2 className="h-4 w-4" />
               </button>
             </div>
           </div>

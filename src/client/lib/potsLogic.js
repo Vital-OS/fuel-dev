@@ -1,5 +1,38 @@
 import { scaleMeal } from "./mealDetails.js";
 
+// "Nochmal kochen": relative Menge eines bestehenden Topfs (1 = wie beim letzten Mal).
+export const COOK_AGAIN = { min: 25, max: 200, step: 5, default: 100 }; // Prozent
+
+// Eingabe für einen neuen Topf (createPot), skaliert aus einem bestehenden: Makros, Mikros, Komponenten.
+// Die Zutaten sind Freitext und lassen sich nicht sauber umrechnen: bei abweichender Menge wird der Prozentsatz vermerkt.
+export function cookAgainInput(pot, percent, today) {
+  const factor = Number(percent) / 100;
+  if (!Number.isFinite(factor) || factor <= 0) throw new Error("Ungültige Menge.");
+  const base = {
+    ...pot.macros,
+    ...(pot.micros ? { micros: pot.micros } : {}),
+    ...(pot.components ? { components: pot.components } : {}),
+  };
+  const scaled = scaleMeal(base, factor);
+  const pct = Math.round(Number(percent));
+  return {
+    name: pot.name,
+    ingredients: pct === 100 || !pot.ingredients ? (pot.ingredients || "") : `${pot.ingredients}\n(Menge: ${pct} % des ursprünglichen Topfs)`,
+    cooked_on: today,
+    macros: {
+      kcal: Math.round(scaled.kcal || 0),
+      protein: r1(scaled.protein || 0),
+      carbs: r1(scaled.carbs || 0),
+      fat: r1(scaled.fat || 0),
+    },
+    extras: {
+      ...(scaled.micros ? { micros: scaled.micros } : {}),
+      ...(pot.micros_meta ? { micros_meta: pot.micros_meta } : {}),
+      ...(scaled.components ? { components: scaled.components } : {}),
+    },
+  };
+}
+
 // Töpfe: ein gekochtes Gericht (ganzer Topf) + je Tag der gegessene Anteil.
 //   pot = { id, name, cooked_on: "YYYY-MM-DD", macros: {kcal,protein,carbs,fat}, micros?, micros_meta?, components?,
 //           days: { "YYYY-MM-DD": { fraction: 0..1, meal_id } } }
@@ -101,8 +134,9 @@ export function loggedAtFor(date, today, now = new Date()) {
 
 // Topf bearbeiten: Name/Zutaten/Gesamtwerte übernehmen. Kommt eine neue KI-Schätzung (`extras`), ersetzt sie Mikros/Zutaten;
 // ohne sie werden vorhandene Mikros mit dem kcal-Verhältnis mitskaliert (wie der Katalog es bei geänderten Portionen tut).
-export function applyPotEdit(pot, { name, ingredients, macros, extras }) {
+export function applyPotEdit(pot, { name, ingredients, macros, extras, cooked_on }) {
   const next = { ...pot, name: String(name).trim(), ingredients: String(ingredients || "").trim(), macros };
+  if (cooked_on) next.cooked_on = cooked_on;
   if (extras) {
     next.micros = extras.micros;
     next.micros_meta = extras.micros_meta;
@@ -113,3 +147,61 @@ export function applyPotEdit(pot, { name, ingredients, macros, extras }) {
   }
   return next;
 }
+
+// ── Topf aus Zutaten (Katalog pro 100 g) ─────────────────────────────────────
+// Gegenstück zu coach-dev backend/fuel/pot_zutaten.py: Σ(Gramm × Wert/100 g), Makros UND Mikros im selben Schritt.
+// Unbekannte Mikros bleiben unbekannt (kein 0-Auffüllen). Jede Komponente trägt ihr per_100g-Profil mit, damit
+// ein Topf auch ohne Katalog neu gerechnet werden kann.
+const MACRO_KEYS = ["kcal", "protein", "carbs", "fat"];
+
+// Katalogeintrag → flaches Profil pro 100 g (Makros + Mikros; fiber → fiber_g).
+export function ingredientProfile(item) {
+  const m = item?.macros || {};
+  const micros = { ...(item?.micros || {}) };
+  if (m.fiber != null && micros.fiber_g == null) micros.fiber_g = m.fiber;
+  const prof = {};
+  for (const k of MACRO_KEYS) prof[k] = Number(m[k]) || 0;
+  for (const [k, v] of Object.entries(micros)) if (v != null && Number.isFinite(Number(v))) prof[k] = Number(v);
+  return prof;
+}
+
+export function rowFromIngredient(item, amount = "") {
+  return { ingredient_id: item.id, name: item.name, amount, per_100g: ingredientProfile(item), source: item.source || "catalog" };
+}
+
+// Zeilen {ingredient_id, name, amount (Gramm), per_100g, source} → { macros, extras:{micros, micros_meta, components} }; null ohne gültige Zeile.
+export function potFromRows(rows, now = new Date()) {
+  const valid = (rows || []).filter((r) => r.per_100g && Number(r.amount) > 0);
+  if (!valid.length) return null;
+  const totals = {};
+  const components = valid.map((r) => {
+    const grams = Number(r.amount);
+    const f = grams / 100;
+    for (const [k, v] of Object.entries(r.per_100g)) totals[k] = (totals[k] || 0) + v * f;
+    return {
+      name: r.name, ingredient_id: r.ingredient_id, qty_text: `${grams} g`, amount_g: r1(grams),
+      ...Object.fromEntries(MACRO_KEYS.map((k) => [k, r1((r.per_100g[k] || 0) * f)])),
+      per_100g: r.per_100g, micros_source: r.source || "catalog",
+    };
+  });
+  const micros = Object.fromEntries(Object.entries(totals).filter(([k]) => !MACRO_KEYS.includes(k)).map(([k, v]) => [k, Math.round(v * 1e4) / 1e4]));
+  return {
+    macros: { kcal: Math.round(totals.kcal || 0), protein: r1(totals.protein || 0), carbs: r1(totals.carbs || 0), fat: r1(totals.fat || 0) },
+    extras: {
+      micros,
+      micros_meta: {
+        source: "ingredient_catalog", method: "ingredients_sum", reference_grams: r1(valid.reduce((s, r) => s + Number(r.amount), 0)),
+        scaling_factor: 1, resolved_at: now.toISOString(), ingredient_ids: valid.map((r) => r.ingredient_id),
+      },
+      components,
+    },
+  };
+}
+
+// Gespeicherte Komponenten (mit per_100g) → Formularzeilen; Komponenten ohne Profil (KI-Schätzung/Altbestand) fallen weg.
+export function rowsFromComponents(components) {
+  return (components || []).filter((c) => c.ingredient_id && c.per_100g && c.amount_g > 0)
+    .map((c) => ({ ingredient_id: c.ingredient_id, name: c.name, amount: String(c.amount_g), per_100g: c.per_100g, source: c.micros_source || "catalog" }));
+}
+
+export const ingredientsText = (rows) => (rows || []).filter((r) => Number(r.amount) > 0).map((r) => `${Number(r.amount)} g ${r.name}`).join(", ");
