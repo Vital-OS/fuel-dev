@@ -101,12 +101,12 @@ export default defineConfig(async () => {
     },
     server: {
       host: '127.0.0.1',
-      port: 9001,
+      port: 5173,
       strictPort: true,
       hmr: {
         host: '127.0.0.1',
-        port: 9001,
-        clientPort: 9001,
+        port: 5173,
+        clientPort: 5173,
         protocol: 'ws',
       },
       // Lokales Backend ist die coach-api (python, systemd user service) auf :9150.

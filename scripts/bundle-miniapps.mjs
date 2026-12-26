@@ -23,8 +23,12 @@ function run(cmd, args, env) {
   return new Promise((res, rej) => {
     const p = spawn(cmd, args, { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, ...env } })
     let out = ''
-    p.stdout.on('data', (d) => { out += d })
-    p.stderr.on('data', (d) => { out += d })
+    p.stdout.on('data', (d) => {
+      out += d
+    })
+    p.stderr.on('data', (d) => {
+      out += d
+    })
     p.on('close', (code) => {
       if (code === 0) res(out)
       else rej(new Error(`${cmd} ${args.join(' ')} -> exit ${code}\n${out.slice(-2000)}`))
@@ -48,9 +52,20 @@ async function pool(items, limit, fn) {
 
 const limit = Math.max(2, cpus().length - 1)
 const jobs = [
-  ...apps.map(({ id }) => ({ label: id, cmd: () => run('node', ['scripts/build-miniapp.mjs', id], { VITE_APP_MODE: 'client', VITE_SOLO: id }) })),
+  ...apps.map(({ id }) => ({
+    label: id,
+    cmd: () => run('node', ['scripts/build-miniapp.mjs', id], { VITE_APP_MODE: 'client', VITE_SOLO: id }),
+  })),
   // Shutter-Einstieg für das 6Pack-iframe auf der Haupt-Site: eigener Build wie bisher.
-  { label: 'log-shutter (embed)', cmd: () => run('vite', ['build', '--config', 'vite.config.cjs'], { VITE_APP_MODE: 'client', VITE_SOLO: 'log', VITE_SOLO_FRONTDOOR: 'shutter' }) },
+  {
+    label: 'log-shutter (embed)',
+    cmd: () =>
+      run('vite', ['build', '--config', 'vite.config.cjs'], {
+        VITE_APP_MODE: 'client',
+        VITE_SOLO: 'log',
+        VITE_SOLO_FRONTDOOR: 'shutter',
+      }),
+  },
 ]
 
 console.log(`▶ ${jobs.length} Mini-App-Builds parallel (limit ${limit})`)

@@ -1,0 +1,45 @@
+{
+  "id": "ja_natuerlich_bio_goldhirse_roh",
+  "kind": "ingredient",
+  "name": "Ja! Natürlich Bio-Goldhirse (geschält), ungekocht",
+  "basis": "per_100g",
+  "grams_reference": 100,
+  "source": "label+matvaretabellen",
+  "source_refs": {
+    "label": "Open Food Facts 9003740076237 (Bio Gold Hirse – ja Natürlich, Herstellerangabe)",
+    "micros": "Matvaretabellen 05.005 Millet, grain (generische Hirse, nicht produktspezifisch)"
+  },
+  "macros": {
+    "kcal": 360,
+    "protein": 11,
+    "carbs": 69,
+    "fat": 3.9,
+    "fiber": 3.8
+  },
+  "micros": {
+    "vitamin_a_ug": 0.0,
+    "vitamin_d_ug": 0.0,
+    "vitamin_e_mg": 0.1,
+    "vitamin_c_mg": 0.0,
+    "vitamin_b1_mg": 0.73,
+    "vitamin_b2_mg": 0.38,
+    "vitamin_b3_mg": 2.3,
+    "vitamin_b6_mg": 0.75,
+    "folate_ug": 27.0,
+    "vitamin_b12_ug": 0.0,
+    "calcium_mg": 10.0,
+    "phosphorus_mg": 240.0,
+    "magnesium_mg": 100.0,
+    "iron_mg": 4.8,
+    "zinc_mg": 3.4,
+    "selenium_ug": 2.0,
+    "iodine_ug": 4.0,
+    "potassium_mg": 220.0,
+    "sodium_mg": 5.0,
+    "omega3_mg": 90.0
+  },
+  "flagged_diffs": [],
+  "notes": "Makros + Ballaststoffe: Etikett des Produkts. Mikros: generische Hirse (Matvaretabellen), da das Etikett keine Mikros führt — Sorten-/Chargenstreuung ca. ±20 %. Rohgewicht; gekocht ca. 2,5-3x schwerer. Bio, Österreich (Produktangabe laut Daniel; Herkunft nicht automatisch geprüft).",
+  "created_at": "2026-12-20T17:17:10.256186Z",
+  "updated_at": "2026-12-20T17:17:10.256186Z"
+}

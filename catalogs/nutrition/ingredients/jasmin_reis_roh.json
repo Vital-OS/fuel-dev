@@ -10,7 +10,7 @@
     "web": "Matvaretabellen (Norwegian Food Composition Database) — https://www.matvaretabellen.no/en/rice-jasmin-uncooked/"
   },
   "macros": {
-    "kcal": 177.5,
+    "kcal": 355,
     "protein": 7.0194,
     "carbs": 79.6566,
     "fat": 0.6665,
@@ -110,7 +110,7 @@
       "diff_pct": 124.9
     }
   ],
-  "notes": "vitamin_e_mg: nur Web-Quelle (USDA lieferte keinen Wert); vitamin_k_ug: nur Web-Quelle (USDA lieferte keinen Wert); vitamin_c_mg: nur Web-Quelle (USDA lieferte keinen Wert); vitamin_b7_ug: nur USDA (Web-Quelle lieferte keinen Wert); folate_ug: nur Web-Quelle (USDA lieferte keinen Wert); vitamin_b12_ug: nur Web-Quelle (USDA lieferte keinen Wert)",
+  "notes": "vitamin_e_mg: nur Web-Quelle (USDA lieferte keinen Wert); vitamin_k_ug: nur Web-Quelle (USDA lieferte keinen Wert); vitamin_c_mg: nur Web-Quelle (USDA lieferte keinen Wert); vitamin_b7_ug: nur USDA (Web-Quelle lieferte keinen Wert); folate_ug: nur Web-Quelle (USDA lieferte keinen Wert); vitamin_b12_ug: nur Web-Quelle (USDA lieferte keinen Wert) | kcal korrigiert 177.5 → 355 (2026-12-20): USDA-Nullwert war mit Web-Wert gemittelt worden (Atwater aus Makros ≈ 355).",
   "created_at": "2026-09-23T15:52:02.257350Z",
-  "updated_at": "2026-09-23T15:52:02.257447Z"
+  "updated_at": "2026-12-20T17:17:10.256186Z"
 }

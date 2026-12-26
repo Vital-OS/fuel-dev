@@ -31,11 +31,12 @@ updates:
   # Solange pnpm-workspace.yaml diese Overrides pinnt (Rolldown-Preload,
   # Motion-Linie), hebt Dependabot sie nicht an. pnpm ändert sonst nichts
   # und der Lauf endet rot.
-  # websocket-driver und cross-spawn stehen bewusst nicht auf ignore:
+  # websocket-driver, cross-spawn und protobufjs stehen bewusst nicht auf ignore:
   # die Security-Linie sind die Overrides in pnpm-workspace.yaml
-  # (^0.8.1 bzw. cross-spawn@^7 ^7.1.0). ignore würde den nächsten
-  # Advisory-Lauf mit unterdrücken. /deploy/runtime ist kein
-  # Version-Update-Ziel; derselbe websocket-driver-Override liegt dort.
+  # (^0.8.1 bzw. cross-spawn@^7 ^7.1.0; protobufjs ^7.6.6 nur in
+  # /deploy/runtime). ignore würde den nächsten Advisory-Lauf mit
+  # unterdrücken. /deploy/runtime ist kein Version-Update-Ziel; dort liegen
+  # der websocket-driver-Override und der protobufjs-Override.
   ignore:
   - dependency-name: vite
   - dependency-name: "@vitejs/plugin-react"

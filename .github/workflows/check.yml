@@ -5,7 +5,8 @@
 # Shared-SOT liegt in nimmsel23/backend (fuel/src/shared); die Stubs unter
 # src/shared/* re-exporten nach ../../../../backend/fuel/... — deshalb Checkout als
 # Geschwister fuel-dev/ + backend/ (wie lokal ~/dev/fuel-dev neben ~/dev/backend).
-# ref: dev ist der Branch im Backend-Repo, nicht der Branch dieses Repos.
+# ref: main ist der Trunk im Backend-Repo (seit 2026-12-12; Branch dev gibt es
+# nicht mehr), nicht der Branch dieses Repos.
 #
 # Dependabot-PRs bekommen keine Actions-Secrets (CI.md S7) → das Org-Bot-App-Token
 # fehlt und der Checkout von nimmsel23/backend bricht. Für dependabot[bot] wird
@@ -56,7 +57,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: nimmsel23/backend
-          ref: dev
+          ref: main
           path: backend
           token: ${{ steps.backend-token.outputs.token }}
           persist-credentials: false

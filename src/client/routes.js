@@ -78,7 +78,7 @@ export const TAB_CONFIG = [
     label: "Töpfe",
     Icon: CookingPot,
     View: PotsView,
-    getProps: () => ({}),
+    getProps: (ctx) => ({ activeDate: ctx.activeDate }),
     cloudOnly: true,
   }, {
     // Küche (2026-10-26): Subtabs Einkauf (Kassenbon-Scan, Einkäufe) und Vorrat

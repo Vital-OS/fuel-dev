@@ -3,7 +3,8 @@
 #
 # Fuel braucht für Shared-Stubs das private backend-Repo (fuel/src/shared) als
 # Geschwister backend/ neben fuel-dev/ — analog lokal ~/dev/backend. Kein vitalos-Meta.
-# ref: dev beim Backend-Checkout ist der Branch im Repo nimmsel23/backend.
+# ref: main beim Backend-Checkout ist der Trunk im Repo nimmsel23/backend
+# (seit 2026-12-12; Branch dev gibt es dort nicht mehr).
 
 name: Preview (Fuel)
 
@@ -51,7 +52,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: nimmsel23/backend
-          ref: dev
+          ref: main
           path: backend
           token: ${{ steps.backend-token.outputs.token }}
           persist-credentials: false

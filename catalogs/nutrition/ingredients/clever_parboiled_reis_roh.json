@@ -26,10 +26,32 @@
     "potassium_mg": 90,
     "iron_mg": 0.7,
     "zinc_mg": 0.9,
-    "selenium_ug": 15
+    "selenium_ug": 15,
+    "vitamin_d_ug": 0.0,
+    "vitamin_e_mg": 0.03,
+    "vitamin_k_ug": 0.1,
+    "vitamin_c_mg": 0.0,
+    "vitamin_b2_mg": 0.05,
+    "vitamin_b12_ug": 0.0,
+    "calcium_mg": 71.0,
+    "sodium_mg": 2.0,
+    "omega3_mg": 0.0
   },
   "flagged_diffs": [],
-  "notes": "Migriert aus dem Meal-Katalog (war dort als kind=ingredient abgelegt, id=ingredient_clever_parboiled_reis_roh). Offizielle Herstellerangabe pro 100 g (fatsecret.at – CLEVER Parboiled Reis, ungekocht): 351 kcal / 7.4 EW / 76.0 KH / 1.7 Fett / 1.4 Ballaststoff. Rohgewicht. Parboiled behaelt durch die Druck-Dampf-Behandlung mehr B-Vitamine als weisser Reis. Gekocht ~2,7x schwerer -> 100 g roh = ~270 g gekocht.",
+  "notes": "Migriert aus dem Meal-Katalog (war dort als kind=ingredient abgelegt, id=ingredient_clever_parboiled_reis_roh). Offizielle Herstellerangabe pro 100 g (fatsecret.at – CLEVER Parboiled Reis, ungekocht): 351 kcal / 7.4 EW / 76.0 KH / 1.7 Fett / 1.4 Ballaststoff. Rohgewicht. Parboiled behaelt durch die Druck-Dampf-Behandlung mehr B-Vitamine als weisser Reis. Gekocht ~2,7x schwerer -> 100 g roh = ~270 g gekocht. | Mikros zusätzlich aufgefüllt aus parboiled_reis_roh (USDA FDC 169758, generisch, 2026-12-20): vitamin_d_ug, vitamin_e_mg, vitamin_k_ug, vitamin_c_mg, vitamin_b2_mg, vitamin_b12_ug, calcium_mg, sodium_mg, omega3_mg. Etikett-Mikros (Hersteller) haben Vorrang.",
   "created_at": "2026-09-08T20:37:28.355021Z",
-  "updated_at": "2026-09-08T20:37:28.355021Z"
+  "updated_at": "2026-12-20T17:17:10.256186Z",
+  "micros_filled_from": {
+    "parboiled_reis_roh": [
+      "vitamin_d_ug",
+      "vitamin_e_mg",
+      "vitamin_k_ug",
+      "vitamin_c_mg",
+      "vitamin_b2_mg",
+      "vitamin_b12_ug",
+      "calcium_mg",
+      "sodium_mg",
+      "omega3_mg"
+    ]
+  }
 }

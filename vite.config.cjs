@@ -136,11 +136,11 @@ module.exports = defineConfig(async ({ mode }) => {
     },
     server: {
       host: '127.0.0.1',
-      port: 9001,
+      port: 5173,
       strictPort: true,
       hmr: {
         host: '127.0.0.1',
-        port: 9001,
+        port: 5173,
       },
       // Lokales Backend ist die coach-api (python, systemd user service) auf :9150.
       // v4 hängt dort unter /api/fuel/* — der Client ruft bare Pfade, daher Rewrite.

@@ -4,7 +4,7 @@ import { twMerge } from "tailwind-merge";
 import { todayISO } from "../../../shared/utils/validation.mjs";
 import { mergeIntoPantry, markShoppingBought, reviewToIncoming, normalizeName, findDuplicateReceipt, normDate } from "../../lib/kitchenLogic.js";
 import { useCommitPurchase, useReceipts } from "../../hooks/useKitchen.js";
-import { scanReceiptImage, parsePantryText } from "../../lib/kitchenAi.js";
+import { scanReceiptImage, parsePantryTextDirect } from "../../lib/kitchenAi.js";
 import { cardClass, fieldClass, primaryBtn, ghostBtn, iconBtn, SectionTitle, ImageCapture, ItemReview, ErrorNote } from "./shared.jsx";
 
 // Kassenbon fotografieren oder Einkauf eintippen → KI liest die Positionen → Review → Vorrat + Bon-Verlauf.
@@ -25,7 +25,7 @@ export default function ReceiptScanner({ pantry, pantryReady, shopping, onClose 
     setParsing(true);
     setError(null);
     try {
-      const items = await parsePantryText(text.trim());
+      const items = await parsePantryTextDirect(text.trim());
       if (!items.length) throw new Error("Keine Lebensmittel erkannt. Bitte anders formulieren, z. B. „2 Packungen Nudeln, 1 l Milch“.");
       setDraft({ store: "", date: todayISO(), total: 0, items, source: "manual" });
     } catch (e) { setError(e); }

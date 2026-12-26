@@ -59,9 +59,10 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: nimmsel23/backend
-          # Shared liegt auf dev; main ist divergiert/ohne fuel/src/shared.
-          # ref: dev ist der Branch im Backend-Repo, nicht der Branch dieses Repos.
-          ref: dev
+          # Shared-SOT (fuel/src/shared) liegt auf main. Trunk von nimmsel23/backend
+          # ist main seit 2026-12-12; Branch dev existiert nicht mehr.
+          # ref: main ist der Branch im Backend-Repo, nicht der Branch dieses Repos.
+          ref: main
           path: backend
           token: ${{ steps.backend-token.outputs.token }}
 

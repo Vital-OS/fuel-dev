@@ -7,9 +7,10 @@ import PotForm from "./PotForm.jsx";
 
 // Töpfe — was man gekocht hat, als Gericht angelegt; je Tag wird festgehalten, wie viel vom Topf gegessen ist.
 // Jeder Tagesanteil landet als Mahlzeit (skalierte Makros/Mikros) im Tages-Log.
-export default function PotsView() {
+export default function PotsView({ activeDate }) {
   const { data: pots = [], isLoading, error: loadError } = usePots();
   const { setDay, createPot, updatePot, removePot, error } = usePotActions();
+  const cookAgain = (input, first = 0) => createPot(input, first);
   const [showForm, setShowForm] = useState(false);
 
   const active = pots.filter((p) => !isFinished(p));
@@ -34,7 +35,7 @@ export default function PotsView() {
       </div>
 
       {showForm && (
-        <PotForm onCancel={() => setShowForm(false)}
+        <PotForm defaultDate={activeDate} onCancel={() => setShowForm(false)}
           onSubmit={async (input, first) => { await createPot(input, first); setShowForm(false); }} />
       )}
 
@@ -47,13 +48,13 @@ export default function PotsView() {
         </div>
       )}
 
-      {active.map((pot) => <PotCard key={pot.id} pot={pot} onSetDay={setDay} onUpdate={updatePot} onDelete={removePot} />)}
+      {active.map((pot) => <PotCard key={pot.id} pot={pot} onSetDay={setDay} onUpdate={updatePot} onDelete={removePot} onCookAgain={cookAgain} cookDate={activeDate} />)}
 
       {done.length > 0 && (
         <details className="group">
           <summary className="cursor-pointer select-none text-sm text-slate-500 hover:text-slate-300">Aufgegessen ({done.length})</summary>
           <div className="mt-3 space-y-4">
-            {done.map((pot) => <PotCard key={pot.id} pot={pot} onSetDay={setDay} onUpdate={updatePot} onDelete={removePot} />)}
+            {done.map((pot) => <PotCard key={pot.id} pot={pot} onSetDay={setDay} onUpdate={updatePot} onDelete={removePot} onCookAgain={cookAgain} cookDate={activeDate} />)}
           </div>
         </details>
       )}
