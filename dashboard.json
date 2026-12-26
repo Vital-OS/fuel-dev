@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-26T11:14:21+00:00",
+  "generated_at": "2026-12-26T15:22:49+00:00",
   "repo": "Vital-OS/fuel-dev",
   "meta": {
    "name": "fuel-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fuel-dev",
-   "pushed_at": "2026-12-25T11:45:37Z",
+   "pushed_at": "2026-12-26T15:22:33Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fuel-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "29d4c77 2026-12-20T21:04:23+01:00"
+   "master_head": "dbb4bc5 2026-12-26T16:22:22+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "29d4c777f8930e4de34512597bbc3b37ccc1a935"
+   "sha": "dbb4bc5e4706fa3a91cba1c9857c065d37d637a7"
   },
   "commits": [
+   {
+    "sha": "dbb4bc5",
+    "date": "2026-12-26T16:22:22+01:00",
+    "author": "nimmsel23",
+    "subject": "Merge remote-tracking branch 'origin/master' into codex/supplements-mobile-tracker"
+   },
    {
     "sha": "29d4c77",
     "date": "2026-12-20T21:04:23+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-12-18T11:03:44+01:00",
     "author": "nimmsel23",
     "subject": "refactor(ai): Offline-KI als Outbox-Art ai:<name>, separate AI-Queue entfernt; Vorrat-Schnelleingabe angebunden"
-   },
-   {
-    "sha": "9f18d67",
-    "date": "2026-12-18T11:01:29+01:00",
-    "author": "nimmsel23",
-    "subject": "feat(kitchen): Vorrat-Schnellerfassung offline in Warteschlange, bei Netz direkt übernehmen"
    }
   ],
   "activity": [
@@ -181,7 +181,7 @@
    },
    {
     "day": "2026-12-14",
-    "n": 3
+    "n": 4
    },
    {
     "day": "2026-12-15",
@@ -229,19 +229,39 @@
    },
    {
     "day": "2026-12-26",
-    "n": 0
+    "n": 1
    }
   ],
   "workflows": [
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "schedule",
+    "event": "workflow_run",
     "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-26T08:42:27Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/51923336509",
-    "sha": "29d4c77"
+    "conclusion": "skipped",
+    "created_at": "2026-12-26T15:22:40Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/51967566764",
+    "sha": "3e440e0"
+   },
+   {
+    "name": "Check (Fuel)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-26T15:22:36Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/51967557625",
+    "sha": "3e440e0"
+   },
+   {
+    "name": "Live Deploy (Fuel master)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-26T15:22:36Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/51967557551",
+    "sha": "3e440e0"
    },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
@@ -249,28 +269,8 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-26T08:34:53Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/51922538812",
-    "sha": "29d4c77"
-   },
-   {
-    "name": "Live Deploy (Fuel master)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-20T20:04:56Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50673466154",
-    "sha": "29d4c77"
-   },
-   {
-    "name": "Check (Fuel)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-20T20:04:56Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/50673466146",
+    "created_at": "2026-12-26T15:16:00Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/51966763079",
     "sha": "29d4c77"
    },
    {
@@ -519,7 +519,7 @@
    {
     "level": "yellow",
     "key": "pr:104",
-    "text": "PR #104 seit 9 Tagen offen: deps: bump semver from 7.8.5 to 7.8.6 in /functions",
+    "text": "PR #104 seit 10 Tagen offen: deps: bump semver from 7.8.5 to 7.8.6 in /functions",
     "url": "https://github.com/Vital-OS/fuel-dev/pull/104"
    },
    {
