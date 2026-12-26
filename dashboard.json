@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-26T15:22:49+00:00",
+  "generated_at": "2026-12-26T15:23:43+00:00",
   "repo": "Vital-OS/fuel-dev",
   "meta": {
    "name": "fuel-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fuel-dev",
-   "pushed_at": "2026-12-26T15:22:33Z",
+   "pushed_at": "2026-12-26T15:22:54Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fuel-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "dbb4bc5 2026-12-26T16:22:22+01:00"
+   "master_head": "3e440e0 2026-12-26T16:22:30+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "dbb4bc5e4706fa3a91cba1c9857c065d37d637a7"
+   "sha": "3e440e06b365dca551c41937220f33578a1256d4"
   },
   "commits": [
+   {
+    "sha": "3e440e0",
+    "date": "2026-12-26T16:22:30+01:00",
+    "author": "nimmsel23",
+    "subject": "Merge remote-tracking branch 'origin/master' into codex/org-bot-dependabot"
+   },
    {
     "sha": "dbb4bc5",
     "date": "2026-12-26T16:22:22+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-12-18T11:06:22+01:00",
     "author": "nimmsel23",
     "subject": "refactor(barcode): Barcode-Suche als Outbox-Aufgabe task:barcode, eigene Queue entfernt"
-   },
-   {
-    "sha": "052a621",
-    "date": "2026-12-18T11:03:44+01:00",
-    "author": "nimmsel23",
-    "subject": "refactor(ai): Offline-KI als Outbox-Art ai:<name>, separate AI-Queue entfernt; Vorrat-Schnelleingabe angebunden"
    }
   ],
   "activity": [
@@ -229,7 +229,7 @@
    },
    {
     "day": "2026-12-26",
-    "n": 1
+    "n": 2
    }
   ],
   "workflows": [
@@ -239,16 +239,16 @@
     "event": "workflow_run",
     "status": "completed",
     "conclusion": "skipped",
-    "created_at": "2026-12-26T15:22:40Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/51967566764",
+    "created_at": "2026-12-26T15:22:56Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/51967596815",
     "sha": "3e440e0"
    },
    {
     "name": "Check (Fuel)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "failure",
     "created_at": "2026-12-26T15:22:36Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/51967557625",
     "sha": "3e440e0"
@@ -257,8 +257,8 @@
     "name": "Live Deploy (Fuel master)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "failure",
     "created_at": "2026-12-26T15:22:36Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/51967557551",
     "sha": "3e440e0"
@@ -514,8 +514,20 @@
   }
  },
  "assessment": {
-  "status": "yellow",
+  "status": "red",
   "signals": [
+   {
+    "level": "red",
+    "key": "ci:Check (Fuel):master",
+    "text": "„Check (Fuel)“ auf master ist rot (failure, 3e440e0)",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/51967557625"
+   },
+   {
+    "level": "red",
+    "key": "ci:Live Deploy (Fuel master):master",
+    "text": "„Live Deploy (Fuel master)“ auf master ist rot (failure, 3e440e0)",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/51967557551"
+   },
    {
     "level": "yellow",
     "key": "pr:104",
