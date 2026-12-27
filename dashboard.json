@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-26T15:23:43+00:00",
+  "generated_at": "2026-12-27T11:24:21+00:00",
   "repo": "Vital-OS/fuel-dev",
   "meta": {
    "name": "fuel-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fuel-dev",
-   "pushed_at": "2026-12-26T15:22:54Z",
+   "pushed_at": "2026-12-26T15:23:50Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fuel-dev/"
@@ -148,10 +148,6 @@
   ],
   "activity": [
    {
-    "day": "2026-12-06",
-    "n": 0
-   },
-   {
     "day": "2026-12-07",
     "n": 1
    },
@@ -230,17 +226,31 @@
    {
     "day": "2026-12-26",
     "n": 2
+   },
+   {
+    "day": "2026-12-27",
+    "n": 0
    }
   ],
   "workflows": [
    {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-27T10:07:48Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52092590106",
+    "sha": "3e440e0"
+   },
+   {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "workflow_run",
+    "event": "schedule",
     "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-26T15:22:56Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/51967596815",
+    "conclusion": "success",
+    "created_at": "2026-12-27T09:29:13Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52088251016",
     "sha": "3e440e0"
    },
    {
@@ -264,16 +274,6 @@
     "sha": "3e440e0"
    },
    {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-26T15:16:00Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/51966763079",
-    "sha": "29d4c77"
-   },
-   {
     "name": "Live Deploy (Fuel Mini-Apps je Tab)",
     "branch": "master",
     "event": "push",
@@ -285,6 +285,17 @@
    }
   ],
   "issues": [
+   {
+    "number": 107,
+    "title": "Dashboard-Lage: rot",
+    "created_at": "2026-12-26T15:23:49Z",
+    "updated_at": "2026-12-26T15:23:49Z",
+    "labels": [
+     "dashboard"
+    ],
+    "url": "https://github.com/Vital-OS/fuel-dev/issues/107",
+    "author": "github-actions[bot]"
+   },
    {
     "number": 106,
     "title": "Töpfe aus Zutaten (Katalog pro 100 g): Makros+Mikros ohne KI, Neuberechnung je Zutat",
@@ -537,13 +548,13 @@
    {
     "level": "yellow",
     "key": "pr:102",
-    "text": "PR #102 seit 12 Tagen offen: deps: bump the minor-and-patch group across 1 directory with 3 updates",
+    "text": "PR #102 seit 13 Tagen offen: deps: bump the minor-and-patch group across 1 directory with 3 updates",
     "url": "https://github.com/Vital-OS/fuel-dev/pull/102"
    },
    {
     "level": "yellow",
     "key": "pr:97",
-    "text": "PR #97 seit 14 Tagen offen: deps: bump protobufjs from 7.6.5 to 7.6.6 in /functions",
+    "text": "PR #97 seit 15 Tagen offen: deps: bump protobufjs from 7.6.5 to 7.6.6 in /functions",
     "url": "https://github.com/Vital-OS/fuel-dev/pull/97"
    }
   ],
