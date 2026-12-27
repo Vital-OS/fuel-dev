@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-27T15:56:44+00:00",
+  "generated_at": "2026-12-27T16:31:52+00:00",
   "repo": "Vital-OS/fuel-dev",
   "meta": {
    "name": "fuel-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fuel-dev",
-   "pushed_at": "2026-12-27T15:56:10Z",
+   "pushed_at": "2026-12-27T16:31:31Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fuel-dev/"
@@ -18,13 +18,25 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "e32abee 2026-12-27T16:56:03+01:00"
+   "master_head": "c13fb40 2026-12-27T17:28:58+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "e32abee863c751350d668921b06ea2cfa279c227"
+   "sha": "c13fb400c79ccb33748cc86db9a38b7c94118bad"
   },
   "commits": [
+   {
+    "sha": "c13fb40",
+    "date": "2026-12-27T17:28:58+01:00",
+    "author": "nimmsel23",
+    "subject": "fix(fuel): AI-JSON-Fehler in die Retry-Grenze legen"
+   },
+   {
+    "sha": "ce3ba7d",
+    "date": "2026-12-27T17:23:57+01:00",
+    "author": "nimmsel23",
+    "subject": "feat(fuel): PostHog-Testing für AI-Logger aktivieren"
+   },
    {
     "sha": "e32abee",
     "date": "2026-12-27T16:56:03+01:00",
@@ -132,18 +144,6 @@
     "date": "2026-12-27T13:11:58+01:00",
     "author": "nimmsel23",
     "subject": "chore(dashboard): Living Dashboard nur noch wöchentlich statt täglich"
-   },
-   {
-    "sha": "c85288c",
-    "date": "2026-12-27T13:03:14+01:00",
-    "author": "nimmsel23",
-    "subject": "feat(frame): Fuel Frame mit Verlauf und Erinnerung — Stand festhalten, Entwurf entprellt gesichert"
-   },
-   {
-    "sha": "3e440e0",
-    "date": "2026-12-26T16:22:30+01:00",
-    "author": "nimmsel23",
-    "subject": "Merge remote-tracking branch 'origin/master' into codex/org-bot-dependabot"
    }
   ],
   "activity": [
@@ -229,7 +229,7 @@
    },
    {
     "day": "2026-12-27",
-    "n": 19
+    "n": 21
    }
   ],
   "workflows": [
@@ -239,29 +239,29 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-27T15:56:12Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52133674381",
-    "sha": "e32abee"
+    "created_at": "2026-12-27T16:31:34Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52138097430",
+    "sha": "c13fb40"
    },
    {
     "name": "Live Deploy (Fuel Mini-Apps je Tab)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-27T15:56:12Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52133674358",
-    "sha": "e32abee"
+    "status": "completed",
+    "conclusion": "cancelled",
+    "created_at": "2026-12-27T16:31:34Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52138097289",
+    "sha": "c13fb40"
    },
    {
     "name": "Check (Fuel)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
+    "status": "queued",
     "conclusion": null,
-    "created_at": "2026-12-27T15:56:12Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52133674278",
-    "sha": "e32abee"
+    "created_at": "2026-12-27T16:31:34Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52138097218",
+    "sha": "c13fb40"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -269,9 +269,9 @@
     "event": "workflow_run",
     "status": "completed",
     "conclusion": "skipped",
-    "created_at": "2026-12-27T14:24:58Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52122421023",
-    "sha": "bcb934f"
+    "created_at": "2026-12-27T15:57:01Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52133770810",
+    "sha": "e32abee"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
