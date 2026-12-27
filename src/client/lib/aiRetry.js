@@ -10,6 +10,15 @@
 const RETRYABLE_CODES = new Set([
   "unavailable", "deadline-exceeded", "resource-exhausted", "internal", "cancelled",
 ]);
+const AI_DEBUG_KEY = "fuel:ai-debug";
+
+function debugAi(event, details = {}) {
+  let enabled = import.meta.env?.DEV || import.meta.env?.VITE_DEBUG_AI === "true";
+  if (!enabled) {
+    try { enabled = globalThis.localStorage?.getItem(AI_DEBUG_KEY) === "1"; } catch { /* Debug darf nie die App brechen. */ }
+  }
+  if (enabled) console.debug(`[fuel-ai] ${event}`, details);
+}
 
 function isRetryableError(err) {
   const code = String(err?.code || "").toLowerCase().split("/").pop();
@@ -44,14 +53,24 @@ export function friendlyAiError(err) {
 export async function withAiRetry(fn, { retries = 2, baseDelayMs = 800 } = {}) {
   let attempt = 0;
   for (;;) {
+    debugAi("request", { attempt: attempt + 1 });
     try {
-      return await fn();
+      const result = await fn();
+      debugAi("success", { attempt: attempt + 1 });
+      return result;
     } catch (err) {
       attempt += 1;
+      const code = String(err?.code || "").toLowerCase().split("/").pop() || null;
+      debugAi("error", { attempt, code, message: String(err?.message || err || "") });
       if (attempt > retries || !isRetryableError(err)) {
-        throw friendlyAiError(err);
+        debugAi("failed", { attempt, code });
+        const friendly = friendlyAiError(err);
+        friendly.cause = err;
+        throw friendly;
       }
-      await new Promise((resolve) => setTimeout(resolve, baseDelayMs * 2 ** (attempt - 1)));
+      const delayMs = baseDelayMs * 2 ** (attempt - 1);
+      debugAi("retry", { attempt, delayMs });
+      await new Promise((resolve) => setTimeout(resolve, delayMs));
     }
   }
 }
