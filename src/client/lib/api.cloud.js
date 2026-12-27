@@ -36,9 +36,7 @@ function normalizePath(path) {
   return path.startsWith("/api/") ? path.slice(4) : path;
 }
 
-export async function fetchJson(path) {
-  const local = await viaLocal("GET", path);
-  if (local.used) return local.value;
+async function cloudFetchJson(path) {
   const normPath = normalizePath(path);
 
   if (normPath.startsWith("/nutrition/log")) {
@@ -107,9 +105,7 @@ function normalizeMealName(n) {
   return String(n || "").trim().toLowerCase().replace(/\s+/g, " ");
 }
 
-export async function postJson(path, body) {
-  const local = await viaLocal("POST", path, body);
-  if (local.used) return local.value;
+async function cloudPostJson(path, body) {
   const normPath = normalizePath(path);
 
   if (normPath === "/fuel-firestore/ping") return { ok: true };
@@ -171,9 +167,7 @@ export async function postJson(path, body) {
   throw new Error(`postJson: unmapped cloud path: ${path}`);
 }
 
-export async function patchJson(path, body) {
-  const local = await viaLocal("PATCH", path, body);
-  if (local.used) return local.value;
+async function cloudPatchJson(path, body) {
   const normPath = normalizePath(path);
 
   if (normPath === "/nutrition/log") {
@@ -189,9 +183,7 @@ export async function patchJson(path, body) {
   throw new Error(`patchJson: unmapped cloud path: ${path}`);
 }
 
-export async function deleteJson(path) {
-  const local = await viaLocal("DELETE", path);
-  if (local.used) return local.value;
+async function cloudDeleteJson(path) {
   const normPath = normalizePath(path);
 
   if (normPath.startsWith("/nutrition/catalog/")) {
@@ -204,4 +196,68 @@ export async function deleteJson(path) {
   }
 
   throw new Error(`deleteJson: unmapped cloud path: ${path}`);
+}
+
+// ---- Weiche: lokaler Server (coach-api) statt Firebase, mit Spiegelung nach Firestore ----
+// Läuft eine Anfrage lokal (Firebase nicht erreichbar, siehe localBridge.js), geht jede Schreibänderung
+// zusätzlich über den normalen Cloud-Pfad (Offline-Outbox): Firestore bekommt sie, sobald Netz da ist.
+// Damit beide Seiten denselben Eintrag meinen, vergibt der Client die ID vorab.
+
+async function withClientIds(norm, body) {
+  if (!body || typeof body !== "object") return body;
+  try {
+    if (norm === "/nutrition/log" && !body.delete_meal_id && body.water_ml == null) {
+      let meal = body.meal;
+      if (!meal && body.catalog_item_id) {
+        const item = (await firestore.getNutritionCatalog()).find((i) => i.id === body.catalog_item_id);
+        if (!item) return body;
+        const addonIds = Array.isArray(body.catalog_addon_ids) ? body.catalog_addon_ids : (item.default_addon_ids || []);
+        meal = mealFromCatalogItem(item, { addonIds, grams: body.grams });
+      }
+      if (!meal) return body;
+      const { catalog_item_id, catalog_addon_ids, ...rest } = body;
+      return { ...rest, meal: { ...meal, id: meal.id || crypto.randomUUID(), logged_at: meal.logged_at || meal.time || new Date().toISOString() } };
+    }
+    if (norm === "/supplements/log" && body.intake) {
+      return { ...body, intake: { ...body.intake, id: body.intake.id || crypto.randomUUID() } };
+    }
+    if ((norm === "/supplements/catalog" || norm === "/nutrition/catalog") && !body.id && !body.item) {
+      return { ...body, id: crypto.randomUUID() };
+    }
+  } catch (err) {
+    console.warn("Client-ID vorab nicht möglich:", err);
+  }
+  return body;
+}
+
+function mirrorToCloud(label, fn) {
+  // Im Hintergrund: Fehler blockieren die lokale Antwort nicht, bleiben aber sichtbar (Konsole + Outbox-Status).
+  Promise.resolve().then(fn).catch((err) => console.warn(`Firestore-Spiegel (${label}) fehlgeschlagen:`, err));
+}
+
+export async function fetchJson(path) {
+  const local = await viaLocal("GET", path);
+  return local.used ? local.value : cloudFetchJson(path);
+}
+
+export async function postJson(path, body) {
+  const sendBody = await withClientIds(normalizePath(path), body);
+  const local = await viaLocal("POST", path, sendBody);
+  if (!local.used) return cloudPostJson(path, body);
+  mirrorToCloud(`POST ${path}`, () => cloudPostJson(path, sendBody));
+  return local.value;
+}
+
+export async function patchJson(path, body) {
+  const local = await viaLocal("PATCH", path, body);
+  if (!local.used) return cloudPatchJson(path, body);
+  mirrorToCloud(`PATCH ${path}`, () => cloudPatchJson(path, body));
+  return local.value;
+}
+
+export async function deleteJson(path) {
+  const local = await viaLocal("DELETE", path);
+  if (!local.used) return cloudDeleteJson(path);
+  mirrorToCloud(`DELETE ${path}`, () => cloudDeleteJson(path));
+  return local.value;
 }
