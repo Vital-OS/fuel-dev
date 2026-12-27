@@ -3,7 +3,7 @@
 #
 # Fuel braucht für Shared-Stubs das private backend-Repo (fuel/src/shared) als
 # Geschwister backend/ neben fuel-dev/ — analog lokal ~/dev/backend. Kein vitalos-Meta.
-# ref: main beim Backend-Checkout ist der Trunk im Repo nimmsel23/backend
+# ref: main beim Backend-Checkout ist der Trunk im Repo Vital-OS/backend
 # (seit 2026-12-12; Branch dev gibt es dort nicht mehr).
 
 name: Preview (Fuel)
@@ -36,14 +36,14 @@ jobs:
         with:
           path: fuel-dev
 
-      - name: App-Token für nimmsel23/backend
+      - name: App-Token für Vital-OS/backend
         if: github.actor != 'dependabot[bot]'
         id: backend-token
         uses: actions/create-github-app-token@v3
         with:
           app-id: ${{ vars.ORG_BOT_APP_ID }}
           private-key: ${{ secrets.ORG_BOT_PRIVATE_KEY }}
-          owner: nimmsel23
+          owner: Vital-OS
           repositories: backend
           permission-contents: read
 
@@ -51,7 +51,7 @@ jobs:
         if: github.actor != 'dependabot[bot]'
         uses: actions/checkout@v7
         with:
-          repository: nimmsel23/backend
+          repository: Vital-OS/backend
           ref: main
           path: backend
           token: ${{ steps.backend-token.outputs.token }}
