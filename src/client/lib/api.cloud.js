@@ -3,6 +3,7 @@ import * as firestore from "./db.firestore.js";
 import { submitCloudLog } from "./cloudOutbox.js";
 import { mealFromCatalogItem } from "./catalogMeal.js";
 import { matchKey } from "./kitchenLogic.js";
+import { viaLocal } from "./localBridge.js";
 
 async function searchOFF(query, limit) {
   const url = `https://world.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(query)}&search_simple=1&action=process&json=1&page_size=${limit}`;
@@ -36,6 +37,8 @@ function normalizePath(path) {
 }
 
 export async function fetchJson(path) {
+  const local = await viaLocal("GET", path);
+  if (local.used) return local.value;
   const normPath = normalizePath(path);
 
   if (normPath.startsWith("/nutrition/log")) {
@@ -105,6 +108,8 @@ function normalizeMealName(n) {
 }
 
 export async function postJson(path, body) {
+  const local = await viaLocal("POST", path, body);
+  if (local.used) return local.value;
   const normPath = normalizePath(path);
 
   if (normPath === "/fuel-firestore/ping") return { ok: true };
@@ -167,6 +172,8 @@ export async function postJson(path, body) {
 }
 
 export async function patchJson(path, body) {
+  const local = await viaLocal("PATCH", path, body);
+  if (local.used) return local.value;
   const normPath = normalizePath(path);
 
   if (normPath === "/nutrition/log") {
@@ -183,6 +190,8 @@ export async function patchJson(path, body) {
 }
 
 export async function deleteJson(path) {
+  const local = await viaLocal("DELETE", path);
+  if (local.used) return local.value;
   const normPath = normalizePath(path);
 
   if (normPath.startsWith("/nutrition/catalog/")) {
