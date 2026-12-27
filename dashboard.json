@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-27T21:05:30+00:00",
+  "generated_at": "2026-12-27T23:34:36+00:00",
   "repo": "Vital-OS/fuel-dev",
   "meta": {
    "name": "fuel-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fuel-dev",
-   "pushed_at": "2026-12-27T21:05:03Z",
+   "pushed_at": "2026-12-27T23:34:06Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fuel-dev/"
@@ -18,13 +18,25 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "45b9906 2026-12-27T21:05:01Z"
+   "master_head": "43fe457 2026-12-28T00:34:04+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "45b990671d11f67b3aacd49821e418c03ce2597e"
+   "sha": "43fe4571f96e5e1211a28bbe382759783ef3be2f"
   },
   "commits": [
+   {
+    "sha": "43fe457",
+    "date": "2026-12-28T00:34:04+01:00",
+    "author": "Daniel Nimmrichter",
+    "subject": "Merge pull request #119 from Vital-OS/docs/dashboard-pages-url"
+   },
+   {
+    "sha": "8895511",
+    "date": "2026-12-28T00:32:57+01:00",
+    "author": "nimmsel23",
+    "subject": "docs(dashboard): Pages-URL auf vital-os.github.io"
+   },
    {
     "sha": "45b9906",
     "date": "2026-12-27T21:05:01Z",
@@ -132,18 +144,6 @@
     "date": "2026-12-27T13:55:47+01:00",
     "author": "nimmsel23",
     "subject": "feat(cloud): Weiche probiert Laptop-localhost und https im WLAN (alpha.local:9443)"
-   },
-   {
-    "sha": "3103694",
-    "date": "2026-12-27T13:42:33+01:00",
-    "author": "Daniel Nimmrichter",
-    "subject": "Merge pull request #113 from Vital-OS/feat/local-bridge"
-   },
-   {
-    "sha": "d3e2152",
-    "date": "2026-12-27T13:36:44+01:00",
-    "author": "nimmsel23",
-    "subject": "feat(cloud): Weiche auch für nimmdaniel@gmail.com"
    }
   ],
   "activity": [
@@ -234,24 +234,14 @@
   ],
   "workflows": [
    {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "dependabot/npm_and_yarn/functions/semver-7.8.6",
-    "event": "pull_request_target",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-27T21:05:08Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52171347730",
-    "sha": "8060840"
-   },
-   {
     "name": "Live Deploy (Fuel master)",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-27T21:05:05Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52171339705",
-    "sha": "45b9906"
+    "created_at": "2026-12-27T23:34:07Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52188832504",
+    "sha": "43fe457"
    },
    {
     "name": "Check (Fuel)",
@@ -259,19 +249,59 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-27T21:05:05Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52171339649",
-    "sha": "45b9906"
+    "created_at": "2026-12-27T23:34:07Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52188832468",
+    "sha": "43fe457"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-27T23:33:51Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52188801019",
+    "sha": "45b9906"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "docs/dashboard-pages-url",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-27T23:33:04Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52188713836",
+    "sha": "8895511"
+   },
+   {
+    "name": "Check (Fuel)",
+    "branch": "docs/dashboard-pages-url",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-27T23:33:04Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52188713826",
+    "sha": "8895511"
+   },
+   {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "branch": "master",
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-27T21:04:31Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52171267522",
-    "sha": "ea558e5"
+    "created_at": "2026-12-27T21:25:15Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52173792047",
+    "sha": "45b9906"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "dependabot/npm_and_yarn/functions/semver-7.8.6",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-27T21:05:08Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52171347730",
+    "sha": "8060840"
    },
    {
     "name": "Check (Fuel)",
@@ -312,16 +342,6 @@
     "created_at": "2026-12-27T17:58:13Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52148731570",
     "sha": "68e6beb"
-   },
-   {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-27T16:58:00Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52141325146",
-    "sha": "9d307c7"
    },
    {
     "name": "Native Fuel builds",
@@ -452,36 +472,6 @@
     "created_at": "2026-12-27T13:28:18Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52115620782",
     "sha": "25514a7"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "feat/local-bridge-lan",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-27T12:55:55Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52111746642",
-    "sha": "20be448"
-   },
-   {
-    "name": "Check (Fuel)",
-    "branch": "feat/local-bridge-lan",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-27T12:55:55Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52111746612",
-    "sha": "20be448"
-   },
-   {
-    "name": "Preview (Fuel)",
-    "branch": "feat/local-bridge-lan",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-27T12:55:55Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52111746610",
-    "sha": "20be448"
    }
   ],
   "issues": [
