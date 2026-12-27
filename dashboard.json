@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-27T16:53:27+00:00",
+  "generated_at": "2026-12-27T17:39:33+00:00",
   "repo": "Vital-OS/fuel-dev",
   "meta": {
    "name": "fuel-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fuel-dev",
-   "pushed_at": "2026-12-27T16:53:04Z",
+   "pushed_at": "2026-12-27T17:39:11Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fuel-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "9d307c7 2026-12-27T16:53:02Z"
+   "master_head": "0f31737 2026-12-27T18:38:56+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "9d307c7071a827697f5ef95e0ae73265a165a7f8"
+   "sha": "0f31737eedd24e22fce86fdcdd752f8cf9033b7b"
   },
   "commits": [
+   {
+    "sha": "0f31737",
+    "date": "2026-12-27T18:38:56+01:00",
+    "author": "nimmsel23",
+    "subject": "docs(fuel): AI-Logger-Handoff auf PostHog-Stand bringen"
+   },
    {
     "sha": "9d307c7",
     "date": "2026-12-27T16:53:02Z",
@@ -48,6 +54,12 @@
     "date": "2026-12-27T17:23:57+01:00",
     "author": "nimmsel23",
     "subject": "feat(fuel): PostHog-Testing für AI-Logger aktivieren"
+   },
+   {
+    "sha": "bf77276",
+    "date": "2026-12-27T17:08:49+01:00",
+    "author": "nimmsel23",
+    "subject": "docs(fuel): Session-Handoff zum AI-Logger"
    },
    {
     "sha": "e32abee",
@@ -132,18 +144,6 @@
     "date": "2026-12-27T13:20:11+01:00",
     "author": "Daniel Nimmrichter",
     "subject": "Merge branch 'master' into chore/dashboard-weekly"
-   },
-   {
-    "sha": "f5a8fee",
-    "date": "2026-12-27T13:20:08+01:00",
-    "author": "Daniel Nimmrichter",
-    "subject": "Merge branch 'master' into feat/fuel-frame-verlauf"
-   },
-   {
-    "sha": "e97d1b8",
-    "date": "2026-12-27T13:20:03+01:00",
-    "author": "Daniel Nimmrichter",
-    "subject": "Merge pull request #110 from Vital-OS/fix/ci-backend-vital-os"
    }
   ],
   "activity": [
@@ -229,10 +229,60 @@
    },
    {
     "day": "2026-12-27",
-    "n": 23
+    "n": 25
    }
   ],
   "workflows": [
+   {
+    "name": "Live Deploy (Fuel master)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-27T17:39:13Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52146458466",
+    "sha": "0f31737"
+   },
+   {
+    "name": "Check (Fuel)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-27T17:39:13Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52146458420",
+    "sha": "0f31737"
+   },
+   {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-27T16:58:00Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52141325146",
+    "sha": "9d307c7"
+   },
+   {
+    "name": "Native Fuel builds",
+    "branch": "master",
+    "event": "workflow_dispatch",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-27T16:54:12Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52140881089",
+    "sha": "9d307c7"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-27T16:54:04Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52140863390",
+    "sha": "9d307c7"
+   },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "claude/android-release",
@@ -244,44 +294,14 @@
     "sha": "491913c"
    },
    {
-    "name": "Live Deploy (Fuel master)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-27T16:53:05Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52140744315",
-    "sha": "9d307c7"
-   },
-   {
-    "name": "Check (Fuel)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-27T16:53:05Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52140744258",
-    "sha": "9d307c7"
-   },
-   {
     "name": "Live Deploy (Fuel Mini-Apps je Tab)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-27T16:53:05Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52140744241",
     "sha": "9d307c7"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-27T16:52:45Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52140702448",
-    "sha": "115393d"
    },
    {
     "name": "Preview (Fuel)",
@@ -472,26 +492,6 @@
     "created_at": "2026-12-27T12:21:30Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52107746238",
     "sha": "582860a"
-   },
-   {
-    "name": "Check (Fuel)",
-    "branch": "dependabot/npm_and_yarn/deploy/runtime/fastify-5.12.6",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-27T12:21:22Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52107730719",
-    "sha": "5c585f8"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "dependabot/npm_and_yarn/deploy/runtime/fastify-5.12.6",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-27T12:21:22Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52107729318",
-    "sha": "5c585f8"
    }
   ],
   "issues": [
@@ -748,7 +748,7 @@
   ],
   "app_links": {
    "live": "https://fuel-vos.web.app",
-   "apk": null,
+   "apk": "https://github.com/Vital-OS/fuel-dev/releases/download/android-latest/fuel.apk",
    "twa_apk": null,
    "twa_pending": true
   }
