@@ -22,6 +22,7 @@ import { db } from "../../firebase.js";
 import { getUid } from "./core.js";
 import { withStorageFeedback } from "../../storageFeedback.js";
 import { stripUndefined } from "../../kitchenLogic.js";
+import { localList, localPut, localDelete, mirror } from "./localDocs.js";
 
 const COLLECTIONS = { pantry: "fuel_pantry", receipts: "fuel_receipts", shopping: "fuel_shopping", deals: "fuel_deals" };
 const LABELS = { pantry: "Vorrat", receipts: "Einkauf", shopping: "Einkaufszettel", deals: "Aktionen" };
@@ -31,9 +32,9 @@ const byRecent = (a, b) => (b.created_at || "").localeCompare(a.created_at || ""
 
 async function list(kind) {
   const uid = getUid();
-  const snap = await getDocs(col(kind));
-  return snap.docs
-    .map((d) => ({ id: d.id, ...d.data() }))
+  const local = await localList(COLLECTIONS[kind]);
+  const snap = local.used ? null : await getDocs(col(kind));
+  return (local.used ? local.items : snap.docs.map((d) => ({ id: d.id, ...d.data() })))
     // Cross-User-Schutz: Dokumente mit fremdem owner_uid verwerfen.
     .filter((item) => !item.owner_uid || item.owner_uid === uid)
     .sort(byRecent);
@@ -53,13 +54,18 @@ const feedback = (kind, run) => withStorageFeedback(LABELS[kind] || kind, () => 
 // ops: [{ kind: "pantry"|"receipts"|"shopping"|"deals", item }] — ein Aufruf ist je 400 Operationen atomar.
 async function commitOps(label, ops) {
   if (!ops.length) return;
-  await feedback(label, async () => {
+  const cloud = () => feedback(label, async () => {
     for (let i = 0; i < ops.length; i += 400) {
       const batch = writeBatch(db);
       for (const { kind, item } of ops.slice(i, i + 400)) batch.set(doc(col(kind), item.id), payload(item));
       await batch.commit();
     }
   });
+  // Lokal (Weiche): erst die coach-api, dann im Hintergrund nach Firestore.
+  let local = false;
+  for (const { kind, item } of ops) local = (await localPut(COLLECTIONS[kind], item.id, payload(item))) || local;
+  if (local) return mirror(label, cloud);
+  await cloud();
 }
 
 const saveMany = (kind, items) => commitOps(kind, items.map((item) => ({ kind, item })));
@@ -72,7 +78,11 @@ export const commitKitchenBatch = ({ pantry = [], receipts = [], shopping = [] }
   ...shopping.map((item) => ({ kind: "shopping", item })),
 ]);
 
-const remove = (kind, id) => feedback(kind, () => firestoreDeleteDoc(doc(col(kind), id)));
+const remove = async (kind, id) => {
+  const cloud = () => feedback(kind, () => firestoreDeleteDoc(doc(col(kind), id)));
+  if (await localDelete(COLLECTIONS[kind], id)) return mirror(`${kind} löschen`, cloud);
+  return cloud();
+};
 
 export const listPantry = () => list("pantry");
 export const savePantryItems = (items) => saveMany("pantry", items);
@@ -81,11 +91,12 @@ export const deletePantryItem = (id) => remove("pantry", id);
 // Nur die jüngsten Bons laden (Verlauf wächst sonst unbegrenzt mit).
 export async function listReceipts(max = 30) {
   const uid = getUid();
-  const snap = await getDocs(query(col("receipts"), orderBy("date", "desc"), limit(max)));
-  return snap.docs
-    .map((d) => ({ id: d.id, ...d.data() }))
+  const local = await localList("fuel_receipts");
+  const snap = local.used ? null : await getDocs(query(col("receipts"), orderBy("date", "desc"), limit(max)));
+  return (local.used ? local.items : snap.docs.map((d) => ({ id: d.id, ...d.data() })))
     .filter((item) => !item.owner_uid || item.owner_uid === uid)
-    .sort((a, b) => (b.date || "").localeCompare(a.date || "") || byRecent(a, b));
+    .sort((a, b) => (b.date || "").localeCompare(a.date || "") || byRecent(a, b))
+    .slice(0, max);
 }
 export const saveReceipt = (receipt) => saveMany("receipts", [receipt]);
 export const deleteReceipt = (id) => remove("receipts", id);
@@ -99,10 +110,15 @@ export const saveDeals = (items) => saveMany("deals", items);
 export const deleteDeal = (id) => remove("deals", id);
 
 export async function getKitchenSettings() {
+  const local = await localList("meta_kitchen");
+  if (local.used) { const { id: _id, ...rest } = local.items[0] || {}; return rest; }
   const snap = await getDoc(doc(db, "users", getUid(), "meta", "kitchen"));
   return snap.exists() ? snap.data() : {};
 }
 
 export async function saveKitchenSettings(settings) {
-  await feedback("Küche", () => firestoreSetDoc(doc(db, "users", getUid(), "meta", "kitchen"), payload(settings), { merge: true }));
+  const cloud = () => feedback("Küche", () => firestoreSetDoc(doc(db, "users", getUid(), "meta", "kitchen"), payload(settings), { merge: true }));
+  const current = await getKitchenSettings();
+  if (await localPut("meta_kitchen", "kitchen", { ...current, ...payload(settings) })) return mirror("Küche", cloud);
+  await cloud();
 }
