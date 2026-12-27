@@ -117,22 +117,22 @@ jobs:
         with:
           path: fuel-dev
 
-      - name: App-Token für nimmsel23/backend
+      - name: App-Token für Vital-OS/backend
         if: github.actor != 'dependabot[bot]'
         id: backend-token
         uses: actions/create-github-app-token@v3
         with:
           app-id: ${{ vars.ORG_BOT_APP_ID }}
           private-key: ${{ secrets.ORG_BOT_PRIVATE_KEY }}
-          owner: nimmsel23
+          owner: Vital-OS
           repositories: backend
 
       - name: Checkout backend (shared SOT)
         if: github.actor != 'dependabot[bot]'
         uses: actions/checkout@v7
         with:
-          repository: nimmsel23/backend
-          # Shared-SOT (fuel/src/shared) liegt auf main. Trunk von nimmsel23/backend
+          repository: Vital-OS/backend
+          # Shared-SOT (fuel/src/shared) liegt auf main. Trunk von Vital-OS/backend
           # ist main seit 2026-12-12; Branch dev existiert nicht mehr.
           # ref: main ist der Branch im Backend-Repo, nicht der Branch dieses Repos.
           ref: main
