@@ -1,14 +1,14 @@
 # Living Dashboard → https://nimmsel23.github.io/<repo>/
 # Engine + Doku: https://github.com/Vital-OS/dashboards/tree/engine
-# Täglich und bei Push auf master. Gebaut wird immer Branch master (Daniel 23.11.).
-# Montags zusätzlich Claude-Tiefenanalyse. Der Zeitplan läuft auf dem Default-Branch.
+# Wöchentlich (Mo) und bei Push auf master. Gebaut wird immer Branch master (Daniel 23.11.).
+# Der Montagslauf enthält die Claude-Tiefenanalyse. Der Zeitplan läuft auf dem Default-Branch.
+# Seit 27.12.2026 nicht mehr täglich: die tägliche Testphase (115 Bot-Commits) ist abgeschlossen.
 name: Dashboard
 on:
   push:
     branches: [master]
   schedule:
     - cron: "40 4 * * 1"   # Mo: mit Claude-Tiefenanalyse
-    - cron: "40 4 * * 0,2-6"
   workflow_dispatch:
     inputs:
       deep:
