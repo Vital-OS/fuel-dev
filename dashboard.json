@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-27T17:58:50+00:00",
+  "generated_at": "2026-12-27T18:21:33+00:00",
   "repo": "Vital-OS/fuel-dev",
   "meta": {
    "name": "fuel-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fuel-dev",
-   "pushed_at": "2026-12-27T17:58:12Z",
+   "pushed_at": "2026-12-27T18:21:09Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fuel-dev/"
@@ -18,13 +18,25 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "68e6beb 2026-12-27T18:58:10+01:00"
+   "master_head": "ea558e5 2026-12-27T19:21:07+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "68e6bebdfa0fb4d98486fd293eeaa37471e610b1"
+   "sha": "ea558e520f7366b8641eee8cde1863c9a854a348"
   },
   "commits": [
+   {
+    "sha": "ea558e5",
+    "date": "2026-12-27T19:21:07+01:00",
+    "author": "Daniel Nimmrichter",
+    "subject": "Merge pull request #97 from Vital-OS/dependabot/npm_and_yarn/functions/protobufjs-7.6.6"
+   },
+   {
+    "sha": "c48cfd5",
+    "date": "2026-12-27T17:59:22Z",
+    "author": "dependabot[bot]",
+    "subject": "deps: bump protobufjs from 7.6.5 to 7.6.6 in /functions"
+   },
    {
     "sha": "68e6beb",
     "date": "2026-12-27T18:58:10+01:00",
@@ -132,18 +144,6 @@
     "date": "2026-12-27T13:36:39+01:00",
     "author": "nimmsel23",
     "subject": "feat(cloud): lokale Schreibvorgänge zusätzlich nach Firestore spiegeln"
-   },
-   {
-    "sha": "412767a",
-    "date": "2026-12-27T13:31:44+01:00",
-    "author": "nimmsel23",
-    "subject": "feat(cloud): Weiche auf lokalen Server (coach-api) wenn Firebase nicht erreichbar"
-   },
-   {
-    "sha": "124f9f3",
-    "date": "2026-12-27T13:21:43+01:00",
-    "author": "Daniel Nimmrichter",
-    "subject": "Merge pull request #108 from Vital-OS/feat/fuel-frame-verlauf"
    }
   ],
   "activity": [
@@ -229,7 +229,7 @@
    },
    {
     "day": "2026-12-27",
-    "n": 27
+    "n": 29
    }
   ],
   "workflows": [
@@ -239,9 +239,9 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-27T17:58:13Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52148731733",
-    "sha": "68e6beb"
+    "created_at": "2026-12-27T18:21:10Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52151610456",
+    "sha": "ea558e5"
    },
    {
     "name": "Check (Fuel)",
@@ -249,19 +249,9 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-27T17:58:13Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52148731658",
-    "sha": "68e6beb"
-   },
-   {
-    "name": "Live Deploy (Fuel Mini-Apps je Tab)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-27T17:58:13Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52148731570",
-    "sha": "68e6beb"
+    "created_at": "2026-12-27T18:21:10Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52151610437",
+    "sha": "ea558e5"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -269,9 +259,39 @@
     "event": "workflow_run",
     "status": "completed",
     "conclusion": "skipped",
-    "created_at": "2026-12-27T17:39:54Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52146537122",
-    "sha": "0f31737"
+    "created_at": "2026-12-27T18:00:36Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52149023452",
+    "sha": "68e6beb"
+   },
+   {
+    "name": "Check (Fuel)",
+    "branch": "dependabot/npm_and_yarn/functions/protobufjs-7.6.6",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-27T17:59:29Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52148876496",
+    "sha": "c48cfd5"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "dependabot/npm_and_yarn/functions/protobufjs-7.6.6",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-27T17:59:26Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52148872273",
+    "sha": "c48cfd5"
+   },
+   {
+    "name": "Live Deploy (Fuel Mini-Apps je Tab)",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-27T17:58:13Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52148731570",
+    "sha": "68e6beb"
    },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
@@ -685,21 +705,6 @@
     "head": "dependabot/npm_and_yarn/functions/semver-7.8.6",
     "base": "master",
     "draft": false
-   },
-   {
-    "number": 97,
-    "title": "deps: bump protobufjs from 7.6.5 to 7.6.6 in /functions",
-    "created_at": "2026-12-12T20:38:08Z",
-    "updated_at": "2026-12-27T17:58:19Z",
-    "labels": [
-     "dependencies",
-     "javascript"
-    ],
-    "url": "https://github.com/Vital-OS/fuel-dev/pull/97",
-    "author": "dependabot[bot]",
-    "head": "dependabot/npm_and_yarn/functions/protobufjs-7.6.6",
-    "base": "master",
-    "draft": false
    }
   ],
   "live_sites": [
@@ -726,12 +731,6 @@
     "key": "pr:104",
     "text": "PR #104 seit 11 Tagen offen: deps: bump semver from 7.8.5 to 7.8.6 in /functions",
     "url": "https://github.com/Vital-OS/fuel-dev/pull/104"
-   },
-   {
-    "level": "yellow",
-    "key": "pr:97",
-    "text": "PR #97 seit 15 Tagen offen: deps: bump protobufjs from 7.6.5 to 7.6.6 in /functions",
-    "url": "https://github.com/Vital-OS/fuel-dev/pull/97"
    }
   ],
   "ai": null,
