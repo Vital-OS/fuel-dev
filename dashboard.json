@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-27T14:24:36+00:00",
+  "generated_at": "2026-12-27T15:56:44+00:00",
   "repo": "Vital-OS/fuel-dev",
   "meta": {
    "name": "fuel-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fuel-dev",
-   "pushed_at": "2026-12-27T14:24:14Z",
+   "pushed_at": "2026-12-27T15:56:10Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fuel-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "bcb934f 2026-12-27T15:24:12+01:00"
+   "master_head": "e32abee 2026-12-27T16:56:03+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "bcb934f31f3f66342b03119b56dd80296dfde176"
+   "sha": "e32abee863c751350d668921b06ea2cfa279c227"
   },
   "commits": [
+   {
+    "sha": "e32abee",
+    "date": "2026-12-27T16:56:03+01:00",
+    "author": "nimmsel23",
+    "subject": "fix(fuel): AI-Logger mit Debug-Logging absichern"
+   },
    {
     "sha": "bcb934f",
     "date": "2026-12-27T15:24:12+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-12-26T16:22:30+01:00",
     "author": "nimmsel23",
     "subject": "Merge remote-tracking branch 'origin/master' into codex/org-bot-dependabot"
-   },
-   {
-    "sha": "dbb4bc5",
-    "date": "2026-12-26T16:22:22+01:00",
-    "author": "nimmsel23",
-    "subject": "Merge remote-tracking branch 'origin/master' into codex/supplements-mobile-tracker"
    }
   ],
   "activity": [
@@ -229,29 +229,29 @@
    },
    {
     "day": "2026-12-27",
-    "n": 18
+    "n": 19
    }
   ],
   "workflows": [
    {
-    "name": "Org-Bot (PR anlegen & mergen)",
+    "name": "Live Deploy (Fuel master)",
     "branch": "master",
-    "event": "workflow_run",
-    "status": "queued",
+    "event": "push",
+    "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-27T14:24:33Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52122370778",
-    "sha": "bcb934f"
+    "created_at": "2026-12-27T15:56:12Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52133674381",
+    "sha": "e32abee"
    },
    {
     "name": "Live Deploy (Fuel Mini-Apps je Tab)",
     "branch": "master",
     "event": "push",
-    "status": "queued",
+    "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-27T14:24:15Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52122336678",
-    "sha": "bcb934f"
+    "created_at": "2026-12-27T15:56:12Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52133674358",
+    "sha": "e32abee"
    },
    {
     "name": "Check (Fuel)",
@@ -259,18 +259,18 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-27T14:24:15Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52122336666",
-    "sha": "bcb934f"
+    "created_at": "2026-12-27T15:56:12Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52133674278",
+    "sha": "e32abee"
    },
    {
-    "name": "Live Deploy (Fuel master)",
+    "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-27T14:24:15Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52122336654",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-27T14:24:58Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52122421023",
     "sha": "bcb934f"
    },
    {
@@ -502,16 +502,6 @@
     "created_at": "2026-12-27T12:18:45Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52107413874",
     "sha": "f480277"
-   },
-   {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-27T10:07:48Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52092590106",
-    "sha": "3e440e0"
    }
   ],
   "issues": [
