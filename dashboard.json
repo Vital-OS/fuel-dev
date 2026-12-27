@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-27T18:21:33+00:00",
+  "generated_at": "2026-12-27T21:05:30+00:00",
   "repo": "Vital-OS/fuel-dev",
   "meta": {
    "name": "fuel-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fuel-dev",
-   "pushed_at": "2026-12-27T18:21:09Z",
+   "pushed_at": "2026-12-27T21:05:03Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fuel-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "ea558e5 2026-12-27T19:21:07+01:00"
+   "master_head": "45b9906 2026-12-27T21:05:01Z"
   },
   "work": {
    "branch": "master",
-   "sha": "ea558e520f7366b8641eee8cde1863c9a854a348"
+   "sha": "45b990671d11f67b3aacd49821e418c03ce2597e"
   },
   "commits": [
+   {
+    "sha": "45b9906",
+    "date": "2026-12-27T21:05:01Z",
+    "author": "dependabot[bot]",
+    "subject": "deps: bump semver from 7.8.5 to 7.8.6 in /functions (#104)"
+   },
    {
     "sha": "ea558e5",
     "date": "2026-12-27T19:21:07+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-12-27T13:36:44+01:00",
     "author": "nimmsel23",
     "subject": "feat(cloud): Weiche auch für nimmdaniel@gmail.com"
-   },
-   {
-    "sha": "ef7054d",
-    "date": "2026-12-27T13:36:39+01:00",
-    "author": "nimmsel23",
-    "subject": "feat(cloud): lokale Schreibvorgänge zusätzlich nach Firestore spiegeln"
    }
   ],
   "activity": [
@@ -229,19 +229,29 @@
    },
    {
     "day": "2026-12-27",
-    "n": 29
+    "n": 30
    }
   ],
   "workflows": [
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "dependabot/npm_and_yarn/functions/semver-7.8.6",
+    "event": "pull_request_target",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-27T21:05:08Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52171347730",
+    "sha": "8060840"
+   },
    {
     "name": "Live Deploy (Fuel master)",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-27T18:21:10Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52151610456",
-    "sha": "ea558e5"
+    "created_at": "2026-12-27T21:05:05Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52171339705",
+    "sha": "45b9906"
    },
    {
     "name": "Check (Fuel)",
@@ -249,19 +259,29 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-27T18:21:10Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52151610437",
-    "sha": "ea558e5"
+    "created_at": "2026-12-27T21:05:05Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52171339649",
+    "sha": "45b9906"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "workflow_run",
+    "event": "schedule",
     "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-27T18:00:36Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52149023452",
-    "sha": "68e6beb"
+    "conclusion": "success",
+    "created_at": "2026-12-27T21:04:31Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52171267522",
+    "sha": "ea558e5"
+   },
+   {
+    "name": "Check (Fuel)",
+    "branch": "dependabot/npm_and_yarn/functions/semver-7.8.6",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-27T18:38:10Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52153699051",
+    "sha": "8060840"
    },
    {
     "name": "Check (Fuel)",
@@ -462,36 +482,6 @@
     "created_at": "2026-12-27T12:55:55Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52111746610",
     "sha": "20be448"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "feat/local-bridge",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-27T12:41:44Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52110115539",
-    "sha": "d3e2152"
-   },
-   {
-    "name": "Check (Fuel)",
-    "branch": "feat/local-bridge",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-27T12:41:44Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52110115509",
-    "sha": "d3e2152"
-   },
-   {
-    "name": "Preview (Fuel)",
-    "branch": "feat/local-bridge",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-27T12:41:44Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52110115497",
-    "sha": "d3e2152"
    }
   ],
   "issues": [
@@ -690,21 +680,6 @@
     "head": "dependabot/npm_and_yarn/deploy/runtime/fastify-5.12.6",
     "base": "master",
     "draft": false
-   },
-   {
-    "number": 104,
-    "title": "deps: bump semver from 7.8.5 to 7.8.6 in /functions",
-    "created_at": "2026-12-16T23:42:34Z",
-    "updated_at": "2026-12-27T17:58:13Z",
-    "labels": [
-     "dependencies",
-     "javascript"
-    ],
-    "url": "https://github.com/Vital-OS/fuel-dev/pull/104",
-    "author": "dependabot[bot]",
-    "head": "dependabot/npm_and_yarn/functions/semver-7.8.6",
-    "base": "master",
-    "draft": false
    }
   ],
   "live_sites": [
@@ -724,15 +699,8 @@
   }
  },
  "assessment": {
-  "status": "yellow",
-  "signals": [
-   {
-    "level": "yellow",
-    "key": "pr:104",
-    "text": "PR #104 seit 11 Tagen offen: deps: bump semver from 7.8.5 to 7.8.6 in /functions",
-    "url": "https://github.com/Vital-OS/fuel-dev/pull/104"
-   }
-  ],
+  "status": "green",
+  "signals": [],
   "ai": null,
   "ai_at": null
  },
