@@ -1,5 +1,12 @@
 # CI-Agent — offener Betriebspunkt
 
+## Offen aus 2026-12-27 (Fuel AI Logger)
+
+- [ ] **Posthog:** In `fuel-dev` ist kein `VITE_POSTHOG_KEY` als Variable/Secret vorhanden; Fuel standalone enthält keine Posthog-Integration. Key, Projekt und Integrationsumfang müssen noch entschieden und konfiguriert werden.
+- [ ] **Gerätabnahme:** App-Check-Token und „Neu analysieren“ in `vitalos.web.app/#log` auf einem echten Gerät prüfen; ein grüner Deploy allein beweist den Token-Flow nicht.
+- [ ] **Mini-Apps:** Lauf `52133674358` wurde storniert; falls Mini-Apps deployed werden sollen, gezielt und ausdrücklich erneut auswählen.
+- [ ] **Review:** Eine unabhängige Review des Fuel-Commits `e32abee` steht noch aus.
+
 - [ ] PR #71 (kitchen→Töpfe-Brücke) nach grünem Check vom Org-Bot mergen lassen; danach Live-Deploy `master` und im Client-Modus einmal „Als Topf kochen" gegen Firestore abnehmen.
 - [x] Biome-Formatierung scripts/portal.mjs behoben (Check grün, dev→master Auto-Promote freigegeben)
 - [ ] `GEMINI_API_KEY` und `SYNC_TOKEN` als Actions-Secrets fuer diesen Repo-Zweig einrichten/prüfen; einen absichtlich roten Check bis zum grünen Promote/Deploy beobachten.
