@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-27T12:57:06+00:00",
+  "generated_at": "2026-12-27T13:29:22+00:00",
   "repo": "Vital-OS/fuel-dev",
   "meta": {
    "name": "fuel-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fuel-dev",
-   "pushed_at": "2026-12-27T12:56:45Z",
+   "pushed_at": "2026-12-27T13:28:58Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fuel-dev/"
@@ -18,13 +18,25 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "21aca25 2026-12-27T13:56:44+01:00"
+   "master_head": "f2ea58b 2026-12-27T14:28:57+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "21aca2583b6fa7ba3e9485dcd8b1082a95fb9780"
+   "sha": "f2ea58b227081efbc157ec24cbaec2ac80f7e0ef"
   },
   "commits": [
+   {
+    "sha": "f2ea58b",
+    "date": "2026-12-27T14:28:57+01:00",
+    "author": "Daniel Nimmrichter",
+    "subject": "Merge pull request #115 from Vital-OS/feat/local-docs"
+   },
+   {
+    "sha": "25514a7",
+    "date": "2026-12-27T14:28:10+01:00",
+    "author": "nimmsel23",
+    "subject": "feat(cloud): Töpfe und Küche über die lokale coach-api (Weiche) mit Spiegelung nach Firestore"
+   },
    {
     "sha": "21aca25",
     "date": "2026-12-27T13:56:44+01:00",
@@ -132,18 +144,6 @@
     "date": "2026-12-20T21:03:50+01:00",
     "author": "nimmsel23",
     "subject": "chore: portal.mjs Stand übernehmen"
-   },
-   {
-    "sha": "c0d27a6",
-    "date": "2026-12-20T19:38:21+01:00",
-    "author": "nimmsel23",
-    "subject": "docs: auto-update NEXT.md (pre-compact)"
-   },
-   {
-    "sha": "f17a643",
-    "date": "2026-12-20T18:52:47+01:00",
-    "author": "nimmsel23",
-    "subject": "feat(pots): Töpfe aus Zutaten — Katalog (Firestore knowledge/ingredients) mit Gramm-Zeilen, Live-Makros+Mikros ohne KI, Kochtag auch beim Bearbeiten, Erdäpfel-Einträge (#106)"
    }
   ],
   "activity": [
@@ -229,29 +229,29 @@
    },
    {
     "day": "2026-12-27",
-    "n": 14
+    "n": 16
    }
   ],
   "workflows": [
    {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "queued",
-    "conclusion": null,
-    "created_at": "2026-12-27T12:57:00Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52111868946",
-    "sha": "21aca25"
-   },
-   {
     "name": "Check (Fuel)",
     "branch": "master",
     "event": "push",
-    "status": "queued",
+    "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-27T12:56:47Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52111845417",
-    "sha": "21aca25"
+    "created_at": "2026-12-27T13:29:00Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52115696966",
+    "sha": "f2ea58b"
+   },
+   {
+    "name": "Live Deploy (Fuel Mini-Apps je Tab)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-27T13:29:00Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52115696865",
+    "sha": "f2ea58b"
    },
    {
     "name": "Live Deploy (Fuel master)",
@@ -259,19 +259,49 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-27T12:56:47Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52111845386",
+    "created_at": "2026-12-27T13:29:00Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52115696815",
+    "sha": "f2ea58b"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-27T13:28:56Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52115690264",
     "sha": "21aca25"
    },
    {
-    "name": "Live Deploy (Fuel Mini-Apps je Tab)",
-    "branch": "master",
-    "event": "push",
-    "status": "queued",
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "feat/local-docs",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-27T13:28:18Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52115621045",
+    "sha": "25514a7"
+   },
+   {
+    "name": "Preview (Fuel)",
+    "branch": "feat/local-docs",
+    "event": "pull_request",
+    "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-27T12:56:47Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52111845374",
-    "sha": "21aca25"
+    "created_at": "2026-12-27T13:28:18Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52115620811",
+    "sha": "25514a7"
+   },
+   {
+    "name": "Check (Fuel)",
+    "branch": "feat/local-docs",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-27T13:28:18Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52115620782",
+    "sha": "25514a7"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
