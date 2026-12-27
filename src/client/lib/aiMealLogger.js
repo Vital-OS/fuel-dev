@@ -92,8 +92,11 @@ real bekannten Werten für dieses konkrete Produkt statt an einer Gattungs-Faust
 
 Eingabe: "${promptText}"`;
 
-  const result = await withAiRetry(() => model.generateContent(prompt + "\n" + OMEGA3_RULES));
-  return JSON.parse(result.response.text());
+  return withAiRetry(async () => {
+    const result = await model.generateContent(prompt + "\n" + OMEGA3_RULES);
+    // Parse inside the retry boundary so invalid model output gets the friendly AI error.
+    return JSON.parse(result.response.text());
+  });
 }
 
 // Loggt einen Katalog-Treffer qty-fach + automatisch verknüpfte Supplemente.
