@@ -16,7 +16,9 @@ const OWNER_EMAILS = String(import.meta.env?.VITE_LOCAL_BRIDGE_EMAILS || "nimmse
   .map((s) => s.trim().toLowerCase())
   .filter(Boolean);
 
-const DEFAULT_ORIGIN = "http://127.0.0.1:9150";
+// Reihenfolge: Laptop selbst, dann https im WLAN (fuel-lan-https, Handy). Zusätzliche Adresse: localStorage vos.fuel.localOrigin.
+const DEFAULT_ORIGINS = ["http://127.0.0.1:9150", "https://alpha.local:9443"];
+let activeOrigin = DEFAULT_ORIGINS[0];
 const PROBE_TTL_MS = 15_000;
 const PROBE_TIMEOUT_MS = 1_500;
 
@@ -37,8 +39,13 @@ export function bridgeMode() {
   return m === "force" || m === "off" ? m : "auto";
 }
 
+function origins() {
+  const extra = read("vos.fuel.localOrigin", "").replace(/\/$/, "");
+  return [...(extra ? [extra] : []), ...DEFAULT_ORIGINS];
+}
+
 function origin() {
-  return read("vos.fuel.localOrigin", DEFAULT_ORIGIN).replace(/\/$/, "");
+  return activeOrigin;
 }
 
 function isOwner() {
@@ -75,11 +82,17 @@ async function localReachable() {
   const now = Date.now();
   if (now - localProbe.at < PROBE_TTL_MS) return localProbe.ok;
   let ok = false;
-  try {
-    const res = await timedFetch(`${origin()}/health`);
-    ok = res.ok;
-  } catch {
-    ok = false;
+  for (const o of origins()) {
+    try {
+      const res = await timedFetch(`${o}/health`);
+      if (res.ok) {
+        activeOrigin = o;
+        ok = true;
+        break;
+      }
+    } catch {
+      // nächste Adresse
+    }
   }
   localProbe = { at: now, ok };
   return ok;
