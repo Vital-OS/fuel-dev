@@ -11,7 +11,7 @@
 // Nur für Konten aus VITE_LOCAL_BRIDGE_EMAILS (Standard: Besitzer). Klienten-Konten nutzen die Weiche nie.
 import { auth } from "./firebase.js";
 
-const OWNER_EMAILS = String(import.meta.env?.VITE_LOCAL_BRIDGE_EMAILS || "nimmsel23@gmail.com")
+const OWNER_EMAILS = String(import.meta.env?.VITE_LOCAL_BRIDGE_EMAILS || "nimmsel23@gmail.com,nimmdaniel@gmail.com")
   .split(",")
   .map((s) => s.trim().toLowerCase())
   .filter(Boolean);
