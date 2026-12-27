@@ -12,7 +12,7 @@
     "start": "node ../backend/fuel/server.mjs",
     "ui:dev": "vite --host 127.0.0.1 --port 5173 --strictPort",
     "build": "pnpm run build:local",
-    "build:native": "pnpm run build:local",
+    "build:native": "VITE_APP_MODE=client vite build --config vite.config.cjs --outDir dist && node scripts/sw/build-sw.mjs dist && node scripts/mini-app-shell/cli.mjs splash dist --app fuel",
     "native:sync": "pnpm run build:native && cap sync",
     "native:android": "cap open android",
     "build:android": "pnpm run native:sync && cd android && ./gradlew assembleDebug",
