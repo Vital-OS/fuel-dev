@@ -7,6 +7,9 @@
  * sofort durchschlagen statt die Wartezeit unnötig zu verlängern.
  */
 
+import { track } from "./analytics/posthog.js";
+import { EVENTS } from "./analytics/events.js";
+
 const RETRYABLE_CODES = new Set([
   "unavailable", "deadline-exceeded", "resource-exhausted", "internal", "cancelled",
 ]);
@@ -53,16 +56,22 @@ export function friendlyAiError(err) {
 export async function withAiRetry(fn, { retries = 2, baseDelayMs = 800 } = {}) {
   let attempt = 0;
   for (;;) {
-    debugAi("request", { attempt: attempt + 1 });
+    const currentAttempt = attempt + 1;
+    debugAi("request", { attempt: currentAttempt });
+    track(EVENTS.ai_request_started, { attempt: currentAttempt });
     try {
       const result = await fn();
-      debugAi("success", { attempt: attempt + 1 });
+      debugAi("success", { attempt: currentAttempt });
+      track(EVENTS.ai_request_succeeded, { attempt: currentAttempt });
       return result;
     } catch (err) {
       attempt += 1;
       const code = String(err?.code || "").toLowerCase().split("/").pop() || null;
+      const retryable = isRetryableError(err);
+      const isFinal = attempt > retries || !retryable;
       debugAi("error", { attempt, code, message: String(err?.message || err || "") });
-      if (attempt > retries || !isRetryableError(err)) {
+      track(EVENTS.ai_request_failed, { attempt, code, retryable, final: isFinal });
+      if (isFinal) {
         debugAi("failed", { attempt, code });
         const friendly = friendlyAiError(err);
         friendly.cause = err;
@@ -70,6 +79,7 @@ export async function withAiRetry(fn, { retries = 2, baseDelayMs = 800 } = {}) {
       }
       const delayMs = baseDelayMs * 2 ** (attempt - 1);
       debugAi("retry", { attempt, delayMs });
+      track(EVENTS.ai_retry_scheduled, { attempt, delay_ms: delayMs });
       await new Promise((resolve) => setTimeout(resolve, delayMs));
     }
   }

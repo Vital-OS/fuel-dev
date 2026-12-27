@@ -28,6 +28,8 @@ import { captureNotificationIntentFromLocation } from "./lib/notification-intent
 import { calendarDay } from "./lib/calendarDay.js";
 import { useFollowViennaToday } from "./hooks/useViennaToday.js";
 import { useSupplementAction } from "./lib/useSupplementAction.js";
+import { initAnalytics, track } from "./lib/analytics/posthog.js";
+import { EVENTS } from "./lib/analytics/events.js";
 
 // Frontdoor = wählbarer Schnelleinstieg (Tap Board / Shutter / Tagesfaden /
 // Klassisch), siehe views/Frontdoor/.
@@ -38,6 +40,12 @@ const qc = createFuelQueryClient();
 
 // Mini-App-Build (VITE_SOLO=…, siehe routes.js/SoloShell.jsx): schlanke Ein-Tab-Shell statt App.
 const SOLO = import.meta.env.VITE_SOLO || "";
+
+// Mini-Apps bleiben ohne Analytics; sie werden nicht still mitgetrackt.
+if (typeof window !== "undefined" && !SOLO) {
+  initAnalytics();
+  track(EVENTS.app_opened);
+}
 
 function localToday() {
   return calendarDay();

@@ -93,6 +93,7 @@ jobs:
         run: pnpm run build:cloud
         env:
           VITE_RECAPTCHA_SITE_KEY: ${{ vars.VITE_RECAPTCHA_SITE_KEY || secrets.VITE_RECAPTCHA_SITE_KEY }}
+          VITE_POSTHOG_KEY: ${{ vars.VITE_POSTHOG_KEY || secrets.VITE_POSTHOG_KEY }}
 
       - name: Deploy Fuel to Firebase Hosting
         if: env.DO_DEPLOY == 'true'
