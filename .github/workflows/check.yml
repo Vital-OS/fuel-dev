@@ -2,14 +2,14 @@
 # ohne Deploy und ohne Firebase-Secrets. Kein dev-Trigger (trunk-basiert,
 # Entscheid 2026-11-30, vos#187).
 #
-# Shared-SOT liegt in nimmsel23/backend (fuel/src/shared); die Stubs unter
+# Shared-SOT liegt in Vital-OS/backend (fuel/src/shared); die Stubs unter
 # src/shared/* re-exporten nach ../../../../backend/fuel/... — deshalb Checkout als
 # Geschwister fuel-dev/ + backend/ (wie lokal ~/dev/fuel-dev neben ~/dev/backend).
 # ref: main ist der Trunk im Backend-Repo (seit 2026-12-12; Branch dev gibt es
 # nicht mehr), nicht der Branch dieses Repos.
 #
 # Dependabot-PRs bekommen keine Actions-Secrets (CI.md S7) → das Org-Bot-App-Token
-# fehlt und der Checkout von nimmsel23/backend bricht. Für dependabot[bot] wird
+# fehlt und der Checkout von Vital-OS/backend bricht. Für dependabot[bot] wird
 # genau dieser Checkout übersprungen. Unit-Tests und der Cloud-Build laufen weiter;
 # die Stubs unter src/shared zeigen auf ../backend/fuel/src/shared, deshalb legt
 # der Lauf den letzten in diesem Repo liegenden Shared-Stand daneben (7795f299).
@@ -41,14 +41,14 @@ jobs:
         with:
           path: fuel-dev
 
-      - name: App-Token für nimmsel23/backend
+      - name: App-Token für Vital-OS/backend
         if: github.actor != 'dependabot[bot]'
         id: backend-token
         uses: actions/create-github-app-token@v3
         with:
           app-id: ${{ vars.ORG_BOT_APP_ID }}
           private-key: ${{ secrets.ORG_BOT_PRIVATE_KEY }}
-          owner: nimmsel23
+          owner: Vital-OS
           repositories: backend
           permission-contents: read
 
@@ -56,7 +56,7 @@ jobs:
         if: github.actor != 'dependabot[bot]'
         uses: actions/checkout@v7
         with:
-          repository: nimmsel23/backend
+          repository: Vital-OS/backend
           ref: main
           path: backend
           token: ${{ steps.backend-token.outputs.token }}
