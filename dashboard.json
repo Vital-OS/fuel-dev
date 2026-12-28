@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-27T23:34:36+00:00",
+  "generated_at": "2026-12-28T01:01:25+00:00",
   "repo": "Vital-OS/fuel-dev",
   "meta": {
    "name": "fuel-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fuel-dev",
-   "pushed_at": "2026-12-27T23:34:06Z",
+   "pushed_at": "2026-12-28T01:00:48Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fuel-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "43fe457 2026-12-28T00:34:04+01:00"
+   "master_head": "3f24fac 2026-12-28T02:00:24+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "43fe4571f96e5e1211a28bbe382759783ef3be2f"
+   "sha": "3f24fac0bbfee46ce5ee7edc12b48ad71b1daa33"
   },
   "commits": [
+   {
+    "sha": "3f24fac",
+    "date": "2026-12-28T02:00:24+01:00",
+    "author": "nimmsel23",
+    "subject": "fuel: Produktwerte aus Open Food Facts/Packung statt KI-Schätzung (Freitext + Foto)"
+   },
    {
     "sha": "43fe457",
     "date": "2026-12-28T00:34:04+01:00",
@@ -138,19 +144,9 @@
     "date": "2026-12-27T13:56:44+01:00",
     "author": "Daniel Nimmrichter",
     "subject": "Merge pull request #114 from Vital-OS/feat/local-bridge-lan"
-   },
-   {
-    "sha": "20be448",
-    "date": "2026-12-27T13:55:47+01:00",
-    "author": "nimmsel23",
-    "subject": "feat(cloud): Weiche probiert Laptop-localhost und https im WLAN (alpha.local:9443)"
    }
   ],
   "activity": [
-   {
-    "day": "2026-12-07",
-    "n": 0
-   },
    {
     "day": "2026-12-08",
     "n": 4
@@ -230,38 +226,52 @@
    {
     "day": "2026-12-27",
     "n": 30
+   },
+   {
+    "day": "2026-12-28",
+    "n": 3
    }
   ],
   "workflows": [
-   {
-    "name": "Live Deploy (Fuel master)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-27T23:34:07Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52188832504",
-    "sha": "43fe457"
-   },
    {
     "name": "Check (Fuel)",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-27T23:34:07Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52188832468",
-    "sha": "43fe457"
+    "created_at": "2026-12-28T01:00:51Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52199064671",
+    "sha": "3f24fac"
+   },
+   {
+    "name": "Live Deploy (Fuel master)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-28T01:00:51Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52199064612",
+    "sha": "3f24fac"
+   },
+   {
+    "name": "Live Deploy (Fuel Mini-Apps je Tab)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-28T01:00:51Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52199064554",
+    "sha": "3f24fac"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
     "event": "workflow_run",
     "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-27T23:33:51Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52188801019",
-    "sha": "45b9906"
+    "conclusion": "skipped",
+    "created_at": "2026-12-27T23:34:58Z",
+    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52188924607",
+    "sha": "43fe457"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -332,16 +342,6 @@
     "created_at": "2026-12-27T17:59:26Z",
     "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52148872273",
     "sha": "c48cfd5"
-   },
-   {
-    "name": "Live Deploy (Fuel Mini-Apps je Tab)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-27T17:58:13Z",
-    "url": "https://github.com/Vital-OS/fuel-dev/actions/runs/52148731570",
-    "sha": "68e6beb"
    },
    {
     "name": "Native Fuel builds",
