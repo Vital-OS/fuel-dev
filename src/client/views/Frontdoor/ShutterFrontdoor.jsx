@@ -104,7 +104,7 @@ export default function ShutterFrontdoor({ fd, onOpenApp }) {
       protein: (base.protein || 0) * factor,
       carbs: (base.carbs || 0) * factor,
       fat: (base.fat || 0) * factor,
-      notes: base.source === "catalog" ? "Makros aus Katalog" : base.source === "openfoodfacts" ? "Barcode-Log (Open Food Facts)" : "Foto-Log (Gemini Vision)",
+      notes: base.source === "catalog" ? "Makros aus Katalog" : base.source === "openfoodfacts" ? "Barcode-Log (Open Food Facts)" : base.source === "label" ? "Foto-Log (Nährwerttabelle der Packung)" : "Foto-Log (Gemini Vision, geschätzt)",
     }, { onSuccess: reset });
   };
 
@@ -202,7 +202,7 @@ export default function ShutterFrontdoor({ fd, onOpenApp }) {
                 </button>
               ) : (
                 <p className="mt-2 text-[11px] uppercase tracking-[0.14em] text-slate-500">
-                  {result.source === "catalog" ? "Katalog" : result.source === "openfoodfacts" ? "Open Food Facts" : "Gemini Vision"}{result.grams ? ` · ${Math.round(result.grams)} g` : ""}
+                  {result.source === "catalog" ? "Katalog" : result.source === "openfoodfacts" ? "Open Food Facts" : result.source === "label" ? "Nährwerttabelle (Packung)" : "Gemini Vision (geschätzt)"}{result.grams ? ` · ${Math.round(result.grams)} g` : ""}
                 </p>
               )}
 

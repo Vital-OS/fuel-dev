@@ -9,6 +9,7 @@ import { MICRO_KEYS } from "../../shared/config/dach.mjs";
 import { knownMicros } from "./knownMicros.js";
 import { findCatalogMatch } from "./mealCatalogMatch.js";
 import { catalogToMeal } from "./mealDetails.js";
+import { findOffProduct, offMealFields } from "./offProducts.js";
 export { findCatalogMatch } from "./mealCatalogMatch.js";
 
 export const isCloud = () => typeof window !== "undefined" && isCloudRuntime();
@@ -20,7 +21,7 @@ export function parseQuantityPrefix(text) {
   return { qty: 1, rest: text.trim() };
 }
 
-import { normalizeComponents } from "./mealComponents.js";
+import { normalizeComponents, amountToGrams } from "./mealComponents.js";
 export { amountToGrams, normalizeComponents, sumYieldG } from "./mealComponents.js";
 
 // Gemeinsames Response-Schema für Makro/Mikro-Analyse (AI-Logger + Re-Analyse).
@@ -48,6 +49,17 @@ export async function analyzeMealText(promptText) {
           micros: {
             type: SchemaType.OBJECT,
             properties: Object.fromEntries(MICRO_KEYS.map(k => [k, { type: SchemaType.NUMBER, description: k === "fiber_g" ? "Ballaststoffe in Gramm für die gesamte Portion" : "Wert in mg oder ug" }]))
+          },
+          product: {
+            type: SchemaType.OBJECT,
+            description: "NUR wenn genau ein verpacktes Handelsprodukt gemeint ist (z.B. 'Spar Feine Küche Tortelloni mit Rindfleisch'); bei Selbstgekochtem oder mehreren Produkten weglassen.",
+            properties: {
+              query: { type: SchemaType.STRING, description: "Produktname ohne Marke und ohne Mengenangabe" },
+              brand: { type: SchemaType.STRING, description: "Marke oder Handelsmarke, sonst leer" },
+              barcode: { type: SchemaType.STRING, description: "EAN, falls im Text genannt, sonst leer" },
+              grams: { type: SchemaType.NUMBER, description: "Gegessene Menge in Gramm (aus dem Text, sonst beste Portionsschätzung)" }
+            },
+            required: ["query"]
           },
           components: {
             type: SchemaType.ARRAY,
@@ -81,6 +93,8 @@ Ordne außerdem "type" zu (breakfast/lunch/dinner/snack), falls aus dem Text ode
 Zerlege die Mahlzeit zusätzlich in ihre Hauptzutaten mit geschätzter Menge in Gramm ("components"); "qty" jeweils so, wie du die Menge interpretiert hast (z.B. "200g roh").
 Schätze außerdem die Ballaststoffe ("fiber_g", in Gramm für die gesamte Portion). Achte dabei auf die Sorte im Namen: weißer Reis (Basmati, Jasmin) hat kaum Ballaststoffe (~1 g/100 g roh), Parboiled etwas mehr (~1,8 g), Naturreis deutlich mehr (~3,6 g), Wildreis am meisten (~6 g). Weißbrot ~2,7 g/100 g, Vollkornbrot ~7 g, Hülsenfrüchte und Haferflocken hoch, Eier/Milch/Fleisch ~0.
 Trockenwaren (Reis, Nudeln, Pasta, Couscous, Bulgur, Quinoa, Getreide, Mehl, Haferflocken, Hülsenfrüchte) IMMER als Rohgewicht interpretieren, AUSSER es steht explizit "gekocht"/"cooked"/"zubereitet" dabei (roher Reis ~350 kcal/100g, gekochter ~130 — Faktor ~2,7).
+
+Ist genau ein verpacktes Handelsprodukt gemeint, fülle zusätzlich "product" (Name ohne Marke/Menge, Marke, EAN falls genannt, gegessene Gramm). Die Nährwerte werden danach gegen Open Food Facts geprüft; deine Schätzung gilt nur, wenn dort nichts gefunden wird.
 
 Bei bekannten Markenprodukten (z.B. "2 Oreo Cookies", "Milka Schokolade", Fast-Food-Menüs):
 nutze dein Wissen über die tatsächliche Nährwerttabelle/Verpackungsangabe des Produkts, nicht
@@ -133,6 +147,26 @@ async function logCatalogMatch({ date, qty, match, suppCatalog, entryId, assertO
   }
 }
 
+// Loggt ein Produkt mit Open-Food-Facts-Werten (EAN, Quelle, Gramm bleiben im Eintrag).
+async function logOffMeal({ date, qty, fields, entryId, assertOwner, type = "snack", components }) {
+  const { scaledMicros, ...meal } = fields;
+  const comps = normalizeComponents(components);
+  const hasMicros = Object.keys(scaledMicros).length > 0;
+  for (let i = 0; i < qty; i++) {
+    assertOwner();
+    await postJson("/nutrition/log", {
+      date,
+      meal: {
+        ...(entryId ? { id: `${entryId}_meal_${i}` } : {}),
+        type: type || "snack",
+        ...Object.fromEntries(Object.entries(meal).filter(([, v]) => v !== undefined)),
+        ...(hasMicros ? { micros: scaledMicros, micros_meta: { source: "gemini", method: "meal_estimate_scaled_to_off", resolved_at: new Date().toISOString() } } : {}),
+        ...(comps.length ? { components: comps } : {}),
+      },
+    });
+  }
+}
+
 // Zentraler Resolve-Pfad fürs Cloud-Logging: Katalog-Match zuerst, sonst
 // Vertex-Schätzung inkl. Mikros. Wird sowohl beim initialen Log-Versuch als
 // auch bei der Re-Analyse eines wartenden Pending-Eintrags verwendet — genau
@@ -146,8 +180,31 @@ export async function resolveMealText({ date, rawText, entryId, catalogItems, su
     return { matched: true };
   }
 
+  // Steht eine EAN im Text, braucht es keine KI: Produktwerte kommen direkt aus Open Food Facts.
+  const ean = rest.match(/\b\d{8,14}\b/)?.[0];
+  if (ean) {
+    const product = await findOffProduct({ barcode: ean });
+    if (product) {
+      const fields = offMealFields(product, amountToGrams(rest.replace(ean, "")) ?? 100);
+      await logOffMeal({ date, qty, fields, entryId, assertOwner });
+      return { matched: true };
+    }
+  }
+
   const parsed = await analyzeMealText(rawText);
   if (!parsed?.macros) throw new Error("Gemini hat keine Makros erkannt.");
+
+  // Verpacktes Produkt: zuverlässige Quelle (Open Food Facts) vor der KI-Schätzung.
+  const claimed = parsed.product?.query || parsed.product?.barcode;
+  const offProduct = claimed ? await findOffProduct(parsed.product) : null;
+  if (offProduct) {
+    const fields = offMealFields(offProduct, parsed.product.grams, {
+      oldKcal: Number(parsed.macros.kcal) || 0,
+      micros: knownMicros(parsed.micros),
+    });
+    await logOffMeal({ date, qty: 1, fields, entryId, assertOwner, type: parsed.type, components: parsed.components });
+    return { matched: false, parsed, source: "openfoodfacts" };
+  }
 
   const mealName = parsed.name || rawText;
   const components = normalizeComponents(parsed.components);
@@ -162,7 +219,7 @@ export async function resolveMealText({ date, rawText, entryId, catalogItems, su
       type: parsed.type || "snack",
       description: mealName,
       source: "gemini",
-      notes: "",
+      notes: claimed ? "Geschätzt (KI), kein Produkttreffer in Open Food Facts" : "",
       kcal: parsed.macros.kcal || 0,
       protein: parsed.macros.protein || 0,
       carbs: parsed.macros.carbs || 0,

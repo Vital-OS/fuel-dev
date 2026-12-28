@@ -56,3 +56,35 @@ test('offline analysis never contacts Gemini; bad responses never become meals',
   await assert.rejects(analyzeMealImage(new Blob(['photo'])), /ungültige Nährwerte/);
   assert.deepEqual(fake.writes, []);
 });
+
+const offProduct = { code: '9100000104102', product_name: 'Tortelloni mit Rindfleischfüllung', brands: 'Feine Küche', nutriments: { 'energy-kcal_100g': 199, proteins_100g: 8.1, carbohydrates_100g: 30, fat_100g: 4.8 } };
+const jsonRes = (body) => new Response(JSON.stringify(body), { status: 200, headers: { 'content-type': 'application/json' } });
+const withFetch = async (impl, fn) => { const real = globalThis.fetch; globalThis.fetch = impl; try { return await fn(); } finally { globalThis.fetch = real; } };
+const photo = () => new Blob(['photo'], { type: 'image/jpeg' });
+
+test('Packungsfoto: gelesene EAN holt die Werte aus Open Food Facts statt aus der Schätzung', async () => {
+  fake.response = { name: 'Tortelloni', brand: 'Feine Küche', barcode: '9100000104102', grams: 250, macros: { kcal: 400, protein: 15, carbs: 55, fat: 12 }, components: [] };
+  const meal = await withFetch(async () => jsonRes({ status: 1, product: offProduct }), () => analyzeMealImage(photo()));
+  assert.equal(meal.kcal, 497.5);
+  assert.equal(meal.barcode, '9100000104102');
+  assert.equal(meal.source, 'openfoodfacts');
+  assert.equal(meal.grams, 250);
+});
+
+test('Packungsfoto: ohne EAN gilt die abgeschriebene Nährwerttabelle, nicht die Schätzung', async () => {
+  fake.response = { name: 'Tortelloni', brand: '', grams: 200, macros: { kcal: 300, protein: 10, carbs: 40, fat: 8 }, label_per_100g: { kcal: 199, protein: 8.1, carbs: 30, fat: 4.8 }, components: [] };
+  const meal = await withFetch(async () => { throw new Error('kein Netz nötig'); }, () => analyzeMealImage(photo()));
+  assert.equal(meal.kcal, 398);
+  assert.equal(meal.source, 'label');
+  assert.match(meal.notes, /Nährwerttabelle/);
+});
+
+test('Teller-Foto ohne Marke: kein Namensabgleich mit Fertiggerichten, Schätzung bleibt markiert', async () => {
+  fake.response = { name: 'Spaghetti Bolognese', grams: 350, macros: { kcal: 600, protein: 30, carbs: 70, fat: 20 }, components: [] };
+  let fetched = 0;
+  const meal = await withFetch(async () => { fetched += 1; return jsonRes({ hits: [] }); }, () => analyzeMealImage(photo()));
+  assert.equal(fetched, 0);
+  assert.equal(meal.kcal, 600);
+  assert.equal(meal.source, 'gemini');
+  assert.match(meal.notes, /Geschätzt/);
+});

@@ -1,31 +1,14 @@
 // Cloud channel — Firestore only. No Fastify/local fetch for data.
 import * as firestore from "./db.firestore.js";
+import { searchOffProducts } from "./offProducts.js";
 import { submitCloudLog } from "./cloudOutbox.js";
 import { mealFromCatalogItem } from "./catalogMeal.js";
 import { matchKey } from "./kitchenLogic.js";
 import { viaLocal } from "./localBridge.js";
 
+// Suche über search-a-licious (das alte cgi/search.pl verlangt einen Account): offProducts.js.
 async function searchOFF(query, limit) {
-  const url = `https://world.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(query)}&search_simple=1&action=process&json=1&page_size=${limit}`;
-  try {
-    const res = await fetch(url, { headers: { "Accept": "application/json" } });
-    if (!res.ok) return [];
-    const data = await res.json();
-    return (data.products || [])
-      .filter((p) => p.product_name && p.nutriments?.["energy-kcal_100g"] != null)
-      .map((p) => ({
-        name: p.product_name,
-        brand: p.brands || "",
-        kcal: Math.round((p.nutriments["energy-kcal_100g"] ?? 0) * 10) / 10,
-        kh: Math.round((p.nutriments.carbohydrates_100g ?? 0) * 10) / 10,
-        fett: Math.round((p.nutriments.fat_100g ?? 0) * 10) / 10,
-        ew: Math.round((p.nutriments.proteins_100g ?? 0) * 10) / 10,
-        _src: "off",
-      }));
-  } catch (err) {
-    console.error("OFF search error:", err);
-    return [];
-  }
+  return searchOffProducts(query, limit);
 }
 
 // Optimistisch: Schreibaufrufe kehren zurück, sobald der Befehl dauerhaft auf dem Gerät liegt; die Outbox schreibt

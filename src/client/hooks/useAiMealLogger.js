@@ -47,10 +47,9 @@ export function useAiMealLogger(date) {
     qc.invalidateQueries({ queryKey: ["supp-log", date] });
     qc.invalidateQueries({ queryKey: ["supp-stats", date] });
     qc.invalidateQueries({ queryKey: ["ai-pending", date] });
-    // Freihändig geloggte Meals landen serverseitig automatisch im Katalog
-    // (autoUpsertCatalog in api.cloud.js / log.mjs) — ohne diese Invalidierung
-    // bleibt die "Food-Verlauf"-Card im Food-Tab auf dem gecachten Stand
-    // stehen, obwohl der neue Eintrag bereits gespeichert ist.
+    // Der "Food-Verlauf" im Food-Tab ist eine Inbox geloggter Meals (kein
+    // Auto-Upsert in den Katalog, der Eintrag dort ist ein expliziter Button) —
+    // ohne diese Invalidierung bleibt sie auf dem gecachten Stand stehen.
     qc.invalidateQueries({ queryKey: ["nutrition-catalog"] });
   };
 
