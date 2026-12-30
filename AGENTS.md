@@ -1,5 +1,15 @@
 # AGENTS.md — Fuel Dev
 
+## Dokumentationspflicht
+
+Jede Änderung und Erweiterung muss im selben Commit in der fachlich passenden
+Dokumentation beschrieben und von hier aus intuitiv verlinkt werden. Der Einstieg
+ist [ARCHITECTURE.md](ARCHITECTURE.md); dort stehen Zuständigkeiten und die
+weiterführenden Referenzen. Firebase Hosting und Client-Konfiguration sind in
+[FIREBASE.md](FIREBASE.md) dokumentiert; der Function-Code unter `functions/`
+ist in [CLOUD-FUNCTIONS.md](CLOUD-FUNCTIONS.md) beschrieben. Backend-Änderungen
+gehören weiterhin zum jeweils zuständigen Backend-Repo und dessen Dokumentation.
+
 ## VitalOS-Architektur (nur dieses Repo, Stand 2026-12-09)
 - **fuel-dev = Frontend der Fuel-App** (Ernährung). Backend-SOT bleibt `~/dev/coach-dev/backend/fuel` (siehe oben).
 - Einbettung: fuel als App-Modul in die vitalos-Shell (`vitalos/shell/apps/fuel/`), `upstream`-Remote = fitness-dev; Details siehe Epic vitalos#161.

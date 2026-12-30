@@ -1,5 +1,16 @@
 # Fuel Centre Architecture
 
+> **Aktuelle Doku-Navigation:** Diese Datei beschreibt Architektur und
+> Datenzuständigkeit. Firebase-Konfiguration und Hosting stehen in
+> [FIREBASE.md](FIREBASE.md), die konkrete Konfiguration in `firebase.json`
+> und `.firebaserc`. Node-/Python-Backend-Quellen liegen außerhalb dieses
+> Repos; siehe die Zuständigkeitsgrenzen in `AGENTS.md`.
+
+> **Hinweis zum Bestand:** Die folgenden Abschnitte enthalten historische
+> Architekturdetails. Bei Widerspruch gelten aktueller Code, Workflow und
+> `AGENTS.md`; veraltete Release-Angaben bitte bei der nächsten fachlichen
+> Änderung in diesem Dokument aktualisieren.
+
 Stand: 2026-08-31
 
 ## Scope
