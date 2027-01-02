@@ -582,3 +582,23 @@ gleichem Wortlaut ab. Ohne Treffer bleibt die gesamte Eingabe für die Analyse
 erhalten. `2×` bleibt ein expliziter Multiplikator für eine Katalogportion.
 Für Leberkäsesemmeln gilt bei der Schätzung ohne genauere Angabe je Stück
 125 g Belag plus 65 g Semmel.
+
+### Start und Mahlzeiten
+
+Die lokale Gerätewahl entscheidet sofort nach Auth. Ohne lokale Wahl läuft
+der Geräteabruf unabhängig vom Profil mit vier Sekunden Wartezeit. Ein später
+Treffer verdrängt die sichtbare Auswahl nicht. Direkte Tab-Links haben Vorrang.
+
+Das Kamerasymbol öffnet Shutter für den gewählten Kalendertag. Die Schnellwahl
+unter dem Kalender zählt Häufigkeiten im geladenen Verlauf (Limit 30) ohne
+Tageszeitgewichtung. Ein Tipp trägt ein und bietet Rückgängig an. Das Dashboard
+bettet den Tagesfaden samt Schnelllog-Benachrichtigungen ein. Im Log steuert
+die Leiste oben Liste, Dashboard und Timeline über `log_view_mode`.
+
+[Einkauf und Vorrat](src/client/views/Kitchen/README.md) beschreibt Abhaken,
+Übernahme, Bon-Abgleich und Nachkaufen.
+
+PostHog nutzt die bestehende Instanz und den CI-Schlüssel. `fuel_start_view`
+meldet einmal die Einstiegsart, `fuel_shortcut` die gewählte Aktion,
+`fuel_log_layout` die Layoutwahl und `fuel_catalog_pick` die Auswahl eines
+Treffers. Keine Namen, Suchtexte, Kalendertage oder Nährwerte in diesen Events.

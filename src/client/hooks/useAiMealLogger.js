@@ -7,11 +7,7 @@ import { getUidOrNull } from "../lib/db/firestore/core.js";
 import { createDraftOwnerGuard } from "../lib/aiDraftOwner.js";
 import { usePendingAiEntries } from "./useNutrition.js";
 
-// Ein Einstiegspunkt für den Freitext-AI-Logger, geteilt zwischen dem
-// vollen Log-Tab (Log/LogView.jsx) und der kompakten Dashboard-Variante
-// (components/QuickAiLog.jsx). Vorher hatten beide eine eigene, mit der Zeit
-// auseinandergedriftete Kopie derselben Vertex-Logik — Dashboard ohne
-// Katalog-Match, ohne Mikros, ohne Pending-Entry-Sicherheitsnetz.
+// Gemeinsamer Freitext-Logger für Log, Dashboard und Tagesfaden.
 export function useAiMealLogger(date) {
   const qc = useQueryClient();
   const [text, setText] = useState("");
@@ -75,12 +71,12 @@ export function useAiMealLogger(date) {
     onSettled: invalidateAfterLog,
   });
 
-  const submit = async (e) => {
+  const submit = async (e, input = text) => {
     e?.preventDefault();
-    if (!text.trim()) return;
+    if (!input.trim()) return;
     setError("");
     setSubmitting(true);
-    const rawText = text.trim();
+    const rawText = input.trim();
 
     if (!cloud) {
       try {

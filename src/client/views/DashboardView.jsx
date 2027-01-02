@@ -6,7 +6,7 @@ import TodayMeals from "./Dashboard/TodayMeals.jsx";
 import JournalWidget from "./Dashboard/JournalWidget.jsx";
 import MealStreakWidget from "./Dashboard/MealStreakWidget.jsx";
 import FirstMealTrend from "./Dashboard/FirstMealTrend.jsx";
-import QuickAiLog from "../components/QuickAiLog.jsx";
+import TagesfadenFrontdoor from "./Frontdoor/TagesfadenFrontdoor.jsx";
 import IncompleteDayHint from "./Dashboard/IncompleteDayHint.jsx";
 import FastingWindowBadge from "../components/FastingWindowBadge.jsx";
 import WaterTracker, { WATER_TRACKER_ID } from "./Dashboard/WaterTracker.jsx";
@@ -16,7 +16,7 @@ import { markInteracted } from "../lib/nudges.js";
 import { AI_ENABLED } from "../lib/aiAvailability.js";
 import { useViennaDate } from "../hooks/useViennaToday.js";
 
-export default function DashboardView({ nutrition, sup, journal, macroTrend, setActiveTab, activeDate }) {
+export default function DashboardView({ openCamera, nutrition, sup, journal, macroTrend, setActiveTab, activeDate }) {
   const meals = nutrition?.meals || [];
   const streak = sup?.stats?.[0]?.current_streak || 0;
   const missing = missingMealMacros(meals);
@@ -41,7 +41,15 @@ export default function DashboardView({ nutrition, sup, journal, macroTrend, set
     <div className="grid gap-4 sm:gap-6 xl:grid-cols-[1.4fr_0.9fr]">
       <div className="grid gap-4 sm:gap-6">
         <DaySummary activeDate={activeDate} isToday={isToday} nutrition={nutrition} />
-        {AI_ENABLED && <QuickAiLog date={activeDate} />}
+        {AI_ENABLED && (
+          <section className="min-w-0 rounded-3xl border border-white/10 bg-white/5 p-4 sm:p-5">
+            <div className="mb-4 flex items-center justify-between">
+              <h2 className="text-lg font-semibold">Tagesfaden</h2>
+              <button onClick={() => setActiveTab("log")} className="text-sm text-orange-300">Zum Log →</button>
+            </div>
+            <TagesfadenFrontdoor embedded fd={{ date: activeDate, meals }} onCamera={openCamera} onOpenApp={setActiveTab} />
+          </section>
+        )}
         {missing.kcal === 0 && <IncompleteDayHint totalKcal={totalKcal} isToday={isToday} />}
         <FastingWindowBadge />
         <FirstMealTrend activeDate={activeDate} />
@@ -62,7 +70,7 @@ export default function DashboardView({ nutrition, sup, journal, macroTrend, set
 
       <aside className="grid gap-4 sm:gap-6">
         <MealStreakWidget activeDate={activeDate} />
-        <TodayMeals meals={meals} setActiveTab={setActiveTab} />
+        {!AI_ENABLED && <TodayMeals meals={meals} setActiveTab={setActiveTab} />}
         <JournalWidget journal={journal} streak={streak} />
       </aside>
     </div>

@@ -139,10 +139,30 @@ export const useSettings = create(
         // Offline-first: Das Gerät kennt seinen Schnelleinstieg lokal (persistiert) → App sofort freigeben, der
         // Cloud-Abgleich läuft im Hintergrund. Nur ein neues Gerät muss auf den Geräte-Eintrag warten — und auch
         // das höchstens 4 s, danach erscheint die Auswahl (Lie-Fi: WLAN ohne Internet).
-        if (get().frontdoor) useApp.getState().setFrontdoorResolved(true);
-        else setTimeout(() => useApp.getState().setFrontdoorResolved(true), 4000);
+        const uid = db.getUidOrNull?.();
+        if (!uid) {
+          useApp.getState().setFrontdoorResolved(true);
+          return;
+        }
+        const resolveStart = () => {
+          if (db.getUidOrNull() === uid) useApp.getState().setFrontdoorResolved(true);
+        };
+        const timeout = setTimeout(resolveStart, 4000);
+        if (get().frontdoor) resolveStart();
+        // Resolve the device independently of profile reads and backfill writes.
+        db.getDevice().then(device => {
+          if (db.getUidOrNull() !== uid) return;
+          const saved = device?.prefs?.fuel?.frontdoor;
+          const local = get().frontdoor;
+          if (!local && saved && !useApp.getState().frontdoorResolved) set({ frontdoor: saved });
+          resolveStart();
+          if (local || saved) return db.saveDevice(local || saved);
+        }).catch(err => console.error("Device sync failed:", err)).finally(() => {
+          clearTimeout(timeout);
+          resolveStart();
+        });
         try {
-          if (db.getUidOrNull?.()) {
+          if (db.getUidOrNull() === uid) {
             const cloudSettings = await db.getUserSettings();
             if (cloudSettings) {
               // frontdoor ist geräte-, nicht kontoweit (Altbestand im Settings-Doc ignorieren).
@@ -161,22 +181,9 @@ export const useSettings = create(
               // await: das nächste saveUserSettings() überschreibt meta/settings ohne diese Felder.
               await db.saveSharedProfile(backfill);
             }
-            const device = await db.getDevice();
-            const deviceFrontdoor = device?.prefs?.fuel?.frontdoor;
-            if (deviceFrontdoor) {
-              set({ frontdoor: deviceFrontdoor });
-              db.saveDevice(deviceFrontdoor).catch(() => {}); // last_seen_at
-            } else if (get().frontdoor) {
-              // Gerät kennt seine Wahl lokal, hat aber noch keinen Eintrag
-              // (Altbestand / offline gewählt) → still registrieren, nicht neu fragen.
-              db.saveDevice(get().frontdoor).catch(err => console.error("Device sync failed:", err));
-            }
-            // sonst: neues Gerät → frontdoor bleibt null → FrontdoorChooser
           }
         } catch (err) {
           console.error("Failed to fetch settings from cloud:", err);
-        } finally {
-          useApp.getState().setFrontdoorResolved(true);
         }
       }
     }),

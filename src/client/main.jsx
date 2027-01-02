@@ -3,7 +3,9 @@ import { isCloudRuntime } from "./lib/cloudEnv.js";
 import React from "react";
 import { createRoot } from "react-dom/client";
 import { QueryClientProvider } from "@tanstack/react-query";
-import { Sparkles, Settings2, Zap } from "lucide-react";
+import FrequentMeals from "./views/Frontdoor/FrequentMeals.jsx";
+import { AI_ENABLED } from "./lib/aiAvailability.js";
+import { Sparkles, Settings2, Zap, Camera } from "lucide-react";
 import { twMerge } from "tailwind-merge";
 import { motion, AnimatePresence } from "framer-motion";
 import { RotateCcw } from "lucide-react";
@@ -90,7 +92,7 @@ const STARTED_WITH_TAB = typeof window !== "undefined" && !!parseHashState().tab
 
 if (typeof window !== "undefined") {
   window.fuelDebug = {
-    version: "3.0.0",
+    version: appVersion,
     getUid: () => getUid(),
     forceSync: () => qc.invalidateQueries(),
   };
@@ -106,6 +108,11 @@ function App() {
   const frontdoor = useSettings((s) => s.frontdoor);
   const frontdoorResolved = useApp((s) => s.frontdoorResolved);
   const [frontdoorOpen, setFrontdoorOpen] = React.useState(!STARTED_WITH_TAB);
+  const [cameraOpen, setCameraOpen] = React.useState(false);
+  const openCamera = () => {
+    track(EVENTS.fuel_shortcut, { action: "open_shutter" });
+    setCameraOpen(true);
+  };
   const isCloud = isCloudRuntime();
   const isClientBuild = import.meta.env.VITE_APP_MODE === "client";
   const isCloudFrontend = isCloud || isClientBuild;
@@ -142,6 +149,7 @@ function App() {
   React.useEffect(() => {
     return watchAuth((u) => {
       if (previousUid.current !== (u?.uid || null)) {
+        useApp.getState().setFrontdoorResolved(false);
         qc.clear();
         previousUid.current = u?.uid || null;
       }
@@ -176,7 +184,7 @@ function App() {
   // URL Hashing for Tab + Datum
   React.useEffect(() => {
     const intent = captureNotificationIntentFromLocation();
-    if (intent?.tab) setActiveTab(intent.tab);
+    if (intent?.tab) { setFrontdoorOpen(false); setActiveTab(intent.tab); }
     if (intent?.date) setActiveDate(intent.date);
 
     const handleHashChange = () => {
@@ -184,6 +192,8 @@ function App() {
       const isCloudNow = isCloudRuntime() || import.meta.env.VITE_APP_MODE === "client";
       const tab = TAB_CONFIG.find((t) => t.key === hashTab);
       if (tab && !(tab.cloudHidden && isCloudNow) && !(tab.cloudOnly && !isCloudNow)) {
+        setCameraOpen(false);
+        setFrontdoorOpen(false);
         setActiveTab(hashTab);
       }
       if (date) {
@@ -230,7 +240,7 @@ function App() {
     document.title = tab?.label ? `${tab.label} · Ernährungstrainer` : "Ernährungstrainer";
   }, [activeTab]);
 
-  const tabCtx = { nutrition, sup, suppCatalog, suppLog, journal, macroTrend, nutritionError, reloadNutrition, activeDate, setActiveDate, setActiveTab };
+  const tabCtx = { openCamera, nutrition, sup, suppCatalog, suppLog, journal, macroTrend, nutritionError, reloadNutrition, activeDate, setActiveDate, setActiveTab };
 
   // Der Schnelleinstieg wird erst entschieden, wenn die Settings-Quelle
   // feststeht — in der Cloud also nach Login und aufgelöstem Geräte-Eintrag
@@ -238,25 +248,38 @@ function App() {
   // bereits gewählte Frontdoor überschreiben bzw. ein bekanntes Gerät neu fragen.
   const frontdoorReady = authReady && (!isCloudFrontend || (!!user && frontdoorResolved));
   const frontdoorEntry = getFrontdoor(frontdoor);
+  const waitingForStart = frontdoorOpen && (!authReady || (isCloudFrontend && user && !frontdoorResolved));
+  const startTracked = React.useRef(false);
+  React.useEffect(() => {
+    if (startTracked.current || waitingForStart || !frontdoorReady) return;
+    startTracked.current = true;
+    track(EVENTS.fuel_start_view, { view: !frontdoorOpen ? "direct" : frontdoorEntry?.key || "chooser" });
+  }, [waitingForStart, frontdoorReady, frontdoorOpen, frontdoorEntry]);
+
   const openApp = (tab) => {
+    setCameraOpen(false);
     if (tab) setActiveTab(tab);
     setFrontdoorOpen(false);
   };
 
-  if (frontdoorReady && !frontdoor) {
+  if (waitingForStart) {
+    return <div role="status" className="grid min-h-screen place-items-center text-orange-200">Ernährungstrainer lädt …</div>;
+  }
+  if (frontdoorReady && frontdoorOpen && !frontdoor && !cameraOpen) {
     return (
       <FrontdoorChooser />
     );
   }
 
-  if (frontdoorReady && frontdoorOpen && frontdoorEntry?.View) {
+  if (cameraOpen || (frontdoorReady && frontdoorOpen && frontdoorEntry?.View)) {
     return (
       <>
         <InstallPromptHandler />
         <FrontdoorHost
-          frontdoorKey={frontdoor}
+          frontdoorKey={cameraOpen ? "shutter" : frontdoor}
+          selectedDate={cameraOpen ? activeDate : undefined}
           userName={user?.displayName?.split(" ")[0] || ""}
-          onEnterApp={() => setFrontdoorOpen(false)}
+          onEnterApp={() => openApp()}
           onOpenApp={openApp}
         />
       </>
@@ -272,7 +295,7 @@ function App() {
         <header className="mb-6 grid gap-4 rounded-[2rem] border border-white/10 bg-white/5 p-6 shadow-glow backdrop-blur">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <div className="flex items-center gap-3 mb-2">
+              <div className="flex flex-wrap items-center gap-2 mb-2">
                 <p className="inline-flex items-center gap-2 rounded-full border border-orange-400/30 bg-orange-400/10 px-3 py-1 text-xs uppercase tracking-[0.25em] text-orange-200">
                   <Sparkles className="h-3.5 w-3.5" />
                   VitalOS · Fuel
@@ -297,7 +320,13 @@ function App() {
                     </button>
                   )
                 )}
-                {frontdoorEntry?.View && (
+                {AI_ENABLED && (
+                  <button type="button" onClick={openCamera} title="Shutter" aria-label="Shutter öffnen"
+                    className="ml-auto rounded-full bg-orange-400/10 p-2.5 text-orange-300 hover:bg-orange-400/20">
+                    <Camera className="h-5 w-5" />
+                  </button>
+                )}
+                {frontdoorEntry?.View && frontdoor !== "shutter" && (
                   <button
                     onClick={() => setFrontdoorOpen(true)}
                     title={`Schnelleinstieg: ${frontdoorEntry.label}`}
@@ -339,6 +368,7 @@ function App() {
           </div>
 
           <NutritionHeatmap selectedDate={activeDate} onSelectDate={setActiveDate} />
+          {(!isCloudFrontend || user) && <FrequentMeals key={activeDate} date={activeDate} />}
 
           <nav className="flex flex-wrap gap-2">
             {navTabs

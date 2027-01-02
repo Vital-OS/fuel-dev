@@ -35,6 +35,10 @@ export function initAnalytics() {
       api_host: analyticsConfig.host,
       cookieless_mode: 'always',
       autocapture: false,
+      // Notification deep links may include a meal draft.
+      property_denylist: ['$current_url', '$referrer', '$initial_referrer', '$initial_current_url', '$pathname', '$hash', '$search'],
+      save_referrer: false,
+      save_campaign_params: false,
       capture_pageview: false,
       capture_pageleave: false,
       disable_session_recording: true,
