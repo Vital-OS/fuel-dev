@@ -576,3 +576,9 @@ TapBoard verwendet Kacheln.
 protokollierten bzw. ausgewählten Portion mit Einheiten, Quelle und fehlenden
 Angaben. Die Übernahme über `catalogItemFromHistory` erhält Mikros,
 Quellangaben, Barcode und Portionsbasis. Fehlende Werte bleiben unbekannt.
+
+Der Cloud-Logger gleicht Namen mit Ziffern nur bei gleicher Mengenangabe und
+gleichem Wortlaut ab. Ohne Treffer bleibt die gesamte Eingabe für die Analyse
+erhalten. `2×` bleibt ein expliziter Multiplikator für eine Katalogportion.
+Für Leberkäsesemmeln gilt bei der Schätzung ohne genauere Angabe je Stück
+125 g Belag plus 65 g Semmel.
