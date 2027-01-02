@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { Refrigerator, Sparkles, Loader2, Plus, Minus, Check, CalendarClock } from "lucide-react";
+import { Refrigerator, Sparkles, Loader2, Plus, Minus, Check, CalendarClock, ShoppingCart } from "lucide-react";
 import { twMerge } from "tailwind-merge";
-import { mergeIntoPantry, reviewToIncoming, groupByCategory, isInStock, formatQty, qtyStep, expiryStatus, normalizeName } from "../../lib/kitchenLogic.js";
-import { usePantry, usePantryMutations } from "../../hooks/useKitchen.js";
+import { mergeIntoPantry, reviewToIncoming, groupByCategory, isInStock, formatQty, qtyStep, expiryStatus, normalizeName, matchKey, addShoppingItems } from "../../lib/kitchenLogic.js";
+import { usePantry, usePantryMutations, useShopping, useShoppingMutations } from "../../hooks/useKitchen.js";
 import { cardClass, fieldClass, primaryBtn, ghostBtn, iconBtn, SectionTitle, ErrorNote, ExpiryBadge, ItemReview } from "./shared.jsx";
 
+import StockTransfer from "./StockTransfer.jsx";
 import RecipeSuggestions from "./RecipeSuggestions.jsx";
 import { parsePantryText } from "../../lib/kitchenAi.js";
 import { AI_ENABLED } from "../../lib/aiAvailability.js";
@@ -57,7 +58,7 @@ function QuickAdd({ pantry, ready }) {
   );
 }
 
-function PantryRow({ item, onChange, onRemove }) {
+function PantryRow({ item, onChange, onRemove, onReorder, ordered, disabled }) {
   const [editDate, setEditDate] = useState(false);
   const step = qtyStep(item.unit);
   const bump = (delta) => {
@@ -68,8 +69,13 @@ function PantryRow({ item, onChange, onRemove }) {
   return (
     <li className={twMerge("flex flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl border bg-slate-950/50 px-3 py-2",
       status === "expired" ? "border-red-500/30" : status === "today" || status === "soon" ? "border-amber-400/30" : "border-white/10")}>
-      <div className="min-w-0 flex-1">
+      <div className="min-w-[7rem] flex-1">
         <div className="truncate text-sm font-medium text-slate-100">{item.name}</div>
+        <button type="button" onClick={() => onReorder(item)} disabled={disabled || ordered}
+          aria-label={`${item.name} ${ordered ? "auf dem Einkaufszettel" : "nachkaufen"}`}
+          className={twMerge("inline-flex min-h-9 items-center gap-1 text-xs", ordered ? "text-emerald-300" : "text-orange-300 hover:text-orange-200")}>
+          <ShoppingCart className="h-3.5 w-3.5" />{ordered ? "Auf dem Zettel" : "Nachkaufen"}
+        </button>
         <div className="mt-0.5 flex flex-wrap items-center gap-2">
           <ExpiryBadge expiresOn={item.expires_on} />
           {editDate && (
@@ -91,6 +97,14 @@ function PantryRow({ item, onChange, onRemove }) {
 export default function PantryTab({ onCooked }) {
   const { data: pantry = [], isLoading, error } = usePantry();
   const { save, remove } = usePantryMutations();
+  const { data: shopping = [], isSuccess: shoppingReady, error: shoppingError } = useShopping();
+  const { save: order } = useShoppingMutations();
+  const openKeys = new Set(shopping.filter(i => !i.done).map(i => matchKey(i.name)));
+  const reorder = ({ name, category }) => {
+    if (!shoppingReady || order.isPending) return;
+    const created = addShoppingItems(shopping, [{ name, category, source: "pantry" }]);
+    if (created.length) order.mutate(created);
+  };
   const stock = pantry.filter(isInStock);
   const groups = groupByCategory(stock);
   const expiring = stock.filter((i) => ["expired", "today", "soon"].includes(expiryStatus(i.expires_on).status)).length;
@@ -99,7 +113,9 @@ export default function PantryTab({ onCooked }) {
     <div className="space-y-5">
       <section className={cardClass}>
         <SectionTitle icon={Refrigerator} title="Vorrat" hint={stock.length ? `${stock.length} Posten zuhause${expiring ? ` · ${expiring} laufen bald ab oder sind abgelaufen` : ""}` : "Hier steht, was zuhause vorrätig ist."} />
-        {AI_ENABLED && <QuickAdd pantry={pantry} ready={!isLoading} />}
+        {shoppingReady && <StockTransfer shopping={shopping} pantry={pantry} pantryReady={!isLoading && !error} />}
+        <ErrorNote error={shoppingError || order.error || save.error || remove.error} />
+        {AI_ENABLED && <QuickAdd pantry={pantry} ready={!isLoading && !error} />}
         <ErrorNote error={error} />
         {isLoading && <p className="mt-4 animate-pulse text-sm text-slate-500">Laden …</p>}
         {!isLoading && !stock.length && <p className="mt-4 text-sm text-slate-500">{AI_ENABLED ? "Noch nichts im Vorrat. Tippe oben auf, was du hast, oder scanne im Tab „Einkauf“ einen Kassenbon." : "Noch nichts im Vorrat. Hake im Tab „Einkauf“ erledigte Posten ab und übernimm sie in den Vorrat."}</p>}
@@ -108,7 +124,7 @@ export default function PantryTab({ onCooked }) {
             <div key={g.key}>
               <h4 className="mb-2 text-xs uppercase tracking-[0.2em] text-slate-500">{g.label}</h4>
               <ul className="space-y-2">
-                {g.items.map((item) => <PantryRow key={item.id} item={item} onChange={(next) => save.mutate([next])} onRemove={(id) => remove.mutate(id)} />)}
+                {g.items.map((item) => <PantryRow key={item.id} item={item} onReorder={reorder} ordered={openKeys.has(matchKey(item.name))} disabled={!shoppingReady || order.isPending} onChange={(next) => save.mutate([next])} onRemove={(id) => remove.mutate(id)} />)}
               </ul>
             </div>
           ))}

@@ -1,6 +1,6 @@
 // Reine Logik der Küche (Vorrat, Einkauf, Aktionen) — bewusst ohne Firebase-/Vertex-Import, damit sie testbar ist.
 // Die KI-Aufrufe liegen in kitchenAi.js, die Firestore-Zugriffe in db/firestore/pantry.js.
-import { todayISO, isISODate } from "../../shared/utils/validation.mjs";
+import { todayISO, isISODate, formatLocalDate } from "../../shared/utils/validation.mjs";
 
 export const CATEGORIES = [
   { key: "obst_gemuese", label: "Obst & Gemüse" },
@@ -168,8 +168,12 @@ export function mergeIntoPantry(existing, incoming, { today = todayISO(), now = 
     const key = matchKey(name);
     const target = working.find((i) => isInStock(i) && matchKey(i.name) === key && i.unit === unit);
     const expires = normDate(raw.expires_on);
+    // Bei lokalem Teilfehler kann der Vorrat schon gespeichert sein, während der Zettel noch offen ist.
+    const transfer = raw.shopping_transfer;
+    const transfers = transfer ? { shopping_transfers: [...(target?.shopping_transfers || []), transfer] } : {};
     if (target) {
-      target.qty = Math.round((target.qty + qty) * 100) / 100;
+      Object.assign(target, transfers);
+      target.qty = Math.round((Number(target.qty) + qty) * 100) / 100;
       if (expires && (!target.expires_on || expires < target.expires_on)) target.expires_on = expires;
       target.bought_on = raw.bought_on ? normDate(raw.bought_on) || today : today;
       target.updated_at = now;
@@ -177,7 +181,7 @@ export function mergeIntoPantry(existing, incoming, { today = todayISO(), now = 
       continue;
     }
     const item = {
-      id: makeId(), name, category: normalizeCategory(raw.category), qty, unit,
+      id: makeId(), name, category: normalizeCategory(raw.category), qty, unit, ...transfers,
       bought_on: normDate(raw.bought_on) || today, source: raw.source || "manual",
       created_at: now, updated_at: now,
       ...(expires ? { expires_on: expires } : {}),
@@ -246,9 +250,64 @@ export function parseQtyText(text) {
 // Erledigte, noch nicht in den Vorrat übernommene Zettel-Posten → Review-Liste (wie beim Bon, alles editierbar).
 export function shoppingToReview(shopping) {
   return (shopping || []).filter((i) => i.done && !i.stocked).map((i) => ({
-    sel: true, shopping_id: i.id, name: i.name, ...parseQtyText(i.qty_text),
+    sel: true, shopping_id: i.id, shopping_transfer: transferKey(i), name: i.name, ...parseQtyText(i.qty_text),
     price: null, category: normalizeCategory(i.category), is_food: true, expires_on: "",
   }));
+}
+
+// Einkauf und Vorrat können denselben Übernahmedialog öffnen. Pro QueryClient
+// darf zwischen erstem Klick und bestätigtem Abgleich nur ein Kauf laufen.
+const activePurchases = new WeakSet();
+export async function guardPurchase(client, save) {
+  if (activePurchases.has(client)) throw new Error("Ein Einkauf wird bereits gespeichert.");
+  activePurchases.add(client);
+  try { return await save(); }
+  finally { activePurchases.delete(client); }
+}
+
+const transferKey = (item) => `${item.id}:${item.done_at || item.created_at || ""}`;
+
+// Ein Haken ist ein Einkaufsvorgang. Bei erneutem Abhaken bekommt er einen neuen done_at-Wert.
+export function planStockTransfer(shopping, pantry, review, options) {
+  const pending = new Map(shoppingToReview(shopping).map(i => [i.shopping_id, i.shopping_transfer]));
+  const applied = new Set(pantry.flatMap(i => i.shopping_transfers || []));
+  const selected = review.filter(i => i.sel);
+  if (!selected.length) throw new Error("Wähle mindestens einen Artikel aus.");
+  const incoming = [];
+  for (const item of selected) {
+    if (!pending.has(item.shopping_id) || pending.get(item.shopping_id) !== item.shopping_transfer) {
+      throw new Error("Der Einkaufszettel hat sich geändert. Bitte die Auswahl erneut öffnen.");
+    }
+    if (!normalizeName(item.name) || !Number.isFinite(Number(item.qty)) || Number(item.qty) < 0.01) {
+      throw new Error("Bitte für jeden ausgewählten Artikel Name und positive Menge angeben.");
+    }
+    if (!applied.has(item.shopping_transfer)) {
+      incoming.push({ ...reviewToIncoming([item], { source: "shopping" })[0], shopping_transfer: item.shopping_transfer });
+      applied.add(item.shopping_transfer);
+    }
+  }
+  const { changed } = mergeIntoPantry(pantry, incoming, options);
+  // Bei erneutem Auffüllen nur die noch unbestätigten Vorgänge am Vorratsposten behalten.
+  const active = new Set(pending.values());
+  for (const item of changed) item.shopping_transfers = item.shopping_transfers.filter(key => active.has(key));
+  return { pantryChanged: changed, shoppingChanged: markStocked(shopping, selected.map(i => i.shopping_id), options) };
+}
+
+// Bereits im Laden abgehakt? Nur eindeutige Treffer des Bon-Tages zuordnen.
+// Ältere Käufe mit gleichem Namen und offene Folgekäufe bleiben unangetastet.
+export function receiptShoppingChanges(shopping, names, date, options) {
+  const remaining = new Set(names.map(matchKey));
+  const checked = shopping.filter(i => {
+    if (!i.done || i.stocked || !remaining.has(matchKey(i.name))) return false;
+    const when = new Date(i.done_at);
+    if (!i.done_at || !Number.isFinite(when.getTime()) || formatLocalDate(when) !== date) return false;
+    remaining.delete(matchKey(i.name));
+    return true;
+  });
+  return [
+    ...markStocked(shopping, checked.map(i => i.id), options),
+    ...markShoppingBought(shopping, names.filter(n => remaining.has(matchKey(n))), options),
+  ];
 }
 
 export function markStocked(shopping, ids, { now = new Date().toISOString() } = {}) {

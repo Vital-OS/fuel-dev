@@ -1,19 +1,20 @@
 import { useState } from "react";
 import {
-  ShoppingCart, Receipt, Sparkles, Loader2, Plus, Trash2, Lightbulb, History, PackageCheck,
+  ShoppingCart, Receipt, Sparkles, Loader2, Plus, Trash2, Lightbulb, History,
   Apple, Milk, Beef, Wheat, Package, Snowflake, Flame, Cookie, CupSoda, ShoppingBasket, Check,
 } from "lucide-react";
 import { twMerge } from "tailwind-merge";
 import { useSettings } from "../../store.js";
-import { addShoppingItems, categoryLabel, groupByCategory, matchKey, CATEGORIES, shoppingToReview, markStocked, mergeIntoPantry, reviewToIncoming, normalizeName } from "../../lib/kitchenLogic.js";
+import { addShoppingItems, categoryLabel, groupByCategory, matchKey, CATEGORIES } from "../../lib/kitchenLogic.js";
 import { findCatalogItem, searchCatalog, recentItemNames, CATALOG } from "../../lib/shoppingCatalog.js";
 import {
-  usePantry, useShopping, useShoppingMutations, useReceipts, useReceiptMutations, useActiveDeals, useCommitPurchase,
+  usePantry, useShopping, useShoppingMutations, useReceipts, useReceiptMutations, useActiveDeals,
 } from "../../hooks/useKitchen.js";
-import { cardClass, fieldClass, primaryBtn, ghostBtn, iconBtn, SectionTitle, ErrorNote, ItemReview } from "./shared.jsx";
+import { cardClass, fieldClass, primaryBtn, ghostBtn, iconBtn, SectionTitle, ErrorNote } from "./shared.jsx";
 import DealsPanel from "./DealsPanel.jsx";
 import { suggestShopping } from "../../lib/kitchenAi.js";
 
+import StockTransfer from "./StockTransfer.jsx";
 import ReceiptScanner from "./ReceiptScanner.jsx";
 import { AI_ENABLED } from "../../lib/aiAvailability.js";
 
@@ -27,52 +28,6 @@ const CATEGORY_ICONS = {
 
 const eur = (n) => `${String(Number(n).toFixed(2)).replace(".", ",")} €`;
 const shortDate = (iso) => (iso ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}.` : "");
-
-// Erledigte Zettel-Posten (abgehakt, aber nicht per Bon im Vorrat gelandet) in einem Rutsch in den Vorrat übernehmen:
-// Menge aus der Zettel-Angabe vorbelegt, alles editierbar, Merge mit vorhandenen Posten, danach als übernommen markiert.
-function StockTransfer({ shopping, pantry, pantryReady }) {
-  const commit = useCommitPurchase();
-  const pending = shoppingToReview(shopping);
-  const [items, setItems] = useState(null);
-  const [saving, setSaving] = useState(false);
-  const [error, setError] = useState(null);
-  if (!pending.length && !items) return null;
-
-  const selected = items?.filter((i) => i.sel && normalizeName(i.name)).length || 0;
-  const confirm = async () => {
-    setSaving(true);
-    setError(null);
-    try {
-      const { changed } = mergeIntoPantry(pantry, reviewToIncoming(items, { source: "shopping" }));
-      // Auch abgewählte Posten gelten als bearbeitet — sie werden nicht ein weiteres Mal angeboten.
-      await commit({ pantryChanged: changed, shoppingChanged: markStocked(shopping, items.map((i) => i.shopping_id)) });
-      setItems(null);
-    } catch (e) { setError(e); }
-    finally { setSaving(false); }
-  };
-
-  if (!items) {
-    return (
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald-400/20 bg-emerald-400/5 px-3 py-2">
-        <span className="text-sm text-emerald-100">{pending.length} erledigt, noch nicht im Vorrat</span>
-        <button type="button" onClick={() => { setError(null); setItems(pending); }} className={primaryBtn}><PackageCheck className="h-4 w-4" />In den Vorrat</button>
-      </div>
-    );
-  }
-  return (
-    <div className="mt-4 space-y-3 rounded-2xl border border-emerald-400/20 bg-emerald-400/5 p-3">
-      <p className="text-xs text-slate-400">Menge und Ablaufdatum prüfen. Abgewählte Posten werden nicht übernommen und nicht noch einmal angeboten.</p>
-      <ItemReview items={items} onChange={setItems} />
-      <ErrorNote error={error} />
-      <div className="flex gap-2">
-        <button type="button" onClick={confirm} disabled={!selected || saving || !pantryReady} className={primaryBtn}>
-          {saving && <Loader2 className="h-4 w-4 animate-spin" />}{selected} in den Vorrat übernehmen
-        </button>
-        <button type="button" onClick={() => setItems(null)} disabled={saving} className={ghostBtn}>Später</button>
-      </div>
-    </div>
-  );
-}
 
 function ShoppingList({ shopping, pantry, pantryReady, receipts }) {
   const { save, remove } = useShoppingMutations();
@@ -99,7 +54,7 @@ function ShoppingList({ shopping, pantry, pantryReady, receipts }) {
 
   return (
     <section className={cardClass}>
-      <SectionTitle icon={ShoppingCart} title="Einkaufszettel" hint={open.length ? `${open.length} offen` : "Nichts zu besorgen."} />
+      <SectionTitle icon={ShoppingCart} title="Einkaufszettel" hint={open.length ? `${open.length} offen · Gekauftes abhaken, dann in den Vorrat übernehmen.` : "Nichts zu besorgen."} />
       <form onSubmit={add} className="flex gap-2">
         <div className="relative min-w-0 flex-1">
           <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Was fehlt?" aria-label="Artikel" className={twMerge(fieldClass, "w-full")} />
@@ -124,6 +79,8 @@ function ShoppingList({ shopping, pantry, pantryReady, receipts }) {
         </div>
         <button type="submit" disabled={!name.trim()} className={primaryBtn}><Plus className="h-4 w-4" />Hinzufügen</button>
       </form>
+      <ErrorNote error={save.error || remove.error} />
+      <StockTransfer shopping={shopping} pantry={pantry} pantryReady={pantryReady} />
       {recent.length > 0 && (
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <span className="text-[11px] uppercase tracking-[0.14em] text-slate-500">Zuletzt</span>
@@ -163,7 +120,6 @@ function ShoppingList({ shopping, pantry, pantryReady, receipts }) {
           })}
         </div>
       )}
-      <StockTransfer shopping={shopping} pantry={pantry} pantryReady={pantryReady} />
       {done.length > 0 && (
         <details className="mt-4">
           <summary className="cursor-pointer text-sm text-slate-500 hover:text-slate-300">{done.length} erledigt</summary>
@@ -174,7 +130,7 @@ function ShoppingList({ shopping, pantry, pantryReady, receipts }) {
                   <input type="checkbox" checked onChange={() => toggle(item)} aria-label={`${item.name} wieder öffnen`} className="h-5 w-5 accent-orange-400" />
                 </label>
                 <span className="flex-1 truncate line-through">{item.name}</span>
-                {item.stocked && <span className="shrink-0 rounded-full bg-emerald-400/10 px-2 py-0.5 text-[11px] text-emerald-300">im Vorrat</span>}
+                {item.stocked && <span className="shrink-0 rounded-full bg-emerald-400/10 px-2 py-0.5 text-[11px] text-emerald-300">übernommen</span>}
               </li>
             ))}
           </ul>
@@ -308,15 +264,15 @@ function PurchaseHistory() {
 }
 
 export default function ShoppingTab() {
-  const { data: pantry = [], isLoading: pantryLoading } = usePantry();
-  const { data: shopping = [], error: shoppingError } = useShopping();
+  const { data: pantry = [], isSuccess: pantryReady, error: pantryError } = usePantry();
+  const { data: shopping = [], error: shoppingError, isSuccess: shoppingReady } = useShopping();
   const { data: receipts = [] } = useReceipts();
   const [scanning, setScanning] = useState(false);
 
   return (
     <div className="space-y-5">
       {!AI_ENABLED ? null : scanning ? (
-        <ReceiptScanner pantry={pantry} pantryReady={!pantryLoading} shopping={shopping} onClose={() => setScanning(false)} />
+        <ReceiptScanner pantry={pantry} pantryReady={pantryReady && shoppingReady} shopping={shopping} onClose={() => setScanning(false)} />
       ) : (
         <button type="button" onClick={() => setScanning(true)} className="flex w-full items-center gap-4 rounded-3xl border border-orange-400/30 bg-orange-400/5 p-5 text-left transition hover:bg-orange-400/10">
           <div className="rounded-2xl border border-white/10 bg-slate-950/70 p-3 text-orange-300"><Receipt className="h-6 w-6" /></div>
@@ -326,10 +282,10 @@ export default function ShoppingTab() {
           </div>
         </button>
       )}
-      <ErrorNote error={shoppingError} />
-      <ShoppingList shopping={shopping} pantry={pantry} pantryReady={!pantryLoading} receipts={receipts} />
-      <CatalogBrowser shopping={shopping} />
-      {AI_ENABLED && <ShoppingAdvice pantry={pantry} shopping={shopping} />}
+      <ErrorNote error={pantryError || shoppingError} />
+      {shoppingReady && <ShoppingList shopping={shopping} pantry={pantry} pantryReady={pantryReady && !scanning} receipts={receipts} />}
+      {shoppingReady && <CatalogBrowser shopping={shopping} />}
+      {AI_ENABLED && shoppingReady && pantryReady && <ShoppingAdvice pantry={pantry} shopping={shopping} />}
       {AI_ENABLED && <DealsPanel />}
       <PurchaseHistory />
     </div>

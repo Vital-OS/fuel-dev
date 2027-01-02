@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Receipt, Sparkles, Loader2, X, AlertTriangle } from "lucide-react";
 import { twMerge } from "tailwind-merge";
 import { todayISO } from "../../../shared/utils/validation.mjs";
-import { mergeIntoPantry, markShoppingBought, reviewToIncoming, normalizeName, findDuplicateReceipt, normDate } from "../../lib/kitchenLogic.js";
+import { mergeIntoPantry, receiptShoppingChanges, reviewToIncoming, normalizeName, findDuplicateReceipt, normDate } from "../../lib/kitchenLogic.js";
 import { useCommitPurchase, useReceipts } from "../../hooks/useKitchen.js";
 import { scanReceiptImage, parsePantryTextDirect } from "../../lib/kitchenAi.js";
 import { cardClass, fieldClass, primaryBtn, ghostBtn, iconBtn, SectionTitle, ImageCapture, ItemReview, ErrorNote } from "./shared.jsx";
@@ -35,16 +35,17 @@ export default function ReceiptScanner({ pantry, pantryReady, shopping, onClose 
   const selected = draft ? draft.items.filter((i) => i.sel && normalizeName(i.name)) : [];
   const duplicate = draft ? findDuplicateReceipt(receipts, { ...draft, date: normDate(draft.date) || todayISO() }) : null;
 
+  const date = normDate(draft?.date) || todayISO();
+  const ticked = receiptShoppingChanges(shopping, selected.map(i => i.name), date);
+  const matched = ticked.filter(i => shopping.some(s => s.id === i.id && s.done));
   const save = async () => {
-    if (saving) return;
+    if (saving || !pantryReady) return;
     setSaving(true);
     setError(null);
     try {
       const store = draft.store.trim();
-      const date = normDate(draft.date) || todayISO(); // leeres/kaputtes Datumsfeld → heute
       const incoming = reviewToIncoming(draft.items, { store, date, source: draft.source });
       const { changed } = mergeIntoPantry(pantry, incoming);
-      const ticked = markShoppingBought(shopping, incoming.map((i) => i.name));
       const receipt = {
         id: crypto.randomUUID(), store, date, source: draft.source, created_at: new Date().toISOString(),
         ...(draft.total > 0 ? { total: draft.total } : {}),
@@ -58,7 +59,7 @@ export default function ReceiptScanner({ pantry, pantryReady, shopping, onClose 
   return (
     <section className={cardClass}>
       <SectionTitle icon={Receipt} title="Einkauf erfassen" hint="Kassenbon fotografieren oder eintippen — die KI liest die Positionen, du prüfst sie, dann landen sie im Vorrat.">
-        <button type="button" onClick={onClose} aria-label="Schließen" className={twMerge(iconBtn, "rounded-full")}><X className="h-5 w-5" /></button>
+        <button type="button" onClick={onClose} disabled={saving} aria-label="Schließen" className={twMerge(iconBtn, "rounded-full")}><X className="h-5 w-5" /></button>
       </SectionTitle>
 
       {!draft && (
@@ -104,6 +105,11 @@ export default function ReceiptScanner({ pantry, pantryReady, shopping, onClose 
             {draft.total > 0 && ` · Bon-Summe ${String(draft.total.toFixed(2)).replace(".", ",")} €`}
             . Passende offene Posten auf dem Einkaufszettel werden abgehakt.
           </p>
+          {matched.length > 0 && (
+            <p className="text-sm text-emerald-300">
+              Bereits abgehakt · wird mit diesem Einkauf übernommen: {matched.map(i => i.name).join(", ")}
+            </p>
+          )}
           {duplicate && (
             <p role="alert" className="flex items-start gap-2 rounded-xl border border-amber-400/30 bg-amber-400/10 px-3 py-2 text-sm text-amber-200">
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />

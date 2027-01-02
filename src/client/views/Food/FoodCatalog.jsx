@@ -1,3 +1,10 @@
+import { historyKey, historyPortion } from "../../lib/foodHistory.js";
+import { useFoodDismissals } from "./useFoodDismissals.js";
+import { matchKey } from "../../lib/kitchenLogic.js";
+import { mealDetails } from "../../lib/mealDetails.js";
+import { catalogItemFromHistory } from "../../lib/loggedMealCatalog.js";
+import { knownMicros } from "../../lib/knownMicros.js";
+import { NUTRIENTS } from "../Micros/utils.js";
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { twMerge } from "tailwind-merge";
@@ -45,37 +52,48 @@ function renderSourceLabel(item) {
   return item.source || "Katalog";
 }
 
-const VERLAUF_DISMISSED_KEY = "fuel_verlauf_dismissed";
-
-function loadDismissed() {
-  try {
-    return new Set(JSON.parse(localStorage.getItem(VERLAUF_DISMISSED_KEY) || "[]"));
-  } catch {
-    return new Set();
-  }
-}
-
 // showHistory: der "Food-Verlauf" (unkuratierte Inbox) gehört in den Food-Tab,
 // nicht in den eigenständigen Katalog-Tab (User-Vorgabe 2026-09-06). CatalogView
 // rendert dieselbe Komponente mit showHistory={false}.
 export default function FoodCatalog({ activeDate, showHistory = true, setActiveTab }) {
   const qc = useQueryClient();
+  const [detailKey, setDetailKey] = useState(null);
+
+  function details(key, item, portion = item) {
+    const open = detailKey === key;
+    const values = knownMicros(portion.micros);
+    const nutrients = NUTRIENTS.filter(n => n.key in values);
+    const missing = NUTRIENTS.filter(n => !(n.key in values));
+    return (
+      <div className="mt-3 border-t border-white/10 pt-2 text-xs">
+        <button type="button" aria-expanded={open} onClick={() => setDetailKey(open ? null : key)}
+          className="flex w-full items-center justify-between gap-2 py-2 text-left font-semibold text-sky-300">
+          <span>{open ? "Details schließen" : "Nährwerte & Quelle"}</span>
+          <span>{nutrients.length ? `${nutrients.length} Werte` : "Keine Mikros"} {open ? "−" : "+"}</span>
+        </button>
+        {open && <div className="space-y-3 pb-2 text-slate-300">
+          <p className="break-words font-semibold text-slate-100">{portion.description || item.name}</p>
+          <p>{portion.grams > 0 ? `Für ${portion.grams} ${item.unit || "g"}` : "Pro Portion · Menge unbekannt"}
+            {" · Quelle: "}{item.micros_meta?.source || item.source || "unbekannt"}
+            {item.barcode && ` · EAN ${item.barcode}`}
+          </p>
+          {/^https?:\/\//i.test(item.source_url) && <a className="block break-all text-sky-300 underline" href={item.source_url} target="_blank" rel="noreferrer">Originalquelle öffnen</a>}
+          {nutrients.length > 0 && <dl className="grid gap-x-5 sm:grid-cols-2">
+            {nutrients.map(({ key, label, unit }) => (
+              <div key={key} className="flex justify-between gap-2 border-b border-white/5 py-1.5">
+                <dt>{label}</dt><dd className="font-medium tabular-nums text-slate-100">{values[key].toLocaleString("de-AT", { maximumFractionDigits: 6 })} {unit}</dd>
+              </div>
+            ))}
+          </dl>}
+          {missing.length > 0 && <p className="leading-relaxed text-slate-400">Keine Angabe für {missing.map(n => n.label).join(", ")}.</p>}
+        </div>}
+      </div>
+    );
+  }
   const [catalogAddonSelection, setCatalogAddonSelection] = useState({});
   const [catalogGrams, setCatalogGrams] = useState({});
   const [editingItem, setEditingItem] = useState(null);
-  // Food-Verlauf ist eine Inbox, keine Chronik: nur Items zeigen, die noch
-  // nicht im Katalog sind UND nicht bewusst verworfen wurden. Dismiss ist rein
-  // client-seitig (localStorage) — löscht nichts am eigentlichen Log-Eintrag,
-  // blendet ihn nur aus der Inbox aus.
-  const [dismissed, setDismissed] = useState(loadDismissed);
-  function dismiss(mealId) {
-    setDismissed((cur) => {
-      const next = new Set(cur);
-      next.add(mealId);
-      localStorage.setItem(VERLAUF_DISMISSED_KEY, JSON.stringify([...next]));
-      return next;
-    });
-  }
+  const { dismissed, dismiss, warning } = useFoodDismissals(showHistory);
 
   function gramsFor(item) {
     return catalogGrams[item.id] ?? item.yield_g ?? "";
@@ -92,6 +110,7 @@ export default function FoodCatalog({ activeDate, showHistory = true, setActiveT
   });
   const catalog = catalogData?.items || [];
   const normalizeName = (n) => String(n || "").trim().toLowerCase().replace(/\s+/g, " ");
+  const catalogKeys = new Set(catalog.map(i => matchKey(i.name)));
   const catalogNames = new Set(catalog.map((i) => normalizeName(i.name)));
 
   const { data: suppCatalogData } = useQuery({
@@ -121,7 +140,7 @@ export default function FoodCatalog({ activeDate, showHistory = true, setActiveT
   });
   const historyMeals = (historyData?.history || [])
     .flatMap((day) => (day.meals || []).map((m) => ({ ...m, _date: day.date })))
-    .filter((m) => !m.catalog_id && !catalogNames.has(normalizeName(m.description)) && !dismissed.has(m.id))
+    .filter((m) => !m.catalog_id && !m.catalog_item_id && !catalogNames.has(normalizeName(m.description)) && !dismissed.has(historyKey(m)))
     .sort((a, b) => (b.logged_at || b.time || "").localeCompare(a.logged_at || a.time || ""))
     .slice(0, 20);
 
@@ -129,6 +148,7 @@ export default function FoodCatalog({ activeDate, showHistory = true, setActiveT
     mutationFn: (meal) => postJson("/nutrition/log", {
       date: activeDate,
       meal: {
+        ...mealDetails(meal),
         type: meal.type, description: meal.description, notes: meal.notes || "",
         kcal: meal.kcal, protein: meal.protein, carbs: meal.carbs, fat: meal.fat,
         grams: meal.grams ?? null,
@@ -149,41 +169,34 @@ export default function FoodCatalog({ activeDate, showHistory = true, setActiveT
   // Auto-Upsert hier, sondern ein expliziter Button pro Eintrag.
   const addHistoryMealToCatalog = useMutation({
     mutationFn: (meal) => postJson("/nutrition/catalog", {
-      item: {
-        kind: "meal",
-        category: meal.type || "meal",
-        name: meal.description,
-        description: meal.description,
-        meal_type: meal.type || "meal",
-        notes: meal.notes || "",
-        kcal: meal.kcal || 0,
-        protein: meal.protein || 0,
-        carbs: meal.carbs || 0,
-        fat: meal.fat || 0,
-        source: "manual",
-      },
+      item: catalogItemFromHistory(meal),
     }),
     onSuccess: () => qc.invalidateQueries({ queryKey: ["nutrition-catalog"] }),
   });
 
   function HistoryMealCard({ meal }) {
-    const alreadyInCatalog = catalogNames.has(normalizeName(meal.description));
+    // Cloud upserts fold quantity and plural. Do not overwrite another portion.
+    const alreadyInCatalog = catalogKeys.has(matchKey(meal.description));
+    const { title, detail } = historyPortion(meal);
     return (
       <div className="rounded-2xl border border-white/5 bg-slate-950/60 p-4 hover:border-emerald-400/30 hover:bg-emerald-400/5 transition-all">
-        <div className="flex items-start justify-between gap-3">
+        <div className="flex flex-col items-start justify-between gap-3 sm:flex-row">
           <div className="min-w-0">
-            <div className="truncate font-bold text-slate-100">{meal.description}</div>
+            <div className="break-words font-bold text-slate-100">{title}</div>
+            {detail && <div className="mt-1 break-words text-sm text-emerald-200">{detail}</div>}
+            {meal.source === "gemini" && <div className="mt-1 text-xs text-amber-300">KI-Schätzung</div>}
+            {alreadyInCatalog && <p className="mt-1 text-xs text-orange-300">Ähnliche Speise im Katalog. Bestehende Portion bleibt erhalten.</p>}
             <div className="mt-1 text-[10px] font-bold uppercase tracking-[0.18em] text-slate-500">
               {MEAL_LABEL[meal.type] || meal.type} · {meal._date}
             </div>
-            <div className="mt-2 flex gap-3 text-sm font-medium text-slate-400">
+            <div className="mt-2 flex flex-wrap gap-3 text-sm font-medium text-slate-400">
               <span className="text-emerald-300">{meal.kcal} kcal</span>
               <span>P {meal.protein}g</span>
               <span>C {meal.carbs}g</span>
               <span>F {meal.fat}g</span>
             </div>
           </div>
-          <div className="flex shrink-0 flex-col items-stretch gap-1.5">
+          <div className="flex shrink-0 flex-wrap items-stretch gap-1.5 sm:flex-col">
             <button type="button"
               onClick={() => repeatHistoryMeal.mutate(meal)}
               disabled={repeatHistoryMeal.isPending}
@@ -193,7 +206,7 @@ export default function FoodCatalog({ activeDate, showHistory = true, setActiveT
             </button>
             <button type="button"
               onClick={() => !alreadyInCatalog && addHistoryMealToCatalog.mutate(meal)}
-              disabled={addHistoryMealToCatalog.isPending || alreadyInCatalog}
+              disabled={!catalogData || addHistoryMealToCatalog.isPending || alreadyInCatalog}
               title={alreadyInCatalog ? "Bereits im Katalog" : "Zum Katalog hinzufügen"}
               className={twMerge(
                 "inline-flex items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition active:scale-95 disabled:opacity-70",
@@ -205,7 +218,7 @@ export default function FoodCatalog({ activeDate, showHistory = true, setActiveT
               {alreadyInCatalog ? "Im Katalog" : "Zum Katalog"}
             </button>
             <button type="button"
-              onClick={() => dismiss(meal.id)}
+              onClick={() => dismiss(meal)}
               title="Aus der Inbox entfernen (löscht nicht den Log-Eintrag)"
               className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-white/5 px-3 py-2 text-xs font-bold text-slate-500 hover:bg-white/10 hover:text-slate-300 transition active:scale-95">
               <X className="h-3 w-3" />
@@ -213,6 +226,7 @@ export default function FoodCatalog({ activeDate, showHistory = true, setActiveT
             </button>
           </div>
         </div>
+        {details(`history-${historyKey(meal)}`, meal)}
       </div>
     );
   }
@@ -285,6 +299,7 @@ export default function FoodCatalog({ activeDate, showHistory = true, setActiveT
           <span>F {macros.fat == null ? "—" : `${macros.fat}g`}</span>
         </div>
 
+        {details(`catalog-${item.id}`, item, macros)}
         {item.notes && <div className="mt-2 text-xs italic text-slate-500">{item.notes}</div>}
 
         {Array.isArray(item.addons) && item.addons.length > 0 && (
@@ -380,6 +395,7 @@ export default function FoodCatalog({ activeDate, showHistory = true, setActiveT
 
   return (
     <>
+      {showHistory && warning && <p role="alert" className="mb-3 text-sm text-amber-300">{warning}</p>}
       {showHistory && historyMeals.length > 0 && (
         <div className="mb-6 rounded-3xl border border-emerald-400/15 bg-emerald-400/5 p-6 shadow-glow">
           <div className="mb-5 flex items-center justify-between gap-3">
@@ -389,14 +405,14 @@ export default function FoodCatalog({ activeDate, showHistory = true, setActiveT
                 Food-Verlauf
               </div>
               <h2 className="mt-1 text-2xl font-bold tracking-tight text-slate-100">Noch nicht kuratiert</h2>
-              <p className="mt-2 text-sm text-slate-400">Freihändig geloggte Meals, die noch nicht im Katalog sind — zum Katalog hinzufügen oder verwerfen. Volle Log-Historie: Historie-Tab.</p>
+              <p className="mt-2 text-sm text-slate-400">Verwerfen blendet nur diesen Eintrag aus. Die Mahlzeit bleibt in der Historie.</p>
             </div>
             <span className="rounded-full border border-white/10 bg-slate-950/70 px-4 py-1.5 text-sm font-medium text-slate-400">
               {historyMeals.length} offen
             </span>
           </div>
           <div className="grid gap-3 xl:grid-cols-2">
-            {historyMeals.map((meal) => <HistoryMealCard key={`${meal._date}_${meal.id}`} meal={meal} />)}
+            {historyMeals.map((meal) => <HistoryMealCard key={historyKey(meal)} meal={meal} />)}
           </div>
         </div>
       )}

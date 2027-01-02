@@ -40,8 +40,9 @@ function normKey(name) {
 // Gemeinsame Datenbasis aller drei Frontdoors: heutiges Log, Katalog,
 // Verlauf, Loggen + Rückgängig. Die Frontdoors unterscheiden sich in der
 // Bedienung, nicht in den Daten.
-export function useFrontdoorLog() {
-  const date = useViennaDate();
+export function useFrontdoorLog(selectedDate) {
+  const todayDate = useViennaDate();
+  const date = selectedDate || todayDate;
   const qc = useQueryClient();
   const [lastLogged, setLastLogged] = useState(null);
   const kcalGoal = useSettings((s) => s.kcal_goal) || 2000;
@@ -76,7 +77,7 @@ export function useFrontdoorLog() {
   const logMeal = useMutation({
     mutationFn: async (meal) => {
       const id = meal.id || `meal_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
-      const loggedDate = calendarDay();
+      const loggedDate = selectedDate || calendarDay();
       const payload = {
         ...mealDetails(meal),
         id,
@@ -125,6 +126,7 @@ export function useFrontdoorLog() {
         if (!key) return;
         const h = hourOfMeal(m);
         const entry = stats.get(key) || {
+          ...mealDetails(m),
           key,
           description: m.description,
           kcal: m.kcal || 0,

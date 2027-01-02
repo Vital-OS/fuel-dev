@@ -88,6 +88,8 @@ export async function analyzeMealText(promptText) {
   });
 
   const prompt = `Analysiere folgende Mahlzeit/Lebensmittel und schätze die Makronährstoffe sowie die absoluten Mikronährstoffe (Vitamine, Mineralstoffe) so exakt wie möglich.
+Erhalte Stückzahlen und Mengen im Namen. Berechne alle Werte für die gesamte beschriebene Mahlzeit.
+Für Leberkäsesemmeln und Käsleberkäsesemmeln ohne genauere Mengen gilt als Standard je Stück 125 g Belag und 65 g Semmel. Schlüssle Belag und Semmeln getrennt auf und gib die Stückzahl der Semmeln an. Explizite Angaben haben Vorrang.
 Gib IMMER eine Makro-Schätzung ab, auch bei ungenauer/unvollständiger Beschreibung — nutze plausible Standardportionen statt die Werte wegzulassen.
 Ordne außerdem "type" zu (breakfast/lunch/dinner/snack), falls aus dem Text oder der Tageszeit ableitbar, sonst "snack".
 Zerlege die Mahlzeit zusätzlich in ihre Hauptzutaten mit geschätzter Menge in Gramm ("components"); "qty" jeweils so, wie du die Menge interpretiert hast (z.B. "200g roh").

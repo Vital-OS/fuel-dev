@@ -37,7 +37,7 @@ export const TAB_CONFIG = [
     label: t("Übersicht", "Dashboard"),
     Icon: Flame,
     View: DashboardView,
-    getProps: (ctx) => ({ nutrition: ctx.nutrition, sup: ctx.sup, journal: ctx.journal, macroTrend: ctx.macroTrend, setActiveTab: ctx.setActiveTab, activeDate: ctx.activeDate }),
+    getProps: (ctx) => ({ openCamera: ctx.openCamera, nutrition: ctx.nutrition, sup: ctx.sup, journal: ctx.journal, macroTrend: ctx.macroTrend, setActiveTab: ctx.setActiveTab, activeDate: ctx.activeDate }),
   }] : []),
   // Lernmodul = Ausbildungsinhalt der Ernährungstrainer-Kurse (Coach/Owner), nicht im Store-Build.
   ...((!SOLO && !STORE_BUILD) ? [{

@@ -1,3 +1,7 @@
+import { consumeNotificationIntent } from "../../lib/notification-intents.js";
+import { track } from "../../lib/analytics/posthog.js";
+import { EVENTS } from "../../lib/analytics/events.js";
+import CatalogSuggestions from "../../components/CatalogSuggestions.jsx";
 import React from "react";
 import { Mic, Camera, Send, Loader2, Square } from "lucide-react";
 import { twMerge } from "tailwind-merge";
@@ -19,13 +23,37 @@ function SpeechCtor() {
 // Frontdoor "Tagesfaden": ein Screen, der Tag als Faden, unten ein Feld mit
 // Mikrofon. Der Satz geht durch den bestehenden Freitext-Logger
 // (hooks/useAiMealLogger.js) — erst Katalog-Match, dann Gemini-Schätzung.
-export default function TagesfadenFrontdoor({ fd, onOpenApp }) {
-  const { date, meals, totals, kcalGoal, proteinGoal, suggestions } = fd;
+export default function TagesfadenFrontdoor({ fd, onOpenApp, embedded = false, onCamera }) {
+  const { date, meals, totals, kcalGoal, proteinGoal, suggestions = [] } = fd;
   const ai = useAiMealLogger(date);
   const [listening, setListening] = React.useState(false);
   const [heard, setHeard] = React.useState("");
   const recRef = React.useRef(null);
   const threadRef = React.useRef(null);
+
+  const inputRef = React.useRef(null);
+  const { setText } = ai;
+  React.useEffect(() => {
+    if (!embedded) return;
+    const applyIntent = (payload) => {
+      if (!payload || payload.intent !== "fuel.quick-log") return;
+      if (payload.draft) setText(payload.draft);
+      requestAnimationFrame(() => inputRef.current?.focus());
+    };
+
+    applyIntent(consumeNotificationIntent("fuel.quick-log"));
+    const onIntent = (event) => applyIntent(event.detail);
+    window.addEventListener("fuel-notification-intent", onIntent);
+    return () => window.removeEventListener("fuel-notification-intent", onIntent);
+  }, [embedded, setText]);
+
+  React.useEffect(() => () => {
+    const rec = recRef.current;
+    if (rec) {
+      rec.onend = rec.onresult = rec.onerror = null;
+      rec.abort();
+    }
+  }, [date]);
 
   const hasSpeech = !!SpeechCtor();
 
@@ -40,20 +68,20 @@ export default function TagesfadenFrontdoor({ fd, onOpenApp }) {
     rec.lang = "de-AT";
     rec.interimResults = true;
     rec.continuous = false;
+    let transcript = "";
     rec.onresult = (e) => {
       const txt = Array.from(e.results).map((r) => r[0].transcript).join(" ");
+      transcript = txt.trim();
       setHeard(txt);
     };
-    rec.onerror = () => setListening(false);
+    rec.onerror = () => { transcript = ""; setListening(false); };
     rec.onend = () => {
       setListening(false);
-      setHeard((txt) => {
-        if (txt.trim()) {
-          ai.setText(txt.trim());
-          setTimeout(() => ai.submit(), 0);
-        }
-        return "";
-      });
+      setHeard("");
+      if (transcript) {
+        ai.setText(transcript);
+        ai.submit(undefined, transcript);
+      }
     };
     recRef.current = rec;
     setHeard("");
@@ -66,12 +94,12 @@ export default function TagesfadenFrontdoor({ fd, onOpenApp }) {
     setListening(false);
   };
 
-  const proteinPct = Math.min(100, Math.round((totals.protein / (proteinGoal || 150)) * 100));
+  const proteinPct = Math.min(100, Math.round((totals?.protein / (proteinGoal || 150)) * 100));
   const chips = suggestions.slice(0, 3);
 
   return (
-    <div className="relative mx-auto grid w-full max-w-2xl gap-4">
-      {/* Tagesleiste */}
+    <div className="relative mx-auto grid w-full min-w-0 max-w-2xl grid-cols-1 gap-4">
+      {!embedded && (
       <div className="rounded-3xl border border-white/10 bg-white/5 p-4">
         <div className="flex items-baseline justify-between">
           <h3 className="text-lg font-semibold text-slate-100">
@@ -97,13 +125,13 @@ export default function TagesfadenFrontdoor({ fd, onOpenApp }) {
             </div>
           ))}
         </div>
-      </div>
+      </div>)}
 
       {/* Faden */}
       <div ref={threadRef} className="max-h-[46vh] overflow-y-auto pr-1">
         {meals.length === 0 && ai.pendingEntries.length === 0 ? (
           <p className="py-10 text-center text-sm text-slate-500">
-            Noch nichts für heute. Schreib einfach, was du gegessen hast.
+            Noch kein Eintrag. Schreib einfach, was du gegessen hast.
           </p>
         ) : (
           <div className="grid gap-4">
@@ -154,7 +182,11 @@ export default function TagesfadenFrontdoor({ fd, onOpenApp }) {
       {ai.error && <p className="text-xs text-red-400">{ai.error}</p>}
 
       {/* Composer */}
-      <form onSubmit={ai.submit} className="grid gap-3 border-t border-white/10 pt-4">
+      <form onSubmit={event => {
+        track(EVENTS.fuel_shortcut, { action: embedded ? "dashboard_text" : "thread_text" });
+        ai.submit(event);
+      }} className="grid min-w-0 grid-cols-1 gap-3 border-t border-white/10 pt-4">
+        <CatalogSuggestions text={ai.text} items={ai.catalogItems} onPick={ai.setText} disabled={ai.loading} />
         {chips.length > 0 && !ai.text && (
           <div className="flex gap-2 overflow-x-auto pb-1">
             {chips.map((c) => (
@@ -170,14 +202,16 @@ export default function TagesfadenFrontdoor({ fd, onOpenApp }) {
           </div>
         )}
         <div className="flex items-center gap-2">
-          <button type="button" onClick={() => onOpenApp("log")} aria-label="Foto statt Text" className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-white/10 bg-white/5 text-slate-300">
+          <button type="button" onClick={onCamera || (() => onOpenApp("log"))} aria-label="Foto statt Text" className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-white/10 bg-white/5 text-slate-300">
             <Camera className="h-5 w-5" />
           </button>
           <input
+            ref={inputRef}
+            id={embedded ? "quick-ai-log" : undefined}
             value={ai.text}
             onChange={(e) => ai.setText(e.target.value)}
             placeholder="Was hast du gegessen?"
-            className="min-w-0 flex-1 rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3.5 text-slate-100 placeholder:text-slate-600"
+            className="w-0 min-w-0 flex-1 rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3.5 text-slate-100 placeholder:text-slate-600"
           />
           {ai.text.trim() ? (
             <button type="submit" disabled={ai.loading} aria-label="Eintragen" className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-emerald-400 text-slate-950 disabled:opacity-60">

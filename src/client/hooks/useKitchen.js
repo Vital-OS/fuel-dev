@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import * as db from "../lib/db.firestore.js";
-import { upsertById, removeById, activeDeals, staleDeals } from "../lib/kitchenLogic.js";
+import { upsertById, removeById, activeDeals, staleDeals, guardPurchase } from "../lib/kitchenLogic.js";
 
 const KEYS = {
   pantry: ["kitchen", "pantry"],
@@ -94,7 +94,11 @@ export function useCommitPurchase() {
       if (receipt) qc.setQueryData(KEYS.receipts, (list) => upsertById(list || [], [receipt]));
       if (shoppingChanged.length) qc.setQueryData(KEYS.shopping, (list) => upsertById(list || [], shoppingChanged));
     },
-    onSettled: settleAll(qc, [KEYS.pantry, KEYS.receipts, KEYS.shopping]),
+    onSettled: async () => {
+      // Bei lokalen Teilfehlern vor einem erneuten Versuch den tatsächlichen Stand lesen.
+      await Promise.all([KEYS.pantry, KEYS.receipts, KEYS.shopping].map(queryKey =>
+        qc.invalidateQueries({ queryKey, exact: true })));
+    },
   });
-  return (args) => mutation.mutateAsync(args);
+  return (args) => guardPurchase(qc, () => mutation.mutateAsync(args));
 }

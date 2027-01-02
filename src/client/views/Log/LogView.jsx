@@ -1,3 +1,6 @@
+import { track } from "../../lib/analytics/posthog.js";
+import { EVENTS } from "../../lib/analytics/events.js";
+import CatalogSuggestions from "../../components/CatalogSuggestions.jsx";
 import { isCloudRuntime } from "../../lib/cloudEnv.js";
 import { normalizeMealMacros, mealMacrosAreValid } from "../../lib/mealMacros.js";
 import { mealDetails, scaleMeal, rebaseMealPortion } from "../../lib/mealDetails.js";
@@ -119,7 +122,7 @@ export default function LogView({ date, nutrition, notes, journal, mode }) {
   const prevMeals = (prevDay && weekLogs.data?.[prevDay]?.meals) || [];
 
   const {
-    text: aiText, setText: setAiText, loading: aiLoading, error: aiError,
+    text: aiText, setText: setAiText, catalogItems, loading: aiLoading, error: aiError,
     submit: handleAiLog, pendingEntries: pendingAiEntries, reanalyzePending,
     analyzingEntryId: analyzingAiEntryId,
   } = useAiMealLogger(date);
@@ -405,16 +408,21 @@ export default function LogView({ date, nutrition, notes, journal, mode }) {
   // Umschalter steuert nicht nur die Meal-Liste, sondern die gesamte
   // Spaltenstruktur des Tabs (siehe LOG_VIEW_MODES-Verzweigung unten).
   const viewSwitcher = mode ? null : (
-    <div className="flex gap-1 rounded-full border border-white/10 bg-slate-950/50 p-1">
+    <div role="group" aria-label="Log-Ansicht" className="grid w-full grid-cols-3 gap-1 rounded-full border border-white/10 bg-slate-950/50 p-1 sm:w-auto">
       {LOG_VIEW_MODES.map(({ value, label, icon: Icon }) => (
         <button key={value}
-          onClick={() => setSetting("log_view_mode", value)}
+          type="button"
+          onClick={() => {
+            if (value === log_view_mode) return;
+            setSetting("log_view_mode", value);
+            track(EVENTS.fuel_log_layout, { layout: value });
+          }}
           aria-pressed={log_view_mode === value}
           className={twMerge(
-            "flex h-8 items-center gap-1.5 rounded-full px-3 text-xs font-semibold transition",
+            "flex h-10 items-center justify-center gap-1 rounded-full px-1 sm:px-3 text-xs font-semibold transition",
             log_view_mode === value ? "bg-orange-400 text-slate-950" : "text-slate-400 hover:text-slate-200"
           )}>
-          <Icon className="h-3.5 w-3.5" />
+          <Icon className="hidden h-3.5 w-3.5 sm:block" />
           {label}
         </button>
       ))}
@@ -455,6 +463,7 @@ export default function LogView({ date, nutrition, notes, journal, mode }) {
                 value={aiText}
                 onChange={(e) => setAiText(e.target.value)}
               />
+              <CatalogSuggestions text={aiText} items={catalogItems} onPick={setAiText} disabled={aiLoading} />
               <div className="flex gap-2 mt-4">
                 <button
                   type="submit"
@@ -774,7 +783,6 @@ export default function LogView({ date, nutrition, notes, journal, mode }) {
           {/* Ballaststoff-Tendenz des Tages — geschätzt, kein Manual-Log-Feld. */}
           <FiberTendencyPill meals={meals} />
         </h3>
-        {viewSwitcher}
       </div>
       {mealListInner}
     </div>
@@ -927,91 +935,36 @@ export default function LogView({ date, nutrition, notes, journal, mode }) {
     </>
   );
 
-  // Dashboard-Modus: Tagesbilanz-Kacheln entfernt — der App-Header (main.jsx)
-  // zeigt die Tagessumme bereits; doppelt war redundant.
-  if (log_view_mode === "dashboard") {
-    return (
-      <div className="space-y-6">
-        {undoToast}
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <UtensilsCrossed className="h-6 w-6 text-orange-300" />
-            <h2 className="text-2xl font-bold tracking-tight">Dashboard</h2>
-          </div>
-        </div>
-        <div className="grid gap-8 lg:grid-cols-2">
-          <section className="space-y-6">
-            <details className="group rounded-3xl border border-white/10 bg-white/5 backdrop-blur open:pb-2">
-              <summary className="cursor-pointer list-none p-5 text-sm font-semibold uppercase tracking-widest text-slate-400 group-open:text-orange-300">
-                + Mahlzeit loggen
+  return (
+    <div className="space-y-5">
+      {undoToast}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="flex items-center gap-2 text-xl font-semibold">
+          <UtensilsCrossed className="h-5 w-5 text-orange-300" /> Mahlzeiten
+        </h2>
+        {viewSwitcher}
+      </div>
+      <div className={twMerge("grid gap-8", log_view_mode !== "timeline" && "lg:grid-cols-2")}>
+        <section className="min-w-0 space-y-6">
+          {log_view_mode === "minimal" ? loggingBlock : (
+            <details className="group rounded-3xl border border-white/10 bg-white/5 backdrop-blur" open={isEditing || undefined}>
+              <summary className="cursor-pointer p-5 text-sm font-semibold text-slate-300 group-open:text-orange-300">
+                {isEditing ? "Mahlzeit bearbeiten" : "Mahlzeit loggen"}
               </summary>
               <div className="space-y-6 px-5 pb-5">{loggingBlock}</div>
             </details>
-            {mealListBlock}
-            {reuseBlock}
-            {pendingAiBlock}
-          </section>
-          <section className="space-y-6">
-            <div className="flex items-center gap-3">
-              <NotebookPen className="h-6 w-6 text-sky-300" />
-              <h2 className="text-2xl font-bold tracking-tight">Tagebuch</h2>
-            </div>
-            {journalBlock}
-          </section>
-        </div>
-      </div>
-    );
-  }
-
-  if (log_view_mode === "timeline") {
-    return (
-      <div className="space-y-6">
-        {undoToast}
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <UtensilsCrossed className="h-6 w-6 text-orange-300" />
-            <h2 className="text-2xl font-bold tracking-tight">Timeline</h2>
-          </div>
-        </div>
-        <details className="group rounded-3xl border border-white/10 bg-white/5 backdrop-blur">
-          <summary className="cursor-pointer list-none p-5 text-sm font-semibold uppercase tracking-widest text-slate-400 group-open:text-orange-300">
-            + Mahlzeit loggen
-          </summary>
-          <div className="space-y-6 px-5 pb-5">{loggingBlock}</div>
-        </details>
-        {mealListBlock}
-        {reuseBlock}
-        {pendingAiBlock}
-        <div className="grid gap-6 lg:grid-cols-2">
+          )}
+          {mealListBlock}
+          {reuseBlock}
+          {pendingAiBlock}
+        </section>
+        <section className="min-w-0 space-y-6">
+          <h2 className="flex items-center gap-2 text-xl font-semibold">
+            <NotebookPen className="h-5 w-5 text-sky-300" /> Tagebuch
+          </h2>
           {journalBlock}
-        </div>
+        </section>
       </div>
-    );
-  }
-
-  return (
-    <div className="grid gap-8 lg:grid-cols-2">
-      {undoToast}
-      {/* Left Column: Food Logging */}
-      <section className="space-y-6">
-        <div className="flex items-center gap-3">
-          <UtensilsCrossed className="h-6 w-6 text-orange-300" />
-          <h2 className="text-2xl font-bold tracking-tight">Ernährung</h2>
-        </div>
-        {loggingBlock}
-        {mealListBlock}
-        {reuseBlock}
-        {pendingAiBlock}
-      </section>
-
-      {/* Right Column: Notizen */}
-      <section className="space-y-6">
-        <div className="flex items-center gap-3">
-          <NotebookPen className="h-6 w-6 text-sky-300" />
-          <h2 className="text-2xl font-bold tracking-tight">Tagebuch</h2>
-        </div>
-        {journalBlock}
-      </section>
     </div>
   );
 }

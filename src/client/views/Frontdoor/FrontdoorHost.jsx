@@ -13,8 +13,8 @@ function greeting(h = new Date().getHours()) {
 
 // Rahmen um den gewählten Frontdoor: Kopfzeile, Datum, Ausgang in die volle
 // App. Die Frontdoors selbst kümmern sich nur ums Loggen.
-export default function FrontdoorHost({ frontdoorKey, userName, onEnterApp, onOpenApp }) {
-  const fd = useFrontdoorLog();
+export default function FrontdoorHost({ frontdoorKey, selectedDate, userName, onEnterApp, onOpenApp }) {
+  const fd = useFrontdoorLog(selectedDate);
   const entry = getFrontdoor(frontdoorKey);
   if (!entry?.View) return null;
   const View = entry.View;

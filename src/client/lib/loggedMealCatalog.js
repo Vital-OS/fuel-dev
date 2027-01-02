@@ -21,12 +21,20 @@ export function catalogFromLoggedMeal(items, meal) {
     };
   } else {
     next.push({
-      ...mealDetails(meal), id: `catalog_${meal.id}`, kind: "meal", category: meal.type || "meal", meal_type: meal.type || "meal",
-      name: meal.description, description: meal.description, notes: meal.notes || "",
-      ...normalizeMealMacros(meal),
-      yield_g: meal.grams || meal.components?.reduce((sum, c) => sum + (Number(c.amount_g) || 0), 0) || null,
-      source: meal.source || "logged", use_count: 1, last_used_at: now, created_at: now, updated_at: now,
+      ...catalogItemFromHistory(meal), id: `catalog_${meal.id}`, use_count: 1, last_used_at: now, created_at: now, updated_at: now,
     });
   }
   return next;
+}
+
+export function catalogItemFromHistory(meal) {
+  const { catalog_id, ...details } = mealDetails(meal);
+  return {
+    ...details, ...normalizeMealMacros(meal),
+    kind: "meal", category: meal.type || "meal", meal_type: meal.type || "meal",
+    name: meal.description, description: meal.description, notes: meal.notes || "",
+    yield_g: meal.grams || meal.components?.reduce((sum, c) => sum + (Number(c.amount_g) || 0), 0) || null,
+    source: meal.source || "logged",
+    ...(meal.official === true ? { official: true } : {}),
+  };
 }
