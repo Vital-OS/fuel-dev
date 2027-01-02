@@ -15,7 +15,9 @@ const { version } = JSON.parse(readFileSync(resolve(ROOT, 'package.json'), 'utf8
 
 const prefix = sw.prefix || 'fuel-'
 const assets = existsSync(resolve(outDir, 'assets'))
-  ? readdirSync(resolve(outDir, 'assets')).sort().map((n) => `./assets/${n}`)
+  ? readdirSync(resolve(outDir, 'assets'))
+      .sort()
+      .map((n) => `./assets/${n}`)
   : []
 
 const cfg = {
@@ -42,8 +44,8 @@ const hash = createHash('sha256')
 hash.update(JSON.stringify([cfg, template, extra]))
 const manifests = new Map()
 for (const name of readdirSync(outDir, { recursive: true, withFileTypes: true })
-  .filter(entry => entry.isFile())
-  .map(entry => resolve(entry.parentPath, entry.name).slice(outDir.length + 1))
+  .filter((entry) => entry.isFile())
+  .map((entry) => resolve(entry.parentPath, entry.name).slice(outDir.length + 1))
   .sort()) {
   if (name === 'sw.js' || name.endsWith('.bak')) continue
   const path = resolve(outDir, name)
