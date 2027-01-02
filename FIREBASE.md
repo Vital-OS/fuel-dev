@@ -33,3 +33,17 @@ und [`.firebaserc`](.firebaserc). Für die Repo- und Datenarchitektur siehe
 gehören in diese Datei. Änderungen an Function-Quellen gehören in
 [CLOUD-FUNCTIONS.md](CLOUD-FUNCTIONS.md). Keine Secrets oder lokalen
 Service-Account-Daten dokumentieren.
+
+## Ernährungstrainer und PWA-Version
+
+Die Haupt-App zeigt VitalOS · Fuel und Ernährungstrainer im Header, Zitat und
+Release im Footer. Die Release-Nummer kommt aus `package.json`. Vor dem Release
+im selben Commit erhöhen (Patch für Korrekturen, Minor für Funktionen, Major
+für inkompatible Änderungen). Der Build verändert keine Quelldateien.
+
+Nach dem Splash schreibt `scripts/sw/build-sw.mjs` die eigenen Diagnosefelder
+`version` und `build` ins ausgelieferte Manifest. Der Cache heißt
+`fuel-v<version>-<build>`. Die zwölf Hexzeichen stammen aus SHA-256 über
+Ausgabedateien, Worker-Vorlage, Konfiguration und Zusatzcode. Identische Inhalte
+ergeben denselben Worker. Bei abweichendem Inhalt wechselt der Cache auch
+innerhalb eines Releases. Die Solo-Apps behalten ihren separaten Build.

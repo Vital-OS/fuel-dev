@@ -1,3 +1,4 @@
+import { version as appVersion } from "../../package.json";
 import { isCloudRuntime } from "./lib/cloudEnv.js";
 import React from "react";
 import { createRoot } from "react-dom/client";
@@ -110,17 +111,12 @@ function App() {
   const isCloudFrontend = isCloud || isClientBuild;
 
   const [localMode, setLocalMode] = React.useState(null); // "dev" | "prod" | null
-  const [hasV4, setHasV4] = React.useState(false);
   React.useEffect(() => {
     let cancelled = false;
-    Promise.allSettled([
-      fetchJson("/coach/health"),
-      fetchJson("/v4/health"),
-    ]).then(([coachResult, v4Result]) => {
-      if (cancelled) return;
-      setLocalMode(coachResult.status === "fulfilled" ? (coachResult.value?.server?.mode || null) : null);
-      setHasV4(v4Result.status === "fulfilled" && v4Result.value?.status === "ok");
-    });
+    fetchJson("/coach/health").then(
+      (health) => { if (!cancelled) setLocalMode(health?.server?.mode || null); },
+      () => { if (!cancelled) setLocalMode(null); },
+    );
     return () => { cancelled = true; };
   }, []);
 
@@ -229,17 +225,10 @@ function App() {
   // herausgefiltert, separat als Icon-Button gerendert.
   const settingsTab = visibleTabs.find((t) => t.key === "settings");
   const navTabs = visibleTabs.filter((t) => t.key !== "settings");
-  const runtimeBadge = isCloudFrontend ? "Fuel Centre V3" : (hasV4 ? "Fuel Centre V3 / V4" : "Fuel Centre V3");
-  const runtimeTitle = isCloudFrontend
-    ? "Fuel Centre V3 (Firebase PWA)"
-    : (hasV4
-      ? `Fuel Centre V3 / V4 (${localMode === "prod" ? "Local Prod" : "Dev"})`
-      : `Fuel Centre V3 (${localMode === "prod" ? "Local Prod" : "Dev"})`);
-
   React.useEffect(() => {
     const tab = TAB_CONFIG.find((t) => t.key === activeTab);
-    document.title = tab?.label || runtimeTitle;
-  }, [activeTab, runtimeTitle]);
+    document.title = tab?.label ? `${tab.label} · Ernährungstrainer` : "Ernährungstrainer";
+  }, [activeTab]);
 
   const tabCtx = { nutrition, sup, suppCatalog, suppLog, journal, macroTrend, nutritionError, reloadNutrition, activeDate, setActiveDate, setActiveTab };
 
@@ -286,7 +275,7 @@ function App() {
               <div className="flex items-center gap-3 mb-2">
                 <p className="inline-flex items-center gap-2 rounded-full border border-orange-400/30 bg-orange-400/10 px-3 py-1 text-xs uppercase tracking-[0.25em] text-orange-200">
                   <Sparkles className="h-3.5 w-3.5" />
-                  {runtimeBadge}
+                  VitalOS · Fuel
                 </p>
                 {needRefresh && (
                   <button
@@ -336,10 +325,7 @@ function App() {
                 )}
               </div>
               {loginError && <p role="alert" className="mb-2 max-w-xl text-sm text-rose-300">{loginError}</p>}
-              <h1 className="text-3xl font-semibold tracking-tight md:text-5xl">Fuel Control Deck</h1>
-              <p className="mt-3 max-w-2xl text-sm text-slate-300 md:text-base">
-                Krankheit hat viele Väter, aber die Mutter ist immer die Ernährung. -Hippokrates
-              </p>
+              <h1 className="text-[clamp(1.4rem,7vw,3rem)] font-semibold tracking-tight">Ernährungstrainer</h1>
             </div>
             <div className="rounded-2xl border border-white/10 bg-slate-950/70 p-4 text-right">
               <div className="text-xs uppercase tracking-[0.2em] text-slate-400">Tagessumme</div>
@@ -389,6 +375,11 @@ function App() {
             </motion.div>
           </AnimatePresence>
         </main>
+        <footer className="mt-10 border-t border-white/10 px-2 py-6 text-center text-sm text-slate-400">
+          <blockquote>„Krankheit hat viele Väter, aber die Mutter ist immer die Ernährung.“</blockquote>
+          <p className="mt-1">Hippokrates zugeschrieben</p>
+          <p className="mt-4 text-xs tabular-nums">VitalOS Fuel · {appVersion}</p>
+        </footer>
         </div>
       </div>
     </>

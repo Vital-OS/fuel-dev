@@ -38,7 +38,7 @@
       "iconDir": "solo-icons/report"
     },
     "fuel": {
-      "name": "VitalOS Fuel",
+      "name": "Ernährungstrainer",
       "short": "Fuel",
       "accent": "#fb923c",
       "sw": {

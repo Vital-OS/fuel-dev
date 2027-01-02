@@ -1,7 +1,7 @@
 {
-  "name": "Fuel Centre",
+  "name": "Ernährungstrainer",
   "short_name": "Fuel",
-  "description": "Offlinefähiges Nutrition Journal für Coach- und Privatnutzung",
+  "description": "Ernährung mit VitalOS planen, dokumentieren und auswerten",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#080b12",
@@ -19,6 +19,5 @@
       "type": "image/png",
       "purpose": "any maskable"
     }
-  ],
-  "version": "0"
+  ]
 }
