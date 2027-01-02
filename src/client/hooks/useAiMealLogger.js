@@ -135,7 +135,7 @@ export function useAiMealLogger(date) {
   const retryLast = () => submit();
 
   return {
-    text, setText,
+    text, setText, catalogItems,
     loading: submitting || reanalyzePending.isPending,
     error,
     submit,

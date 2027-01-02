@@ -559,3 +559,13 @@ Diese Regeln gelten als Architektur-Invarianten:
 - `src/server/routes/nutrition/notes.mjs`
 - `src/server/routes/supplements.mjs`
 - `src/server/routes/coach.mjs`
+
+### Katalogvorschläge im AI Logger
+
+Log (Minimal, Dashboard, Timeline), Schnell loggen und Tagesfaden verwenden
+`CatalogSuggestions` mit dem geladenen Katalog aus `useAiMealLogger`.
+Ab zwei Zeichen erscheinen lokal bis zu fünf Treffer mit vollständigen Makros.
+Die Auswahl ersetzt den Feldinhalt durch den Katalognamen und erhält ein
+führendes `2x` oder `2×`. Die Werte gelten pro Katalogportion. Erst Absenden
+startet den bisherigen Log-Vorgang. Shutter verweist für Text auf Log,
+TapBoard verwendet Kacheln.

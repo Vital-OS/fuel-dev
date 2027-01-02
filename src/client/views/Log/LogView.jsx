@@ -1,3 +1,4 @@
+import CatalogSuggestions from "../../components/CatalogSuggestions.jsx";
 import { isCloudRuntime } from "../../lib/cloudEnv.js";
 import { normalizeMealMacros, mealMacrosAreValid } from "../../lib/mealMacros.js";
 import { mealDetails, scaleMeal, rebaseMealPortion } from "../../lib/mealDetails.js";
@@ -119,7 +120,7 @@ export default function LogView({ date, nutrition, notes, journal, mode }) {
   const prevMeals = (prevDay && weekLogs.data?.[prevDay]?.meals) || [];
 
   const {
-    text: aiText, setText: setAiText, loading: aiLoading, error: aiError,
+    text: aiText, setText: setAiText, catalogItems, loading: aiLoading, error: aiError,
     submit: handleAiLog, pendingEntries: pendingAiEntries, reanalyzePending,
     analyzingEntryId: analyzingAiEntryId,
   } = useAiMealLogger(date);
@@ -455,6 +456,7 @@ export default function LogView({ date, nutrition, notes, journal, mode }) {
                 value={aiText}
                 onChange={(e) => setAiText(e.target.value)}
               />
+              <CatalogSuggestions text={aiText} items={catalogItems} onPick={setAiText} disabled={aiLoading} />
               <div className="flex gap-2 mt-4">
                 <button
                   type="submit"

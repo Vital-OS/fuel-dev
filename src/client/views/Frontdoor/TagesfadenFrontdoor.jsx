@@ -1,3 +1,4 @@
+import CatalogSuggestions from "../../components/CatalogSuggestions.jsx";
 import React from "react";
 import { Mic, Camera, Send, Loader2, Square } from "lucide-react";
 import { twMerge } from "tailwind-merge";
@@ -155,6 +156,7 @@ export default function TagesfadenFrontdoor({ fd, onOpenApp }) {
 
       {/* Composer */}
       <form onSubmit={ai.submit} className="grid gap-3 border-t border-white/10 pt-4">
+        <CatalogSuggestions text={ai.text} items={ai.catalogItems} onPick={ai.setText} disabled={ai.loading} />
         {chips.length > 0 && !ai.text && (
           <div className="flex gap-2 overflow-x-auto pb-1">
             {chips.map((c) => (

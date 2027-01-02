@@ -1,3 +1,4 @@
+import CatalogSuggestions from "./CatalogSuggestions.jsx";
 import { useEffect, useRef } from "react";
 import { Sparkles, RotateCcw, RefreshCw } from "lucide-react";
 import { twMerge } from "tailwind-merge";
@@ -11,7 +12,7 @@ import { consumeNotificationIntent } from "../lib/notification-intents.js";
 // Sicherheitsnetz. Unterschied ist nur die kompaktere Darstellung, nicht
 // mehr die zugrundeliegende Logik.
 export default function QuickAiLog({ date }) {
-  const { text, setText, loading, error, submit, pendingEntries, reanalyzePending, analyzingEntryId, cloud } = useAiMealLogger(date);
+  const { text, setText, catalogItems, loading, error, submit, pendingEntries, reanalyzePending, analyzingEntryId, cloud } = useAiMealLogger(date);
   const inputRef = useRef(null);
 
   useEffect(() => {
@@ -50,6 +51,7 @@ export default function QuickAiLog({ date }) {
           {loading ? "Verarbeite…" : "Loggen"}
         </button>
       </div>
+      <CatalogSuggestions text={text} items={catalogItems} onPick={setText} disabled={loading} />
       {error && (
         <div className="flex items-center justify-between gap-3 rounded-xl border border-rose-500/20 bg-rose-500/10 p-3 text-xs text-rose-300">
           <span>{error}</span>
