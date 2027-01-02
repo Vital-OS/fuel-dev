@@ -569,3 +569,10 @@ Die Auswahl ersetzt den Feldinhalt durch den Katalognamen und erhält ein
 führendes `2x` oder `2×`. Die Werte gelten pro Katalogportion. Erst Absenden
 startet den bisherigen Log-Vorgang. Shutter verweist für Text auf Log,
 TapBoard verwendet Kacheln.
+
+### Food-Verlauf und Katalog
+
+[Food](src/client/views/Food/README.md) zeigt die Mikronährstoffe der
+protokollierten bzw. ausgewählten Portion mit Einheiten, Quelle und fehlenden
+Angaben. Die Übernahme über `catalogItemFromHistory` erhält Mikros,
+Quellangaben, Barcode und Portionsbasis. Fehlende Werte bleiben unbekannt.

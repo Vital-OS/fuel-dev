@@ -1,3 +1,6 @@
+import { catalogItemFromHistory } from "../../lib/loggedMealCatalog.js";
+import { knownMicros } from "../../lib/knownMicros.js";
+import { NUTRIENTS } from "../Micros/utils.js";
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { twMerge } from "tailwind-merge";
@@ -60,6 +63,39 @@ function loadDismissed() {
 // rendert dieselbe Komponente mit showHistory={false}.
 export default function FoodCatalog({ activeDate, showHistory = true, setActiveTab }) {
   const qc = useQueryClient();
+  const [detailKey, setDetailKey] = useState(null);
+
+  function details(key, item, portion = item) {
+    const open = detailKey === key;
+    const values = knownMicros(portion.micros);
+    const nutrients = NUTRIENTS.filter(n => n.key in values);
+    const missing = NUTRIENTS.filter(n => !(n.key in values));
+    return (
+      <div className="mt-3 border-t border-white/10 pt-2 text-xs">
+        <button type="button" aria-expanded={open} onClick={() => setDetailKey(open ? null : key)}
+          className="flex w-full items-center justify-between gap-2 py-2 text-left font-semibold text-sky-300">
+          <span>{open ? "Details schließen" : "Nährwerte & Quelle"}</span>
+          <span>{nutrients.length ? `${nutrients.length} Werte` : "Keine Mikros"} {open ? "−" : "+"}</span>
+        </button>
+        {open && <div className="space-y-3 pb-2 text-slate-300">
+          <p className="break-words font-semibold text-slate-100">{portion.description || item.name}</p>
+          <p>{portion.grams > 0 ? `Für ${portion.grams} ${item.unit || "g"}` : "Pro Portion · Menge unbekannt"}
+            {" · Quelle: "}{item.micros_meta?.source || item.source || "unbekannt"}
+            {item.barcode && ` · EAN ${item.barcode}`}
+          </p>
+          {/^https?:\/\//i.test(item.source_url) && <a className="block break-all text-sky-300 underline" href={item.source_url} target="_blank" rel="noreferrer">Originalquelle öffnen</a>}
+          {nutrients.length > 0 && <dl className="grid gap-x-5 sm:grid-cols-2">
+            {nutrients.map(({ key, label, unit }) => (
+              <div key={key} className="flex justify-between gap-2 border-b border-white/5 py-1.5">
+                <dt>{label}</dt><dd className="font-medium tabular-nums text-slate-100">{values[key].toLocaleString("de-AT", { maximumFractionDigits: 6 })} {unit}</dd>
+              </div>
+            ))}
+          </dl>}
+          {missing.length > 0 && <p className="leading-relaxed text-slate-400">Keine Angabe für {missing.map(n => n.label).join(", ")}.</p>}
+        </div>}
+      </div>
+    );
+  }
   const [catalogAddonSelection, setCatalogAddonSelection] = useState({});
   const [catalogGrams, setCatalogGrams] = useState({});
   const [editingItem, setEditingItem] = useState(null);
@@ -149,19 +185,7 @@ export default function FoodCatalog({ activeDate, showHistory = true, setActiveT
   // Auto-Upsert hier, sondern ein expliziter Button pro Eintrag.
   const addHistoryMealToCatalog = useMutation({
     mutationFn: (meal) => postJson("/nutrition/catalog", {
-      item: {
-        kind: "meal",
-        category: meal.type || "meal",
-        name: meal.description,
-        description: meal.description,
-        meal_type: meal.type || "meal",
-        notes: meal.notes || "",
-        kcal: meal.kcal || 0,
-        protein: meal.protein || 0,
-        carbs: meal.carbs || 0,
-        fat: meal.fat || 0,
-        source: "manual",
-      },
+      item: catalogItemFromHistory(meal),
     }),
     onSuccess: () => qc.invalidateQueries({ queryKey: ["nutrition-catalog"] }),
   });
@@ -176,7 +200,7 @@ export default function FoodCatalog({ activeDate, showHistory = true, setActiveT
             <div className="mt-1 text-[10px] font-bold uppercase tracking-[0.18em] text-slate-500">
               {MEAL_LABEL[meal.type] || meal.type} · {meal._date}
             </div>
-            <div className="mt-2 flex gap-3 text-sm font-medium text-slate-400">
+            <div className="mt-2 flex flex-wrap gap-3 text-sm font-medium text-slate-400">
               <span className="text-emerald-300">{meal.kcal} kcal</span>
               <span>P {meal.protein}g</span>
               <span>C {meal.carbs}g</span>
@@ -213,6 +237,7 @@ export default function FoodCatalog({ activeDate, showHistory = true, setActiveT
             </button>
           </div>
         </div>
+        {details(`history-${meal._date}-${meal.id}`, meal)}
       </div>
     );
   }
@@ -285,6 +310,7 @@ export default function FoodCatalog({ activeDate, showHistory = true, setActiveT
           <span>F {macros.fat == null ? "—" : `${macros.fat}g`}</span>
         </div>
 
+        {details(`catalog-${item.id}`, item, macros)}
         {item.notes && <div className="mt-2 text-xs italic text-slate-500">{item.notes}</div>}
 
         {Array.isArray(item.addons) && item.addons.length > 0 && (

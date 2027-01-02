@@ -50,3 +50,18 @@ test('PWA release stays stable while changed content rotates the worker cache', 
   assert.equal(build('A'), first)
   assert.notEqual(build('B'), first)
 })
+
+test('Food history preserves nutrient provenance, zero and portion scaling', async () => {
+  const { catalogItemFromHistory } = await import('../src/client/lib/loggedMealCatalog.js')
+  const { mealFromCatalogItem } = await import('../src/client/lib/catalogMeal.js')
+  const item = catalogItemFromHistory({ description: 'Saft', grams: 200, barcode: '123',
+    micros: { vitamin_c_mg: 60, vitamin_d_ug: 0 }, micros_meta: { source: 'label' } })
+  assert.equal(item.barcode, '123')
+  assert.equal(item.yield_g, 200)
+  assert.equal(item.kcal, null)
+  const portion = mealFromCatalogItem(item, { grams: 100 })
+  assert.equal(portion.micros_meta.source, 'label')
+  assert.equal(portion.micros.vitamin_c_mg, 30)
+  assert.equal(portion.micros.vitamin_d_ug, 0)
+  assert.equal(portion.micros.vitamin_b12_ug, undefined)
+})
